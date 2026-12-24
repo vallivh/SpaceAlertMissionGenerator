@@ -96,7 +96,7 @@ struct DataEventsTests {
     @Test(arguments: TestMissions.manySeeds)
     func propertiesHoldForManySeeds(_ settings: MissionSettings) {
         for seed in TestMissions.seeds {
-            let (builder, _) = TestMissions.schedule(settings, seed: seed)
+            let builder = TestMissions.schedule(settings, seed: seed).builder
             let events = builder.events
 
             // Every requested event is either placed or reported as dropped.
@@ -108,14 +108,16 @@ struct DataEventsTests {
 
             #expect(events.allSatisfy { $0.time >= .zero })
 
-            // Ranges from the free-slot search overlap others by at most the 0.1 s gap.
+            // Ranges from the free-slot search overlap others by at most the 0.1 s gap. Outages may
+            // overlap by 0.2 s; CommunicationsOutagesTests checks those against every range.
+            let outageStarts = Set(events.filter { $0.kind == .communicationsDown }.map(\.time))
             let searched = events.compactMap { event -> ClosedRange<Duration>? in
                 guard let cue = event.sounds.first?.cue,
                       event.kind == .incomingData || event.kind == .dataTransfer else { return nil }
                 return event.time...(event.time + TestMissions.soundDuration(cue) + ScheduleBuilder.soundGap)
             }
             for range in searched {
-                for other in builder.busyRanges where other != range {
+                for other in builder.busyRanges where other != range && !outageStarts.contains(other.lowerBound) {
                     let overlap = min(range.upperBound, other.upperBound) - max(range.lowerBound, other.lowerBound)
                     #expect(overlap <= .milliseconds(100), "seed \(seed): \(range) overlaps \(other)")
                 }

@@ -22,12 +22,18 @@ nonisolated enum MissionEventKind: Hashable, Sendable {
     case incomingData
     case dataTransfer
     case dataTransferComplete
+    case communicationsDown
+    case communicationsRestored
 }
 
 /// A sound with its own start time. The sounds of one announcement play one after another.
 nonisolated struct ScheduledSound: Hashable, Sendable {
     let cue: SoundCue
     let start: Duration
+    /// Plays in a loop until the next sound starts.
+    var loops = false
+    /// 0...1.
+    var volume = 1.0
 }
 
 nonisolated struct MissionEvent: Hashable, Sendable {

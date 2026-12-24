@@ -33,11 +33,19 @@ nonisolated struct ScheduleBuilder {
             start += soundDuration(cue) + Self.soundGap
         }
         if !sounds.isEmpty {
-            busyRanges.append(time...start)
+            markBusy(time...start)
         }
-        let event = MissionEvent(time: time, kind: kind, sounds: sounds)
-        let index = events.firstIndex { $0.time > time } ?? events.endIndex
+        insert(MissionEvent(time: time, kind: kind, sounds: sounds))
+    }
+
+    /// Inserts an event with ready-made sounds at its place in time. Marks nothing as busy.
+    mutating func insert(_ event: MissionEvent) {
+        let index = events.firstIndex { $0.time > event.time } ?? events.endIndex
         events.insert(event, at: index)
+    }
+
+    mutating func markBusy(_ range: ClosedRange<Duration>) {
+        busyRanges.append(range)
     }
 
     /// Records an event that found no room.

@@ -29,7 +29,8 @@ enum TestMissions {
     }
 
     /// Runs every generator step built so far, in the order of the original.
-    static func schedule(_ settings: MissionSettings, seed: UInt64) -> (builder: ScheduleBuilder, phases: PhaseTimes) {
+    static func schedule(_ settings: MissionSettings, seed: UInt64)
+        -> (builder: ScheduleBuilder, phases: PhaseTimes, outageLengths: [Duration]) {
         var generator = SeededGenerator(seed: seed)
         let phases = PhaseTimes(missionLength: settings.missionLength, using: &generator)
         var builder = ScheduleBuilder(soundDuration: soundDuration)
@@ -42,6 +43,9 @@ enum TestMissions {
 
         builder.addIncomingData(count: settings.incomingData, phases: phases, using: &generator)
         builder.addDataTransfers(count: settings.dataTransfer, phases: phases, using: &generator)
-        return (builder, phases)
+
+        let lengths = CommunicationsOutages.lengths(communicationsDown: settings.communicationsDown, using: &generator)
+        builder.addCommunicationsOutages(lengths: lengths, end: phases.end, using: &generator)
+        return (builder, phases, lengths)
     }
 }
