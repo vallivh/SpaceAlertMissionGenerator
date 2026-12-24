@@ -161,7 +161,7 @@ Ein Rest von höchstens 2 s verfällt. Werte von 1 oder 2 erzeugen deshalb keine
 
 ## Regeln: Hintergrundsound
 
-Am Ende jedes belegten Bereichs startet ein Alarmsound in Schleife, der bis zur nächsten Ansage läuft. Er entfällt, wenn dort bereits ein Sound startet oder `end` erreicht ist. Das gilt auch für Sounds mitten in einer Ansage.
+Am Ende jedes belegten Bereichs startet ein Alarmsound in Schleife, der bis zur nächsten Ansage läuft. Er entfällt, wenn dort bereits ein Sound startet oder `end` erreicht ist. Das gilt auch für Sounds mitten in einer Ansage. Swift spielt den Alarm stattdessen durchgehend und stellt ihn unter anderen Sounds leiser, siehe „Umsetzung in Swift“.
 
 - vor p2: `red_alert_1`, vor p3: `red_alert_2`, danach `red_alert_3`
 - Auch kurze Missionen wechseln nach `p3` zu `red_alert_3`, obwohl sie keine Phase 3 haben. Bei 8 Minuten passiert das immer, weil `p3` höchstens 466,98 s ist. Das bleibt bewusst so, weil die Steigerung zum Ende Spannung aufbaut.
@@ -186,6 +186,7 @@ Diese Punkte weichen technisch vom Original ab. Am Verhalten ändern sie nichts 
 | Kurze Mission, `threatLevel` über 4 | Generator schreibt 4 in die Einstellungen zurück | Generator begrenzt nur intern |
 | Platzsuche (bewusst vorgezogen) | bis zu 22 Würfe. Danach entfällt das Ereignis, auch wenn im Fenster noch Platz ist | berechnet alle freien Startzeiten im Raster von 0,01 s und wählt eine davon gleichverteilt. Das Ereignis entfällt nur, wenn wirklich kein Platz ist. Findet das Original einen Platz, ist die Verteilung dieselbe |
 | Entfallene Ereignisse (bewusst vorgezogen) | verschwinden stillschweigend | stehen in einer eigenen Liste, damit Tests und Oberfläche sie sehen |
+| Hintergrundsound (bewusst vorgezogen) | startet am Ende jedes belegten Bereichs neu, bleibt bis zur nächsten Ansage und wird von ihr gestoppt. Lautstärke steigt in Stufen, je Start fest. Kann eine Ansage abschneiden, siehe „Fehler im Original“ | läuft von 0 bis `end` durchgehend in Schleife und ist nicht im Zeitplan. Wechselt genau bei p2 und p3. Lautstärke steigt stetig nach derselben Formel. Während ein anderer Sound läuft, auch `white_noise`, sinkt sie auf 30 % (Wert nach Gehör, nicht aus dem Original). Schneidet keine Ansage mehr ab |
 | Kurze Mission, `threatLevel` über 4: Maximum pro Platz | berechnet das Maximum vor der Begrenzung, also 2 Punkte. Über die Oberfläche nicht erreichbar, weil sie `threatLevel` unter 9 Minuten auf 4 begrenzt | begrenzt zuerst, also höchstens 1 Punkt, wie in den Regeln |
 
 ## Testfälle: feste Werte
@@ -276,7 +277,7 @@ Erst nach der Migration umsetzen, jede Änderung für sich mit ihren Testfällen
 | --- | --- | --- |
 | Fenster reichen über das Missionsende hinaus. Transfers entfallen dann stillschweigend. | rund 20 % der Trainingsmissionen | Obergrenze immer auf `min(b, end)` setzen |
 | In kurzen Missionen kann `p3` nach `end` liegen, das Fenster wird negativ. | nur bei mindestens 4 Transfers oder 5 Daten, vor allem bei 7 Minuten Länge | in der Migration schon abgefangen, siehe „Umsetzung in Swift“. Mit `min(b, end)` erledigt |
-| Die Platzsuche rechnet ohne den Zuschlag von 0,1 s je Sound. Ein Alarmsound kann so die nächste Ansage abschneiden. | 7–9 % der Standard- und Advanced-Missionen | Mit der wirklich belegten Länge suchen, also `Dauer + 0,1 s` je Sound |
+| Die Platzsuche rechnet ohne den Zuschlag von 0,1 s je Sound. Ein Alarmsound kann so die nächste Ansage abschneiden. | 7–9 % der Standard- und Advanced-Missionen | Für den Alarm erledigt, weil Swift ihn nur leiser stellt, siehe „Umsetzung in Swift“. Zwei Ansagen können sich trotzdem bis auf 0,01 s nähern, siehe „Mindestabstand zwischen Ansagen“ |
 | In kurzen Missionen folgt oft zweimal dieselbe Zone, weil die Prüfung auf Viererblöcke ausgelegt ist. | rund ein Drittel bei 4 Bedrohungen | Optional, denn offizielle Missionen wiederholen Zonen auch: Eintrag 3 gegen 4 prüfen, Tausch von 4 mit 5 |
 
 Für Transfers sollte die gesuchte Länge mindestens 10 s betragen, damit auch „complete“ vor dem Missionsende liegt.
