@@ -4,21 +4,29 @@ Stand: 24.12.2026
 
 Der Generator macht aus fünf Einstellungen und den Sound-Längen einen fertigen Zeitplan. Er braucht weder UIKit noch AVFoundation und lässt sich deshalb vollständig testen. Grundlage ist `setupMission` in `RunningViewController.m` aus dem Repo [SpaceAlert](https://github.com/jacob-davenport/SpaceAlert).
 
+## Aufbau dieses Dokuments
+
+Die Swift-Version übernimmt zuerst die Logik des Originals unverändert. Danach folgen Logikänderungen, jede für sich.
+
+- **Regeln** beschreiben das Verhalten des Originals. Danach richtet sich die Migration.
+- **Umsetzung in Swift** listet technische Unterschiede, die sich nicht vermeiden lassen oder bessere Praxis sind. Am Verhalten ändern sie nichts Spürbares.
+- **Spätere Änderungen** sammelt Korrekturen und neue Regeln für die Zeit nach der Migration, mit eigenen Testfällen.
+
 ## Schnittstelle
 
-Alle Zeiten sind ganze Hundertstelsekunden (cs). Der Name `missionMilliSeconds` im Original ist irreführend: 100 Einheiten sind eine Sekunde.
+Zeiten sind im Code `Duration`. Dieses Dokument notiert sie wie das Original in Hundertstelsekunden (cs): 100 cs sind eine Sekunde. Der Name `missionMilliSeconds` im Original ist irreführend.
 
 | Eingabe | Bereich | Bedeutung |
 | --- | --- | --- |
 | `missionLength` | 7–14 | Minuten |
-| `threatLevel` | 1–14 | Summe der Bedrohungspunkte |
+| `threatLevel` | 1–16 | Summe der Bedrohungspunkte |
 | `incomingData` | 0–5 | Anzahl „Incoming data“ |
 | `dataTransfer` | 0–10 | Anzahl „Data transfer“ |
 | `communicationsDown` | 0–100 | Sekunden Funkausfall insgesamt |
-| `duration(sound)` | cs | Länge eines Sounds, von außen übergeben |
+| `duration(sound)` | `Duration` | Länge eines Sounds, von außen übergeben |
 | Zufallsgenerator | – | `inout some RandomNumberGenerator`, im Test mit Seed |
 
-Die Sound-Längen gehören zu den Eingaben, weil sie bestimmen, wo noch Platz ist. „Data transfer“ dauert je nach Sprache zwischen 9,1 und 13,5 Sekunden.
+Die Bereiche entsprechen den Schiebereglern in `SetupViewController.xib`. Die Sound-Längen gehören zu den Eingaben, weil sie bestimmen, wo noch Platz ist. „Data transfer“ dauert je nach Sprache zwischen 9,1 und 13,5 Sekunden.
 
 **Ausgabe** ist eine nach Zeit sortierte Liste von Ereignissen mit Zeitpunkt, Art und Sounds. Die Art ist ein `enum` ohne übersetzten Text. Dazu kommt die Liste der Bedrohungen mit T-Nummer, Stärke und Zone, die später die Auswertung braucht.
 
@@ -44,6 +52,8 @@ Phasengrenzen, mit `r(n)` als Zufallszahl von 0 bis n−1:
 3. `end = missionLength × 6000`
 4. Ab 11 Minuten: `p2` und `p3` jeweils um `(missionLength − 10) × 2000` erhöhen. Phase 2 bleibt dadurch gleich lang.
 
+Auch kurze Missionen berechnen `p3`. Es dient dort als Fenstergrenze für Daten, Transfers und Hintergrundsound und kann nach `end` liegen.
+
 | Ereignis | Zeitpunkt | Sounds | Kurz? |
 | --- | --- | --- | --- |
 | Phase 1 beginnt | 0 | `begin_first_phase` | ja |
@@ -67,7 +77,7 @@ Phasengrenzen, mit `r(n)` als Zufallszahl von 0 bis n−1:
 Es gibt acht Plätze, T+1 bis T+8. T+1 bis T+4 gehören zu Phase 1, T+5 bis T+8 zu Phase 2. Ein Platz mit 1 Punkt ist eine normale Bedrohung, mit 2 Punkten eine ernste.
 
 1. Kurze Missionen: `threatLevel` auf höchstens 4 begrenzen und nur T+1 bis T+4 verwenden.
-2. Maximum pro Platz: 2 Punkte bei `threatLevel` über 4, sonst 1 Punkt. T+1 und T+8 bekommen in langen Missionen nie mehr als 1 Punkt. Deshalb ist 14 die höchste Schwierigkeit.
+2. Maximum pro Platz: 2 Punkte bei `threatLevel` über 4, sonst 1 Punkt. Bei 16 sind alle Plätze ernst.
 3. Den ersten Punkt zufällig auf einen der acht Plätze legen.
 4. Jeden weiteren Punkt abwechselnd in die andere Phase legen, dort auf einen zufälligen Platz. In kurzen Missionen entfällt der Wechsel.
 5. Ist der Platz voll, neu würfeln, in derselben Phase.
@@ -75,27 +85,13 @@ Es gibt acht Plätze, T+1 bis T+8. T+1 bis T+4 gehören zu Phase 1, T+5 bis T+8 
 ## Regeln: Zonen
 
 1. Zwei Blöcke bilden, die jeweils intern, weiß, rot und blau genau einmal enthalten, und jeden Block mischen. In kurzen Missionen fehlt „intern“, ein Block hat dann drei Einträge.
-2. Blöcke aneinanderhängen. Sind Eintrag 4 und 5 gleich, Eintrag 5 mit Eintrag 6 tauschen.
+2. Blöcke aneinanderhängen. Sind Eintrag 4 und 5 gleich, Eintrag 5 mit Eintrag 6 tauschen. Die Prüfung gilt auch für kurze Missionen, obwohl die Blockgrenze dort zwischen Eintrag 3 und 4 liegt.
 3. Die besetzten Plätze von T+1 an durchgehen und jeweils den vordersten Eintrag entnehmen.
-
-## Regeln: Zeitfenster je Bedrohungsart
-
-Lange Missionen müssen diese Grenzen einhalten:
-
-| Bedrohung | Erlaubte Plätze |
-| --- | --- |
-| Normal, extern | T+1 bis T+8 |
-| Ernst, extern | T+2 bis T+7 |
-| Normal, intern | T+2 bis T+7 |
-| Ernst, intern | T+3 bis T+6 |
-
-Verletzt eine Bedrohung ihr Fenster, Punkte und Zonen komplett neu würfeln, höchstens 100-mal. In der Simulation reichten im Schnitt 2 und höchstens 31 Versuche. Schlagen alle 100 fehl, einen Fehler melden statt eine ungültige Mission zu liefern.
-
-Die Grenzen stehen nicht im Regelheft. Sie passen aber zu allen 14 offiziellen Missionen ab Simulation 1, abgeglichen mit den Szenariokarten S1-3 bis S2-8. Das iOS-Original kennt sie nicht und verlegt stattdessen ernste Bedrohungen auf T+1 in Zone Weiß. Diese Ausnahme entfällt.
+4. **Ausnahme T+1:** Ist T+1 ernst und der vorderste Eintrag nicht weiß, bekommt T+1 die Zone Weiß. Entnommen wird dann das erste „weiß“ ab Eintrag 2, der vorderste Eintrag bleibt stehen.
 
 ## Regeln: Zeitpunkt der Bedrohungen
 
-`k` zählt die besetzten Plätze innerhalb der Phase, beginnend bei 0. Alle Divisionen sind ganzzahlig.
+`k` zählt die besetzten Plätze innerhalb der Phase, beginnend bei 0.
 
 - Phase 1: `(2k + 1) × p2 / 16 + r(1000)`
 - Phase 2: `p2 + (2k + 1) × (p3 − p2) / 16 + r(1000)`
@@ -114,10 +110,12 @@ Die Grenzen stehen nicht im Regelheft. Sie passen aber zu allen 14 offiziellen M
 
 Daten, Transfers und Funkausfälle liegen an zufälligen Stellen in einem Fenster `[a, b]`. Sie dürfen keinen belegten Bereich berühren.
 
-1. `t = a + r(b − Dauer − a)` würfeln.
+1. `t = a + r(b − Dauer − a)` würfeln. Gesucht wird mit der reinen Sound-Länge, ohne den Zuschlag von 10 cs.
 2. Kollision mit einem Bereich `[x, y]` besteht, wenn `t + Dauer ≥ x` und `t ≤ y`. Gleichheit zählt also als Kollision.
 3. Bei Kollision neu würfeln. Nach 22 erfolglosen Versuchen entfällt das Ereignis ersatzlos.
-4. Bei Erfolg den Bereich sofort als belegt eintragen.
+4. Bei Erfolg den Bereich sofort als belegt eintragen, nun mit `Dauer + 10`.
+
+Die Fenster werden nicht auf `end` begrenzt. Ereignisse können also nach dem Missionsende liegen und werden dann nie abgespielt.
 
 Die Reihenfolge ist wichtig: erst feste Ansagen und Bedrohungen, dann Daten, dann Transfers, zuletzt Funkausfälle.
 
@@ -147,44 +145,40 @@ Zu jedem Transfer kommt 1000 cs nach dem Start das Textereignis „Data transfer
 
 ## Regeln: Funkausfall
 
-Ein einzelner Ausfall dauert 5 bis 30 Sekunden, wie auf den offiziellen Karten. Das iOS-Original erzeugt nur 2 bis 14 Sekunden und unterbricht dadurch häufiger.
+`rest` startet bei `communicationsDown × 100`. Solange `rest` größer als 200 ist:
 
-`rest` startet bei `communicationsDown × 100`. Solange `rest` mindestens 500 ist:
-
-1. `länge = 500 + r(1251) + r(1251)`, höchstens `rest`.
-2. Blieben danach weniger als 500 übrig: `länge = rest`, wenn `rest` höchstens 3000 ist, sonst `länge = rest − 500`. Danach `rest` um `länge` verringern.
-3. Platz suchen im Fenster `[6000, end]` für Ausfallansage, `länge` und Entwarnung zusammen.
+1. `länge = 200 + r(600) + r(600)`, also 200 bis 1398 cs.
+2. Ist `rest` kleiner als `länge`: `länge = rest` und `rest = 0`. Sonst `rest` um `länge` verringern.
+3. Platz suchen im Fenster `[6000, end]` mit der Dauer `communications_down + länge + communications_restored`, ohne Zuschläge.
 4. Ohne Platz entfällt dieser Ausfall, die Schleife läuft weiter.
-5. Mit Platz: `communications_down`, danach `white_noise` in Schleife für `länge`, danach `communications_restored`. Der ganze Block belegt einen einzigen Bereich.
+5. Mit Platz bei `t`: `communications_down` bei `t`, `white_noise` in Schleife bei `t + down + 10`, `communications_restored` bei `t + down + 10 + länge`. Der ganze Block belegt einen einzigen Bereich bis `t + down + 10 + länge + restored + 10`.
 
-Bei 45 Sekunden ergibt das meist 3 Ausfälle von im Schnitt 16 Sekunden. Die acht vollen offiziellen Missionen haben zusammen je 45 bis 65 Sekunden, die Voreinstellung liegt also am unteren Rand.
+Ein Rest von höchstens 200 cs verfällt. Werte von 1 oder 2 erzeugen deshalb keinen Ausfall, 3 erzeugt einen von 200 bis 300 cs.
 
 ## Regeln: Hintergrundsound
 
-Am Ende jedes belegten Bereichs startet ein Alarmsound in Schleife, der bis zur nächsten Ansage läuft. Er entfällt, wenn dort bereits ein Sound startet oder `end` erreicht ist.
+Am Ende jedes belegten Bereichs startet ein Alarmsound in Schleife, der bis zur nächsten Ansage läuft. Er entfällt, wenn dort bereits ein Sound startet oder `end` erreicht ist. Das gilt auch für Sounds mitten in einer Ansage.
 
 - vor p2: `red_alert_1`, vor p3: `red_alert_2`, danach `red_alert_3`
+- Auch kurze Missionen wechseln nach `p3` zu `red_alert_3`, obwohl sie keine Phase 3 haben. Bei 8 Minuten passiert das immer, weil `p3` höchstens 46698 ist. Das bleibt bewusst so, weil die Steigerung zum Ende Spannung aufbaut.
 - Lautstärke: `0,2 + 0,7 × Zeitpunkt / end`
 - `white_noise` läuft mit Lautstärke 0,4
 
 Fehlt ein Sound in der gewählten Sprache, gilt die Datei aus „English -- Simone“. Das betrifft unter anderem alle Alarmsounds außerhalb der beiden englischen Ordner.
 
-## Fehler im Original und empfohlene Abweichungen
+## Umsetzung in Swift
 
-Vier Stellen sollte die Swift-Version anders machen. Die Häufigkeiten stammen aus einer Python-Nachbildung des Originals mit den echten Sound-Längen, 5.000 Missionen je Voreinstellung. Die App selbst lief dafür nicht.
+Diese Punkte weichen technisch vom Original ab. Am Verhalten ändern sie nichts Spürbares.
 
-| Problem | Häufigkeit | Empfehlung |
+| Punkt | Original | Swift |
 | --- | --- | --- |
-| Fenster reichen über das Missionsende hinaus. Transfers entfallen dann stillschweigend. | rund 20 % der Trainingsmissionen | Obergrenze immer auf `min(b, end)` setzen |
-| In kurzen Missionen kann `p3` nach `end` liegen, das Fenster wird negativ. `Int.random(in:)` würde abstürzen. | nur bei mindestens 4 Transfers oder 5 Daten, vor allem bei 7 Minuten Länge | Leeres Fenster: Ereignis entfällt |
-| Die Platzsuche rechnet ohne den Zuschlag von 10 cs je Sound. Ein Alarmsound kann so die nächste Ansage abschneiden. | 7–9 % der Standard- und Advanced-Missionen | Mit der wirklich belegten Länge suchen, also `Dauer + 10` je Sound |
-| In kurzen Missionen folgt oft zweimal dieselbe Zone, weil die Prüfung auf Viererblöcke ausgelegt ist. | rund ein Drittel bei 4 Bedrohungen | Optional, denn offizielle Missionen wiederholen Zonen auch: Eintrag 3 gegen 4 prüfen, Tausch von 4 mit 5 |
-
-Für Transfers sollte die gesuchte Länge mindestens 1000 cs betragen, damit auch „complete“ vor dem Missionsende liegt.
-
-Mit allen Korrekturen, den Zeitfenstern und den längeren Funkausfällen gab es in der Nachbildung keine Überschneidungen, keine Ereignisse nach Missionsende und keine Verstöße gegen die Zeitfenster. Geprüft wurden 33.600 Missionen über alle Längen und Schwierigkeiten mit den deutschen Sounds von Claudia.
-
-Zeitfenster und längere Funkausfälle sind bewusste Änderungen gegenüber dem Original. Sie folgen den offiziellen Szenariokarten.
+| Zeiten | ganze cs, Divisionen und Sound-Längen abgeschnitten | `Duration`, exakt. Würfe bleiben in Schritten von 10 ms. Abweichung unter 10 ms |
+| Zeitplan | Dictionary mit der Zeit als Schlüssel. Zwei Ereignisse in derselben cs: das spätere überschreibt | sortierte Liste, beide bleiben. Im Original sehr selten |
+| Ereignisse | übersetzter Text und Dateinamen | `enum` für die Art, `SoundCue` für Sounds. Der Text entsteht in der Oberfläche |
+| Zufall | `arc4random` | übergebener Generator. Gleicher Seed, gleicher Zeitplan. Die Zeitpläne des Originals lassen sich nicht nachstellen |
+| Leeres oder negatives Fenster (`b − Dauer − a ≤ 0`) | `arc4random() % negativ` liefert eine unsinnige Zeit weit außerhalb der Mission, das Ereignis wird nie gespielt. Bei genau 0 liegt es am Fensteranfang | Ereignis entfällt |
+| Ereignisse nach `end` | stehen im Zeitplan, der Timer stoppt bei „Mission beendet“ | stehen im Zeitplan, die Wiedergabe stoppt bei `end` |
+| Kurze Mission, `threatLevel` über 4 | Generator schreibt 4 in die Einstellungen zurück | Generator begrenzt nur intern |
 
 ## Testfälle: feste Werte
 
@@ -200,13 +194,13 @@ Diese Tests brauchen keinen Zufall. Dafür die Zufallswerte als Parameter in kle
 | 12 | 100 | 200 | 24600 | 42800 | 72000 |
 | 14 | 0 | 0 | 28500 | 46500 | 84000 |
 
-**Bedrohungszeiten** ohne den Zuschlag `r(1000)`, bei vier besetzten Plätzen je Phase:
+**Bedrohungszeiten** ohne den Zuschlag `r(1000)`, bei vier besetzten Plätzen je Phase. Die Werte sind exakt, weil Swift nicht abschneidet:
 
 | p2 / p3 | Phase 1, k = 0 bis 3 | Phase 2, k = 0 bis 3 | Hinterhalt T+4 / T+8 |
 | --- | --- | --- | --- |
-| 20500 / 38500 | 1281, 3843, 6406, 8968 | 21625, 23875, 26125, 28375 | 15500 / 33500 |
-| 24099 / 46698 | 1506, 4518, 7530, 10543 | 25511, 28336, 31161, 33986 | 19099 / 41698 |
-| 28500 / 46500 | 1781, 5343, 8906, 12468 | 29625, 31875, 34125, 36375 | 23500 / 41500 |
+| 20500 / 38500 | 1281,25 · 3843,75 · 6406,25 · 8968,75 | 21625 · 23875 · 26125 · 28375 | 15500 / 33500 |
+| 24099 / 46698 | 1506,1875 · 4518,5625 · 7530,9375 · 10543,3125 | 25511,4375 · 28336,3125 · 31161,1875 · 33986,0625 | 19099 / 41698 |
+| 28500 / 46500 | 1781,25 · 5343,75 · 8906,25 · 12468,75 | 29625 · 31875 · 34125 · 36375 | 23500 / 41500 |
 
 **Zonenliste** (I = intern, W = weiß, R = rot, B = blau):
 
@@ -214,8 +208,8 @@ Diese Tests brauchen keinen Zufall. Dafür die Zufallswerte als Parameter in kle
 | --- | --- | --- |
 | Gleiche Zone an der Blockgrenze | I W R B · B I W R | I W R B I B W R |
 | Keine Änderung nötig | I W R B · W I R B | unverändert |
-| Kurz, mit optionaler Korrektur | W R B · B W R | W R B W B R |
-| Ernste Bedrohung auf T+1 | B W I R · I W R B | ungültig, neu würfeln |
+| Kurz, gleiche Zone an der Blockgrenze | W R B · B W R | unverändert, die Prüfung greift nicht |
+| Ernste Bedrohung auf T+1 | B W I R · I W R B | T+1 in W, Rest: B I R I W R B |
 | Normale Bedrohung auf T+1 | B W I R · I W R B | T+1 in B, Rest: W I R I W R B |
 
 **Kollision** mit dem belegten Bereich `[1000, 2000]` bei Dauer 500:
@@ -232,34 +226,108 @@ Diese Tests brauchen keinen Zufall. Dafür die Zufallswerte als Parameter in kle
 
 - [ ] Fenster `[41000, 42000]` mit Dauer 1065 liefert „kein Platz“ und stürzt nicht ab
 - [ ] Vollständig belegtes Fenster liefert nach 22 Versuchen „kein Platz“
-- [ ] `communicationsDown` 0 bis 4 erzeugen keinen Ausfall
-- [ ] `communicationsDown` 5 erzeugt genau einen Ausfall von 500 cs, wenn Platz ist
+- [ ] `communicationsDown` 0 bis 2 erzeugen keinen Ausfall
+- [ ] `communicationsDown` 3 erzeugt genau einen Ausfall von 200 bis 300 cs, wenn Platz ist
 
 ## Testfälle: Eigenschaften über viele Seeds
 
-Jede Eigenschaft mit etwa 500 Seeds je Voreinstellung prüfen, dazu mit den Extremwerten 7 Minuten / 10 Transfers / 5 Daten / 100 Sekunden Funkausfall. Die Sound-Längen dabei fest vorgeben, zum Beispiel 1021 cs für `data_transfer` und 381 cs für `incoming_data`.
+Jede Eigenschaft mit etwa 500 Seeds je Voreinstellung prüfen, dazu mit den Extremwerten 7 Minuten / 10 Transfers / 5 Daten / 100 Sekunden Funkausfall und mit `threatLevel` 16 bei 14 Minuten. Die Sound-Längen dabei fest vorgeben, zum Beispiel 1021 cs für `data_transfer` und 381 cs für `incoming_data`.
 
 - [ ] Gleicher Seed ergibt den gleichen Zeitplan
-- [ ] Belegte Bereiche überschneiden sich nie
-- [ ] Kein Ereignis liegt vor 0 oder nach `end`
+- [ ] Bereiche aus der Platzsuche überschneiden andere belegte Bereiche um höchstens 10 cs, Funkausfälle um höchstens 20 cs
+- [ ] Kein Ereignis liegt vor 0
 - [ ] Die Bedrohungspunkte ergeben zusammen `threatLevel`, in kurzen Missionen höchstens 4
 - [ ] In langen Missionen unterscheiden sich die Punkte beider Phasen um höchstens 1
 - [ ] Kein Platz hat mehr als 2 Punkte, bis `threatLevel` 4 höchstens 1 Punkt
-- [ ] In langen Missionen hält jede Bedrohung ihr Zeitfenster ein
+- [ ] Eine ernste Bedrohung auf T+1 liegt immer in Zone Weiß
 - [ ] Höchstens zwei interne Bedrohungen, in kurzen Missionen keine
 - [ ] Höchstens ein Hinterhalt, in kurzen Missionen keiner
 - [ ] Kurze Missionen enthalten keine Ansage zu Phase 3
-- [ ] In langen Missionen folgt nie direkt zweimal dieselbe Zone, in kurzen nur mit der optionalen Korrektur
-- [ ] Trainingsmissionen enthalten immer genau 2 Transfers
 
 Für die Funkausfälle zusätzlich, geprüft vor der Platzsuche:
 
+- [ ] Jeder Ausfall dauert 200 bis 1398 cs
+- [ ] Die Längen ergeben zusammen höchstens `communicationsDown × 100` und mindestens 200 cs weniger
+
+## Testfall: Verteilung
+
+Bei „Standard, 4 Spieler“ enthalten etwa 20,6 % der Missionen einen Hinterhalt. Das ergab eine Nachbildung von Verteilung, Zonen und Hinterhalt des Originals mit 200.000 Missionen. Ein Test mit 5.000 festen Seeds und einer Toleranz von 18 bis 23 % erkennt eine falsche Wahrscheinlichkeit, ohne zufällig fehlzuschlagen.
+
+Konkrete Zeitpläne pro Seed besser nicht als erwartetes Ergebnis speichern. Schon eine andere Reihenfolge der Würfe ändert sie, obwohl alle Regeln stimmen.
+
+## Spätere Änderungen
+
+Erst nach der Migration umsetzen, jede Änderung für sich mit ihren Testfällen. Die Häufigkeiten stammen aus einer Python-Nachbildung des Originals mit den echten Sound-Längen, 5.000 Missionen je Voreinstellung. Die App selbst lief dafür nicht.
+
+### Fehler im Original
+
+| Problem | Häufigkeit | Empfehlung |
+| --- | --- | --- |
+| Fenster reichen über das Missionsende hinaus. Transfers entfallen dann stillschweigend. | rund 20 % der Trainingsmissionen | Obergrenze immer auf `min(b, end)` setzen |
+| In kurzen Missionen kann `p3` nach `end` liegen, das Fenster wird negativ. | nur bei mindestens 4 Transfers oder 5 Daten, vor allem bei 7 Minuten Länge | in der Migration schon abgefangen, siehe „Umsetzung in Swift“. Mit `min(b, end)` erledigt |
+| Die Platzsuche rechnet ohne den Zuschlag von 10 cs je Sound. Ein Alarmsound kann so die nächste Ansage abschneiden. | 7–9 % der Standard- und Advanced-Missionen | Mit der wirklich belegten Länge suchen, also `Dauer + 10` je Sound |
+| In kurzen Missionen folgt oft zweimal dieselbe Zone, weil die Prüfung auf Viererblöcke ausgelegt ist. | rund ein Drittel bei 4 Bedrohungen | Optional, denn offizielle Missionen wiederholen Zonen auch: Eintrag 3 gegen 4 prüfen, Tausch von 4 mit 5 |
+
+Für Transfers sollte die gesuchte Länge mindestens 1000 cs betragen, damit auch „complete“ vor dem Missionsende liegt.
+
+### Zeitfenster je Bedrohungsart
+
+Lange Missionen sollen diese Grenzen einhalten:
+
+| Bedrohung | Erlaubte Plätze |
+| --- | --- |
+| Normal, extern | T+1 bis T+8 |
+| Ernst, extern | T+2 bis T+7 |
+| Normal, intern | T+2 bis T+7 |
+| Ernst, intern | T+3 bis T+6 |
+
+Verletzt eine Bedrohung ihr Fenster, Punkte und Zonen komplett neu würfeln, höchstens 100-mal. In der Simulation reichten im Schnitt 2 und höchstens 31 Versuche. Schlagen alle 100 fehl, einen Fehler melden statt eine ungültige Mission zu liefern.
+
+Damit hängen zusammen:
+
+- T+1 und T+8 bekommen in langen Missionen nie mehr als 1 Punkt. `threatLevel` geht dann nur bis 14.
+- Die Ausnahme „ernste Bedrohung auf T+1 in Zone Weiß“ entfällt.
+
+Die Neuwürfe verändern die Verteilung. Den erwarteten Anteil an Hinterhalten danach neu bestimmen. Eine frühere Angabe von 28 % stammte vermutlich aus einer solchen Version, belegt ist das nicht.
+
+Die Grenzen stehen nicht im Regelheft. Sie passen aber zu allen 14 offiziellen Missionen ab Simulation 1, abgeglichen mit den Szenariokarten S1-3 bis S2-8.
+
+### Längere Funkausfälle
+
+Ein einzelner Ausfall dauert 5 bis 30 Sekunden, wie auf den offiziellen Karten. Das Original erzeugt nur 2 bis 14 Sekunden und unterbricht dadurch häufiger.
+
+`rest` startet bei `communicationsDown × 100`. Solange `rest` mindestens 500 ist:
+
+1. `länge = 500 + r(1251) + r(1251)`, höchstens `rest`.
+2. Bleiben nach Abzug von `länge` weniger als 500 übrig: `länge = rest`, wenn `rest` höchstens 3000 ist, sonst `länge = rest − 500`. `rest` meint hier den Wert vor dem Abzug. Danach `rest` um `länge` verringern.
+3. Platz suchen und eintragen wie im Original.
+
+Bei 45 Sekunden ergibt das meist 3 Ausfälle von im Schnitt 16 Sekunden. Die acht vollen offiziellen Missionen haben zusammen je 45 bis 65 Sekunden, die Voreinstellung liegt also am unteren Rand.
+
+### Ergebnis in der Nachbildung
+
+Mit allen Korrekturen, den Zeitfenstern und den längeren Funkausfällen gab es keine Überschneidungen, keine Ereignisse nach Missionsende und keine Verstöße gegen die Zeitfenster. Geprüft wurden 33.600 Missionen über alle Längen und Schwierigkeiten mit den deutschen Sounds von Claudia.
+
+### Testfälle für die späteren Änderungen
+
+Feste Werte:
+
+- [ ] Zonenliste kurz, mit optionaler Korrektur: W R B · B W R ergibt W R B W B R
+- [ ] Zonenliste mit ernster Bedrohung auf T+1, B W I R · I W R B: ungültig, neu würfeln
+- [ ] `communicationsDown` 0 bis 4 erzeugen keinen Ausfall
+- [ ] `communicationsDown` 5 erzeugt genau einen Ausfall von 500 cs, wenn Platz ist
+
+Eigenschaften über viele Seeds:
+
+- [ ] Belegte Bereiche überschneiden sich nie
+- [ ] Kein Ereignis liegt nach `end`
+- [ ] In langen Missionen hält jede Bedrohung ihr Zeitfenster ein
+- [ ] In langen Missionen folgt nie direkt zweimal dieselbe Zone, in kurzen nur mit der optionalen Korrektur
+- [ ] Trainingsmissionen enthalten genau 2 Transfers
 - [ ] Jeder Ausfall dauert 500 bis 3000 cs
 - [ ] Die Längen ergeben zusammen genau `communicationsDown × 100`, sofern der Wert mindestens 5 ist
 
-## Testfälle: offizielle Szenariokarten
-
-Die Karten S1-3 bis S2-8 prüfen, ob die Regeln zu echten Missionen passen. Die Daten dafür von den Karten übernehmen, nicht aus der Android-App.
+Offizielle Szenariokarten S1-3 bis S2-8. Die Daten dafür von den Karten übernehmen, nicht aus der Android-App:
 
 - [ ] Die Prüfung der Zeitfenster akzeptiert alle 14 Missionen
 - [ ] Missionen 1 bis 8 haben je 8 Punkte, davon 1 Punkt unbestätigt
@@ -267,9 +335,3 @@ Die Karten S1-3 bis S2-8 prüfen, ob die Regeln zu echten Missionen passen. Die 
 - [ ] Die Funkausfälle der Missionen 1 bis 8 dauern in Sekunden zusammen: 55, 50, 60, 55, 50, 45, 50, 65
 
 Diese Missionen nicht durch die Platzsuche schicken. In Mission 3 beginnt ein Funkausfall 10 Sekunden nach einem Transfer, dessen Ansage je nach Sprache über 13 Sekunden dauert.
-
-## Testfall: Verteilung
-
-Bei „Standard, 4 Spieler“ enthalten etwa 28 % der Missionen einen Hinterhalt. Ein Test mit 5.000 festen Seeds und einer Toleranz von 25 bis 31 % erkennt eine falsche Wahrscheinlichkeit, ohne zufällig fehlzuschlagen.
-
-Konkrete Zeitpläne pro Seed besser nicht als erwartetes Ergebnis speichern. Schon eine andere Reihenfolge der Würfe ändert sie, obwohl alle Regeln stimmen.

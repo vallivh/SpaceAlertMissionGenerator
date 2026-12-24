@@ -8,22 +8,25 @@ Die App erzeugt Missionen für das Brettspiel Space Alert und spielt sie als Ans
 - `SpaceAlertSwiftTests/`: Tests mit Swift Testing (`@Test`, `#expect`)
 - `Classes/`: alte Objective-C-App, nur als Referenz. Nicht ändern.
 
+## Grundsatz: erst migrieren, dann ändern
+
+- Die Swift-Version übernimmt zuerst die Logik des Originals unverändert, auch dort, wo sie fragwürdig ist. Logikänderungen kommen erst nach der Migration, jede für sich.
+- Moderne Swift-Praxis ist erwünscht, wo sie das Verhalten nicht ändert: `Duration` statt Zeit-Ticks, Typen statt Strings, übergebene Abhängigkeiten, Tests.
+- Lässt sich das Original nicht exakt nachbilden, die Abweichung in der Spezifikation unter „Umsetzung in Swift“ festhalten.
+- Ideen für Logikänderungen nicht umsetzen, sondern in der Spezifikation unter „Spätere Änderungen“ sammeln.
+
 ## Dokumentation
 
 - `docs/missionsgenerator.md`: Regeln und Testfälle des Missionsgenerators
 - `docs/vergleich-android.md`: Vergleich mit der Android-App
 - `docs/README.md`: Übersicht und Links zu Regelheft und Szenariokarten
 
-Lies `docs/missionsgenerator.md`, bevor du am Missionsgenerator arbeitest. Bei Widersprüchen gilt die Spezifikation, nicht der Objective-C-Code. Fällt dir ein Fehler in der Spezifikation auf, sag es, statt still davon abzuweichen.
-
-## Zusammenarbeit
-
-Der Code entsteht überwiegend von Hand. Erkläre, prüfe und schlage vor. Setze größere Teile nur um, wenn ausdrücklich darum gebeten wird.
+Lies `docs/missionsgenerator.md`, bevor du am Missionsgenerator arbeitest. Referenz für die Logik ist der Objective-C-Code, die Spezifikation beschreibt ihn. Passen beide nicht zusammen, sag es, statt still einer Seite zu folgen.
 
 ## Regeln für den Missionsgenerator
 
 - Kein UIKit, SwiftUI oder AVFoundation im Generator.
-- Zeiten sind ganze Hundertstelsekunden (`Int`).
+- Zeiten als `Duration`. Die Spezifikation notiert sie wie das Original in Hundertstelsekunden (cs).
 - Jeder Zufall kommt aus dem übergebenen `RandomNumberGenerator`.
 - Sound-Längen werden von außen übergeben.
 - Sounds immer über `SoundCue` ansprechen, nie über Dateinamen.

@@ -139,16 +139,16 @@ Von diesen acht Missionen haben zwei je 1 ernste Bedrohung, vier haben 2 und zwe
 
 Grundlage bleibt die Spezifikation [Missionsgenerator: Spezifikation und Testfälle](missionsgenerator.md). Die folgenden Punkte ergänzen sie.
 
-**Sofort einbauen:**
+**Schon bei der Migration einbauen**, weil sie das Verhalten nicht ändern:
 
 1. **Echte Uhr.** Die Missionszeit aus `ContinuousClock` berechnen und Pausen abziehen. Fällige Ereignisse nach Zeit abfragen, nicht nach exakt getroffenem Tick.
-2. **Ansagen nie abbrechen.** Der Zeitplan verhindert Überschneidungen. Verspätet sich trotzdem etwas, wartet die nächste Ansage. Nur Hintergrundsound und Rauschen dürfen sofort enden.
-3. **Gemessene Sound-Längen behalten.** Android nimmt für die Schlussansage 10 s an, die Datei dauert 13,2 s.
-4. **Ein Zufallsgenerator für alles.** Auch Funkausfälle müssen den übergebenen Generator nutzen, sonst ist kein Seed reproduzierbar.
-5. **Ereignisse als Liste speichern**, nicht als Dictionary mit der Zeit als Schlüssel. So kann kein Ereignis ein anderes überschreiben.
+2. **Gemessene Sound-Längen behalten.** Android nimmt für die Schlussansage 10 s an, die Datei dauert 13,2 s.
+3. **Ein Zufallsgenerator für alles.** Auch Funkausfälle müssen den übergebenen Generator nutzen, sonst ist kein Seed reproduzierbar.
+4. **Ereignisse als Liste speichern**, nicht als Dictionary mit der Zeit als Schlüssel. So kann kein Ereignis ein anderes überschreiben.
 
-**Als Standard einbauen, in der Spezifikation bereits enthalten:**
+**Nach der Migration einbauen**, als Logikänderung. Zeitfenster und längere Funkausfälle stehen schon in der Spezifikation unter „Spätere Änderungen“:
 
+- **Ansagen nie abbrechen.** Das Original stoppt den laufenden Sound, sobald der nächste startet. Später: Verspätet sich etwas, wartet die nächste Ansage. Nur Hintergrundsound und Rauschen dürfen sofort enden.
 - **Zeitfenster je Bedrohungsart.** Sie vermeiden zum Beispiel ernste interne Bedrohungen auf T+7 und T+8. Umsetzung: iOS-Verteilung würfeln, Fenster prüfen, bei Verstoß neu würfeln, mit fester Obergrenze an Versuchen.
 - **Längere Funkausfälle.** 5 bis 30 s je Ausfall statt 2 bis 14 s, wie auf den offiziellen Karten.
 
