@@ -195,6 +195,9 @@ Diese Punkte weichen technisch vom Original ab. Am Verhalten ändern sie nichts 
 | Platzsuche (bewusst vorgezogen) | bis zu 22 Würfe. Danach entfällt das Ereignis, auch wenn im Fenster noch Platz ist | berechnet alle freien Startzeiten im Raster von 0,01 s und wählt eine davon gleichverteilt. Das Ereignis entfällt nur, wenn wirklich kein Platz ist. Findet das Original einen Platz, ist die Verteilung dieselbe |
 | Entfallene Ereignisse (bewusst vorgezogen) | verschwinden stillschweigend | stehen in einer eigenen Liste, damit Tests und Oberfläche sie sehen |
 | Hintergrundsound (bewusst vorgezogen) | startet am Ende jedes belegten Bereichs neu, bleibt bis zur nächsten Ansage und wird von ihr gestoppt. Lautstärke steigt in Stufen, je Start fest. Kann eine Ansage abschneiden, siehe „Fehler im Original“ | läuft von 0 bis `end` durchgehend in Schleife und ist nicht im Zeitplan. Wechselt genau bei p2 und p3. Lautstärke steigt stetig nach derselben Formel. Während ein anderer Sound läuft, auch `white_noise`, sinkt sie auf 30 % (Wert nach Gehör, nicht aus dem Original). Schneidet keine Ansage mehr ab |
+| Missionsuhr im Player | zählt Timer-Ticks von 0,01 s. Ist der Hauptthread beschäftigt, fallen Ticks aus und die Uhr läuft langsamer als die echte Zeit | folgt der echten Zeit seit dem Start, abzüglich der Pausen. Eine Aktualisierung alle 10 ms holt alles nach, was seit der letzten fällig wurde. Von mehreren nachgeholten Sounds spielt nur der neueste, denn jeder hätte den vorigen gestoppt |
+| Fortsetzen nach einer Pause (bewusst vorgezogen) | `play` auf dem zuletzt gestarteten Sound, auch wenn er schon zu Ende war. `AVAudioPlayer` spielt ihn dann von vorn, die letzte Ansage ist also noch einmal zu hören | setzt nur fort, was pausiert wurde. Ein Sound, der schon zu Ende war, bleibt still |
+| Unterbrechung durch das System | Anruf, Siri oder Wecker halten den Sound an, die Uhr läuft weiter. Die Mission läuft stumm weiter | Hält das System den Ton an (Unterbrechung der Audio-Session, Kopfhörer abgezogen), pausiert der Player wie über die Pause-Taste. Fortgesetzt wird nur von Hand |
 | Kurze Mission, `threatLevel` über 4: Maximum pro Platz | berechnet das Maximum vor der Begrenzung, also 2 Punkte. Über die Oberfläche nicht erreichbar, weil sie `threatLevel` unter 9 Minuten auf 4 begrenzt | begrenzt zuerst, also höchstens 1 Punkt, wie in den Regeln |
 
 ## Testfälle: feste Werte
@@ -289,6 +292,16 @@ Erst nach der Migration umsetzen, jede Änderung für sich mit ihren Testfällen
 | In kurzen Missionen folgt oft zweimal dieselbe Zone, weil die Prüfung auf Viererblöcke ausgelegt ist. | rund ein Drittel bei 4 Bedrohungen | Optional, denn offizielle Missionen wiederholen Zonen auch: Eintrag 3 gegen 4 prüfen, Tausch von 4 mit 5 |
 
 Für Transfers sollte die gesuchte Länge mindestens 10 s betragen, damit auch „complete“ vor dem Missionsende liegt.
+
+### Ansage nach einer Pause wiederholen
+
+Wurde mitten in einer Ansage pausiert, beginnt sie beim Fortsetzen von vorn statt an der unterbrochenen Stelle. Die Missionsuhr springt dafür auf den Start der Ansage zurück, damit alle späteren Zeiten stimmen. Gemeint ist die ganze Ansage, also bei Bedrohungen ab `alert`, nicht nur der einzelne Sound. Pausen außerhalb einer Ansage setzen fort wie bisher.
+
+Testfall: Pause 2 s nach dem Start einer Ansage, Fortsetzen. Die Ansage startet sofort von vorn, die Uhr steht auf dem Start der Ansage, das nächste Ereignis kommt 2 s später als ohne Pause.
+
+### Pause nach Missionsende
+
+Pausiert der Player nach `end`, etwa weil der Missionsbildschirm verschwindet, hält er `operation_ends` an und setzt es nie fort. So macht es auch das Original, weil „Fortsetzen“ nur während der laufenden Mission wirkt. Besser: Nach `end` lässt `pause` den Sound weiterlaufen oder `resume` setzt ihn fort.
 
 ### Zeitfenster je Bedrohungsart
 
