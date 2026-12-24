@@ -28,24 +28,9 @@ enum TestMissions {
         }
     }
 
-    /// Runs every generator step built so far, in the order of the original.
-    static func schedule(_ settings: MissionSettings, seed: UInt64)
-        -> (builder: ScheduleBuilder, phases: PhaseTimes, outageLengths: [Duration]) {
+    /// The mission the real generator makes for `settings` and `seed`.
+    static func mission(_ settings: MissionSettings, seed: UInt64) -> Mission {
         var generator = SeededGenerator(seed: seed)
-        let phases = PhaseTimes(missionLength: settings.missionLength, using: &generator)
-        var builder = ScheduleBuilder(soundDuration: soundDuration)
-        builder.addFixedAnnouncements(phases: phases, isShort: settings.isShort)
-
-        let points = ThreatPoints.distribute(settings: settings, using: &generator)
-        let order = ThreatZones.zoneOrder(isShort: settings.isShort, using: &generator)
-        let threats = ThreatZones.assign(points: points, order: order)
-        builder.addThreats(ThreatTimes.schedule(threats, phases: phases, isShort: settings.isShort, using: &generator))
-
-        builder.addIncomingData(count: settings.incomingData, phases: phases, using: &generator)
-        builder.addDataTransfers(count: settings.dataTransfer, phases: phases, using: &generator)
-
-        let lengths = CommunicationsOutages.lengths(communicationsDown: settings.communicationsDown, using: &generator)
-        builder.addCommunicationsOutages(lengths: lengths, end: phases.end, using: &generator)
-        return (builder, phases, lengths)
+        return MissionGenerator.generate(settings: settings, soundDuration: soundDuration, using: &generator)
     }
 }

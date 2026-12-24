@@ -38,7 +38,7 @@ nonisolated enum CommunicationsOutages {
     }
 }
 
-extension ScheduleBuilder {
+nonisolated extension ScheduleBuilder {
 
     /// Places one outage per length in `[60 s, end]`.
     ///

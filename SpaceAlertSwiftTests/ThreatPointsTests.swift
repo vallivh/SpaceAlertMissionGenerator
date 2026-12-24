@@ -70,8 +70,10 @@ struct ThreatPointsTests {
     @Test(arguments: TestMissions.manySeeds)
     func propertiesHoldForManySeeds(_ settings: MissionSettings) {
         for seed in TestMissions.seeds {
-            var generator = SeededGenerator(seed: seed)
-            let points = ThreatPoints.distribute(settings: settings, using: &generator)
+            var points = Array(repeating: 0, count: ThreatPoints.slotCount)
+            for scheduled in TestMissions.mission(settings, seed: seed).threats {
+                points[scheduled.threat.turn - 1] += scheduled.threat.isSerious ? 2 : 1
+            }
             let phase1 = points[0..<4].reduce(0, +)
             let phase2 = points[4..<8].reduce(0, +)
 

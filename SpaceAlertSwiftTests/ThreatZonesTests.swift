@@ -87,12 +87,9 @@ struct ThreatZonesTests {
     @Test(arguments: TestMissions.manySeeds)
     func propertiesHoldForManySeeds(_ settings: MissionSettings) {
         for seed in TestMissions.seeds {
-            var generator = SeededGenerator(seed: seed)
-            let points = ThreatPoints.distribute(settings: settings, using: &generator)
-            let order = ThreatZones.zoneOrder(isShort: settings.isShort, using: &generator)
-            let threats = ThreatZones.assign(points: points, order: order)
+            let threats = TestMissions.mission(settings, seed: seed).threats.map(\.threat)
 
-            #expect(threats.count == points.filter { $0 > 0 }.count)
+            #expect(threats.map(\.turn) == Set(threats.map(\.turn)).sorted())
             let internalCount = threats.filter { $0.zone == .internal }.count
             #expect(internalCount <= (settings.isShort ? 0 : 2))
             if let first = threats.first, first.turn == 1, first.isSerious {

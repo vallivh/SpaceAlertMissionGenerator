@@ -88,7 +88,7 @@ nonisolated enum FreeSlot {
     }
 }
 
-extension ScheduleBuilder {
+nonisolated extension ScheduleBuilder {
 
     /// Places an event with one sound at a random free time in `start...end` and marks it busy.
     ///

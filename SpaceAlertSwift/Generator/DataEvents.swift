@@ -42,7 +42,7 @@ nonisolated enum DataEvents {
     }
 }
 
-extension ScheduleBuilder {
+nonisolated extension ScheduleBuilder {
 
     /// Places `count` "Incoming data" events, one per window from the start of the table.
     mutating func addIncomingData(count: Int, phases: PhaseTimes,

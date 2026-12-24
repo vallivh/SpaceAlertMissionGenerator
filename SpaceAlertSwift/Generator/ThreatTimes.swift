@@ -76,7 +76,7 @@ nonisolated enum ThreatTimes {
     }
 }
 
-extension Threat {
+nonisolated extension Threat {
     /// "Time T plus n", then the kind of threat and, for external threats, the zone.
     var announcement: [SoundCue] {
         switch (zone, isSerious) {
@@ -89,7 +89,7 @@ extension Threat {
     }
 }
 
-extension ScheduleBuilder {
+nonisolated extension ScheduleBuilder {
 
     /// Adds every threat with its sounds: alert, announcement, repeat, announcement.
     mutating func addThreats(_ threats: [ScheduledThreat]) {

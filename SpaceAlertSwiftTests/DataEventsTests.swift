@@ -96,14 +96,14 @@ struct DataEventsTests {
     @Test(arguments: TestMissions.manySeeds)
     func propertiesHoldForManySeeds(_ settings: MissionSettings) {
         for seed in TestMissions.seeds {
-            let builder = TestMissions.schedule(settings, seed: seed).builder
-            let events = builder.events
+            let mission = TestMissions.mission(settings, seed: seed)
+            let events = mission.events
 
             // Every requested event is either placed or reported as dropped.
             let data = events.filter { $0.kind == .incomingData }.count
             let transfers = events.filter { $0.kind == .dataTransfer }.count
-            #expect(data + builder.dropped.filter { $0 == .incomingData }.count == settings.incomingData)
-            #expect(transfers + builder.dropped.filter { $0 == .dataTransfer }.count == settings.dataTransfer)
+            #expect(data + mission.dropped.filter { $0 == .incomingData }.count == settings.incomingData)
+            #expect(transfers + mission.dropped.filter { $0 == .dataTransfer }.count == settings.dataTransfer)
             #expect(events.filter { $0.kind == .dataTransferComplete }.count == transfers)
 
             #expect(events.allSatisfy { $0.time >= .zero })
@@ -117,7 +117,7 @@ struct DataEventsTests {
                 return event.time...(event.time + TestMissions.soundDuration(cue) + ScheduleBuilder.soundGap)
             }
             for range in searched {
-                for other in builder.busyRanges where other != range && !outageStarts.contains(other.lowerBound) {
+                for other in mission.busyRanges where other != range && !outageStarts.contains(other.lowerBound) {
                     let overlap = min(range.upperBound, other.upperBound) - max(range.lowerBound, other.lowerBound)
                     #expect(overlap <= .milliseconds(100), "seed \(seed): \(range) overlaps \(other)")
                 }

@@ -101,25 +101,34 @@ struct CommunicationsOutagesTests {
     @Test(arguments: TestMissions.manySeeds)
     func propertiesHoldForManySeeds(_ settings: MissionSettings) {
         for seed in TestMissions.seeds {
-            let (builder, _, lengths) = TestMissions.schedule(settings, seed: seed)
-            let downs = builder.events.filter { $0.kind == .communicationsDown }
-            let restoreds = builder.events.filter { $0.kind == .communicationsRestored }
-
-            #expect(downs.count == restoreds.count)
-            #expect(downs.count + builder.dropped.filter { $0 == .communicationsDown }.count == lengths.count)
-            #expect(downs.allSatisfy { $0.time >= .seconds(60) })
-
-            // Outage ranges overlap others by at most the two 0.1 s gaps.
+            let mission = TestMissions.mission(settings, seed: seed)
+            let downs = mission.events.filter { $0.kind == .communicationsDown }
+            let restoreds = mission.events.filter { $0.kind == .communicationsRestored }
             let down = TestMissions.soundDuration(.communicationsDown)
             let restored = TestMissions.soundDuration(.communicationsRestored)
+
+            #expect(downs.count == restoreds.count)
+            #expect(downs.allSatisfy { $0.time >= .seconds(60) })
+
+            // Outages never overlap each other, so the n-th "down" belongs to the n-th "restored".
+            // The rolled lengths are not part of the mission; check the placed ones instead.
+            let lengths = zip(downs, restoreds).map { $1.time - $0.time - down - ScheduleBuilder.soundGap }
+            #expect(lengths.allSatisfy { $0 >= .seconds(2) && $0 <= .milliseconds(13_980) })
+            let total = lengths.reduce(Duration.zero, +)
+            #expect(total <= .seconds(settings.communicationsDown))
+            if !mission.dropped.contains(.communicationsDown) {
+                #expect(total >= .seconds(settings.communicationsDown) - .seconds(2))
+            }
+
+            // Outage ranges overlap others by at most the two 0.1 s gaps.
             for event in downs {
-                let range = builder.busyRanges.first { $0.lowerBound == event.time }
+                let range = mission.busyRanges.first { $0.lowerBound == event.time }
                 guard let range else {
                     Issue.record("seed \(seed): no busy range for outage at \(event.time)")
                     continue
                 }
                 #expect(range.upperBound - range.lowerBound > down + restored)
-                for other in builder.busyRanges where other != range {
+                for other in mission.busyRanges where other != range {
                     let overlap = min(range.upperBound, other.upperBound) - max(range.lowerBound, other.lowerBound)
                     #expect(overlap <= .milliseconds(200), "seed \(seed): \(range) overlaps \(other)")
                 }

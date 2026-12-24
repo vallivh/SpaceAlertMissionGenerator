@@ -3,7 +3,7 @@
 //  SpaceAlert
 //
 
-extension ScheduleBuilder {
+nonisolated extension ScheduleBuilder {
 
     /// Adds the phase and mission-end announcements. Short missions have none for phase 3.
     mutating func addFixedAnnouncements(phases: PhaseTimes, isShort: Bool) {

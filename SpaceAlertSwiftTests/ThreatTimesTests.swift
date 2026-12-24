@@ -111,13 +111,7 @@ struct ThreatTimesTests {
     // MARK: Over many seeds
 
     private func ambushCount(_ settings: MissionSettings, seed: UInt64) -> Int {
-        var generator = SeededGenerator(seed: seed)
-        let phases = PhaseTimes(missionLength: settings.missionLength, using: &generator)
-        let points = ThreatPoints.distribute(settings: settings, using: &generator)
-        let order = ThreatZones.zoneOrder(isShort: settings.isShort, using: &generator)
-        let threats = ThreatZones.assign(points: points, order: order)
-        let scheduled = ThreatTimes.schedule(threats, phases: phases, isShort: settings.isShort, using: &generator)
-        return scheduled.filter(\.isAmbush).count
+        TestMissions.mission(settings, seed: seed).threats.filter(\.isAmbush).count
     }
 
     @Test(arguments: TestMissions.manySeeds)
