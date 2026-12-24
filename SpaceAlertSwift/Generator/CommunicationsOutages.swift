@@ -43,7 +43,7 @@ nonisolated extension ScheduleBuilder {
     /// Places one outage per length in `[60 s, end]`.
     ///
     /// Each outage is "communications down", white noise in a loop and "communications restored",
-    /// marked as one busy range. The search uses the bare sound lengths, like the original.
+    /// marked as one busy range. The search uses the bare sound lengths.
     /// Outages without room are recorded in `dropped`.
     mutating func addCommunicationsOutages(lengths: [Duration], end: Duration,
                                            using generator: inout some RandomNumberGenerator) {

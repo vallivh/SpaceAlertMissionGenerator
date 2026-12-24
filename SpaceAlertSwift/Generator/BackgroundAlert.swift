@@ -13,7 +13,7 @@ nonisolated enum BackgroundAlert {
     static let startVolume = 0.2
     /// Added over the mission, so the volume nears 0.9 at `end`.
     static let volumeRise = 0.7
-    /// Share of the normal volume while another sound plays. Chosen by ear, not from the original.
+    /// Share of the normal volume while another sound plays. Chosen by ear.
     static let duckFactor = 0.3
 
     /// `red_alert_1` before p2, `red_alert_2` before p3, `red_alert_3` after.

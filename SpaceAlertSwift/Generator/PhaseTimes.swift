@@ -37,7 +37,7 @@ nonisolated struct PhaseTimes: Equatable, Sendable {
         self.end = .seconds(60 * missionLength)
     }
 
-    /// Rolls phase 2 first, then phase 3, like the original.
+    /// Rolls phase 2 first, then phase 3.
     init(missionLength: Int, using generator: inout some RandomNumberGenerator) {
         let secondPhaseRoll = Duration.random(below: Self.secondPhaseRollLimit, using: &generator)
         let thirdPhaseRoll = Duration.random(below: Self.thirdPhaseRollLimit, using: &generator)

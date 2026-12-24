@@ -30,8 +30,9 @@ nonisolated enum MissionGenerator {
         .incomingData, .dataTransfer, .communicationsDown, .communicationsRestored,
     ] + (1...2 * ThreatPoints.slotsPerPhase).map { SoundCue.turn($0) })
 
-    /// Generates a mission in the order of the original `setupMission`: phases, fixed
-    /// announcements, threats, incoming data, data transfers, communications outages.
+    /// Generates a mission in this order: phases, fixed announcements, threats, incoming data,
+    /// data transfers, communications outages. The order decides which random numbers each step
+    /// gets and which time ranges are already busy.
     ///
     /// `soundDuration` gives the length of each sound in the chosen voice. All randomness comes
     /// from `generator`, so the same seed gives the same mission.

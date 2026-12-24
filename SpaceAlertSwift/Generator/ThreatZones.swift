@@ -20,15 +20,15 @@ nonisolated struct Threat: Hashable, Sendable {
 
 nonisolated enum ThreatZones {
 
-    /// Order of one block before shuffling. The original inserts 0...3 at the front, which
-    /// gives blue, red, white, internal. Short missions have no internal threats.
+    /// Order of one block before shuffling: blue, red, white, internal.
+    /// Short missions have no internal threats.
     static func unshuffledBlock(isShort: Bool) -> [Zone] {
         isShort ? [.blue, .red, .white] : [.blue, .red, .white, .internal]
     }
 
     /// Two shuffled blocks, joined by `joined(_:_:)`.
     ///
-    /// `roll(n)` must return a number in `0..<n`. Like the original, the block shuffled
+    /// `roll(n)` must return a number in `0..<n`. The block shuffled
     /// second ends up in front.
     static func zoneOrder(isShort: Bool, roll: (Int) -> Int) -> [Zone] {
         let back = shuffled(unshuffledBlock(isShort: isShort), roll: roll)
@@ -40,7 +40,7 @@ nonisolated enum ThreatZones {
         zoneOrder(isShort: isShort) { Int.random(in: 0..<$0, using: &generator) }
     }
 
-    /// Fisher-Yates from the back, as in the original.
+    /// Fisher-Yates from the back.
     static func shuffled(_ block: [Zone], roll: (Int) -> Int) -> [Zone] {
         var block = block
         var j = block.count

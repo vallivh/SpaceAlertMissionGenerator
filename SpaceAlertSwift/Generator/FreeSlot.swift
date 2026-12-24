@@ -5,15 +5,14 @@
 
 /// Finds a random start time in a window that touches no busy range.
 ///
-/// The original rolls up to 22 times and gives up even if there is room. This computes the
-/// free start times instead and picks one of them evenly, which gives the same distribution
-/// as the original whenever the original finds a slot.
+/// Computes all free start times and picks one of them evenly, so it only fails if there
+/// really is no room.
 nonisolated enum FreeSlot {
 
     /// Start time for something lasting `duration` in the window `start...end`, or nil if there is no room.
     ///
-    /// Candidates are `start + i × rollStep` for every `i` the original could roll, so the event
-    /// ends before `end`. A candidate `t` collides with a busy range `x...y` if `t + duration >= x`
+    /// Candidates are `start + i × rollStep` for every `i` with `start + i × rollStep + duration < end`,
+    /// so the event ends before `end`. A candidate `t` collides with a busy range `x...y` if `t + duration >= x`
     /// and `t <= y`; touching counts. `roll(n)` must return a number in `0..<n` and is only
     /// called if there is room.
     static func find(from start: Duration, to end: Duration, duration: Duration,
@@ -92,7 +91,7 @@ nonisolated extension ScheduleBuilder {
 
     /// Places an event with one sound at a random free time in `start...end` and marks it busy.
     ///
-    /// The search uses the bare sound length, like the original; the event then marks
+    /// The search uses the bare sound length; the event then marks
     /// `length + soundGap`. Without room the event is recorded in `dropped`. Returns the start time.
     @discardableResult
     mutating func addAtFreeSlot(_ kind: MissionEventKind, sound: SoundCue, from start: Duration, to end: Duration,

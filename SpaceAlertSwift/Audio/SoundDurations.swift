@@ -42,7 +42,6 @@ nonisolated struct SoundDurations: Sendable {
             guard let url = voice.url(for: cue, in: bundle) else {
                 throw LoadError.missingFile(cue, voice)
             }
-            // Like the original, which asked AVAudioPlayer for the length.
             let seconds = try AVAudioPlayer(contentsOf: url).duration
             guard seconds > 0 else {
                 throw LoadError.invalidDuration(cue, url)

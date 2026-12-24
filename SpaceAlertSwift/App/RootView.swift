@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// Top-level navigation: Setup, Mission and About tabs.
-/// The tab contents are placeholders until the feature views are ported.
+/// The tab contents are still placeholders.
 struct RootView: View {
     var body: some View {
         TabView {

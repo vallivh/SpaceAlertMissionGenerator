@@ -12,6 +12,8 @@ Die Swift-Version übernimmt zuerst die Logik des Originals unverändert. Danach
 - **Umsetzung in Swift** listet technische Unterschiede, die sich nicht vermeiden lassen oder bessere Praxis sind. Am Verhalten ändern sie nichts Spürbares.
 - **Spätere Änderungen** sammelt Korrekturen und neue Regeln für die Zeit nach der Migration, mit eigenen Testfällen.
 
+Abgehakte Testfälle sind in `SpaceAlertSwiftTests/` umgesetzt.
+
 ## Schnittstelle
 
 Zeiten sind im Code `Duration`. Dieses Dokument notiert sie in Sekunden (s), mit Komma als Dezimaltrennzeichen. Das Original rechnet intern in Hundertstelsekunden: Im Code steht dort zum Beispiel 20500 für 205 s. Der Name `missionMilliSeconds` im Original ist deshalb irreführend.
@@ -30,7 +32,13 @@ Zeiten sind im Code `Duration`. Dieses Dokument notiert sie in Sekunden (s), mit
 
 Die Bereiche entsprechen den Schiebereglern in `SetupViewController.xib`. Die Sound-Längen gehören zu den Eingaben, weil sie bestimmen, wo noch Platz ist. „Data transfer“ dauert je nach Sprache zwischen 9,1 und 13,5 Sekunden.
 
-**Ausgabe** ist eine nach Zeit sortierte Liste von Ereignissen mit Zeitpunkt, Art und Sounds. Die Art ist ein `enum` ohne übersetzten Text. Dazu kommt die Liste der Bedrohungen mit T-Nummer, Stärke und Zone, die später die Auswertung braucht.
+**Ausgabe** ist eine `Mission` aus `MissionGenerator.generate(settings:soundDuration:using:)`:
+
+- Ereignisse als nach Zeit sortierte Liste mit Zeitpunkt, Art und Sounds. Die Art ist ein `enum` ohne übersetzten Text. Ereignisse mit gleichem Zeitpunkt behalten die Reihenfolge, in der sie entstanden sind.
+- Bedrohungen mit T-Nummer, Stärke, Zone, Zeitpunkt und Hinterhalt, für die spätere Auswertung
+- Phasengrenzen `p2`, `p3` und `end`
+- entfallene Ereignisse, siehe „Umsetzung in Swift“
+- belegte Bereiche, nur für Tests und Fehlersuche. Der Player braucht sie nicht.
 
 **Voreinstellungen** aus dem Setup-Bildschirm, praktisch als Testeingaben:
 
@@ -233,33 +241,33 @@ Diese Tests brauchen keinen Zufall. Dafür die Zufallswerte als Parameter in kle
 
 **Fenster und Funkausfall:**
 
-- [ ] Fenster `[410, 420]` mit Dauer 10,65 liefert „kein Platz“ und stürzt nicht ab
-- [ ] Vollständig belegtes Fenster liefert „kein Platz“, ohne zu würfeln
-- [ ] Ein Fenster mit genau einer freien Startzeit liefert genau diese
-- [ ] Eine Lücke von 0,5 s unter 99 s Startzeiten wird immer gefunden. Das Original findet sie mit 22 Würfen nur etwa jedes zehnte Mal
-- [ ] Ein Ereignis ohne Platz steht in der Liste der entfallenen Ereignisse
-- [ ] `communicationsDown` 0 bis 2 erzeugen keinen Ausfall
-- [ ] `communicationsDown` 3 erzeugt genau einen Ausfall von 2 bis 3 s, wenn Platz ist
+- [x] Fenster `[410, 420]` mit Dauer 10,65 liefert „kein Platz“ und stürzt nicht ab
+- [x] Vollständig belegtes Fenster liefert „kein Platz“, ohne zu würfeln
+- [x] Ein Fenster mit genau einer freien Startzeit liefert genau diese
+- [x] Eine Lücke von 0,5 s unter 99 s Startzeiten wird immer gefunden. Das Original findet sie mit 22 Würfen nur etwa jedes zehnte Mal
+- [x] Ein Ereignis ohne Platz steht in der Liste der entfallenen Ereignisse
+- [x] `communicationsDown` 0 bis 2 erzeugen keinen Ausfall
+- [x] `communicationsDown` 3 erzeugt genau einen Ausfall von 2 bis 3 s, wenn Platz ist
 
 ## Testfälle: Eigenschaften über viele Seeds
 
 Jede Eigenschaft mit etwa 500 Seeds je Voreinstellung prüfen, dazu mit den Extremwerten 7 Minuten / 10 Transfers / 5 Daten / 100 Sekunden Funkausfall und mit `threatLevel` 16 bei 14 Minuten. Die Sound-Längen dabei fest vorgeben, zum Beispiel 10,21 s für `data_transfer` und 3,81 s für `incoming_data`.
 
-- [ ] Gleicher Seed ergibt den gleichen Zeitplan
-- [ ] Bereiche aus der Platzsuche überschneiden andere belegte Bereiche um höchstens 0,1 s, Funkausfälle um höchstens 0,2 s
-- [ ] Kein Ereignis liegt vor 0
-- [ ] Die Bedrohungspunkte ergeben zusammen `threatLevel`, in kurzen Missionen höchstens 4
-- [ ] In langen Missionen unterscheiden sich die Punkte beider Phasen um höchstens 1
-- [ ] Kein Platz hat mehr als 2 Punkte, bis `threatLevel` 4 höchstens 1 Punkt
-- [ ] Eine ernste Bedrohung auf T+1 liegt immer in Zone Weiß
-- [ ] Höchstens zwei interne Bedrohungen, in kurzen Missionen keine
-- [ ] Höchstens ein Hinterhalt, in kurzen Missionen keiner
-- [ ] Kurze Missionen enthalten keine Ansage zu Phase 3
+- [x] Gleicher Seed ergibt den gleichen Zeitplan
+- [x] Bereiche aus der Platzsuche überschneiden andere belegte Bereiche um höchstens 0,1 s, Funkausfälle um höchstens 0,2 s
+- [x] Kein Ereignis liegt vor 0
+- [x] Die Bedrohungspunkte ergeben zusammen `threatLevel`, in kurzen Missionen höchstens 4
+- [x] In langen Missionen unterscheiden sich die Punkte beider Phasen um höchstens 1
+- [x] Kein Platz hat mehr als 2 Punkte, bis `threatLevel` 4 höchstens 1 Punkt
+- [x] Eine ernste Bedrohung auf T+1 liegt immer in Zone Weiß
+- [x] Höchstens zwei interne Bedrohungen, in kurzen Missionen keine
+- [x] Höchstens ein Hinterhalt, in kurzen Missionen keiner
+- [x] Kurze Missionen enthalten keine Ansage zu Phase 3
 
 Für die Funkausfälle zusätzlich, geprüft vor der Platzsuche:
 
-- [ ] Jeder Ausfall dauert 2 bis 13,98 s
-- [ ] Die Längen ergeben zusammen höchstens `communicationsDown` Sekunden und mindestens 2 s weniger
+- [x] Jeder Ausfall dauert 2 bis 13,98 s
+- [x] Die Längen ergeben zusammen höchstens `communicationsDown` Sekunden und mindestens 2 s weniger
 
 ## Testfall: Verteilung
 

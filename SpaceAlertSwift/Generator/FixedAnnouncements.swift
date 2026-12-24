@@ -20,7 +20,7 @@ nonisolated extension ScheduleBuilder {
         if !isShort {
             add(.secondPhaseEndsIn1Minute, at: p3 - .seconds(63), sounds: [.secondPhaseEndsIn1Minute])
             add(.secondPhaseEndsIn20Seconds, at: p3 - .seconds(23), sounds: [.secondPhaseEndsIn20Seconds])
-            // 11 s, not 10 s as in phase 1: taken over from the original. See
+            // 11 s, not 10 s as in phase 1. See
             // "Countdown an der Phasengrenze ausrichten" in docs/missionsgenerator.md.
             add(.secondPhaseEndsIn7Seconds, at: p3 - .seconds(11), sounds: [.secondPhaseEnds, .thirdPhaseBegins])
             add(.thirdPhaseBegins, at: p3 - .seconds(3))

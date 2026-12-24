@@ -46,7 +46,7 @@ struct ThreatZonesTests {
 
     // MARK: Building and assigning
 
-    @Test func shuffleRollsLikeTheOriginal() {
+    @Test func shuffleRollsFromTheBack() {
         var ranges: [Int] = []
         let order = ThreatZones.zoneOrder(isShort: false) { upperBound in
             ranges.append(upperBound)

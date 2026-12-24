@@ -14,7 +14,7 @@ nonisolated enum DataEvents {
     /// "Data transfer complete" follows every transfer after this time. It is text only.
     static let transferDuration: Duration = .seconds(10)
 
-    /// Windows for "Incoming data" 1 to 5. Not limited to the mission end, like the original.
+    /// Windows for "Incoming data" 1 to 5. Not limited to the mission end.
     static func incomingDataWindows(phases: PhaseTimes) -> [TimeWindow] {
         let (p2, p3, end) = (phases.secondPhase, phases.thirdPhase, phases.end)
         let early = TimeWindow(start: .milliseconds(300), end: p2)
@@ -22,7 +22,7 @@ nonisolated enum DataEvents {
         return [early, early, phase2, phase2, TimeWindow(start: p3, end: end)]
     }
 
-    /// Windows for "Data transfer" 1 to 10. Not limited to the mission end, like the original.
+    /// Windows for "Data transfer" 1 to 10. Not limited to the mission end.
     static func dataTransferWindows(phases: PhaseTimes) -> [TimeWindow] {
         let (p2, p3, end) = (phases.secondPhase, phases.thirdPhase, phases.end)
         let phase2 = TimeWindow(start: p2, end: p3)

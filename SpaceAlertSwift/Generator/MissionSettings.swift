@@ -5,7 +5,7 @@
 
 /// The five inputs of the mission generator.
 ///
-/// Ranges match the sliders in the original `SetupViewController.xib`. Out-of-range values are clamped.
+/// Out-of-range values are clamped.
 nonisolated struct MissionSettings: Hashable, Sendable {
 
     static let missionLengthRange = 7...14
@@ -43,14 +43,13 @@ nonisolated struct MissionSettings: Hashable, Sendable {
     }
 
     /// Threat level the generator works with: at most 4 in short missions.
-    ///
-    /// The original writes the clamped value back into the user's settings; this only clamps for generating.
+    /// `threatLevel` itself stays unchanged.
     var effectiveThreatLevel: Int {
         isShort ? min(threatLevel, Self.maximumShortMissionThreatLevel) : threatLevel
     }
 }
 
-/// Mission types from the original setup screen, in the order of its picker ("Custom" omitted).
+/// Preset mission types. The case order is the display order.
 nonisolated enum MissionPreset: CaseIterable, Sendable {
     case standard4Players
     case standard5Players

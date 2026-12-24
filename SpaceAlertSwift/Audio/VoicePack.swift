@@ -38,7 +38,7 @@ nonisolated enum VoicePack: String, CaseIterable, Identifiable, Sendable {
 
     /// The voice to use for the whole post-mission walkthrough.
     ///
-    /// "Original" voices have no walkthrough recordings. Like the original app, the entire
+    /// "Original" voices have no walkthrough recordings. The entire
     /// walkthrough switches to the modern voice of the same language, so one sentence
     /// is never spoken by two different speakers.
     var walkthroughVoice: VoicePack {
@@ -52,7 +52,7 @@ nonisolated enum VoicePack: String, CaseIterable, Identifiable, Sendable {
     }
 
     /// The location of the recording for `cue`, falling back to the default voice if this
-    /// voice lacks it (as the original app did). Returns `nil` only if neither has the cue.
+    /// voice lacks it. Returns `nil` only if neither has the cue.
     func url(for cue: SoundCue, in bundle: Bundle = .main) -> URL? {
         for voice in [self, .default] {
             if let url = bundle.url(

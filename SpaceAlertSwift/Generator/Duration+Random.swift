@@ -4,7 +4,7 @@
 //
 
 extension Duration {
-    /// Resolution of the original's random rolls (its clock ticked in hundredths of a second).
+    /// Resolution of all random time rolls.
     nonisolated static let rollStep: Duration = .milliseconds(10)
 
     /// Random duration in `0..<upperBound`, in steps of `rollStep`.
