@@ -26,7 +26,7 @@ Lies `docs/missionsgenerator.md`, bevor du am Missionsgenerator arbeitest. Refer
 ## Regeln für den Missionsgenerator
 
 - Kein UIKit, SwiftUI oder AVFoundation im Generator.
-- Zeiten als `Duration`. Die Spezifikation notiert sie wie das Original in Hundertstelsekunden (cs).
+- Zeiten als `Duration`, im Code in Sekunden oder Millisekunden geschrieben. Die Spezifikation notiert sie in Sekunden. Das Original rechnet in Hundertstelsekunden, davon bleiben nur die Würfe in Schritten von 10 ms.
 - Jeder Zufall kommt aus dem übergebenen `RandomNumberGenerator`.
 - Sound-Längen werden von außen übergeben.
 - Sounds immer über `SoundCue` ansprechen, nie über Dateinamen.
