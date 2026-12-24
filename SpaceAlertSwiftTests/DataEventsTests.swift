@@ -109,14 +109,15 @@ struct DataEventsTests {
             #expect(events.allSatisfy { $0.time >= .zero })
 
             // Ranges from the free-slot search overlap others by at most the 0.1 s gap.
-            let ranges = builder.busyRanges
-            for (index, range) in ranges.enumerated() {
-                for other in ranges[..<index] {
+            let searched = events.compactMap { event -> ClosedRange<Duration>? in
+                guard let cue = event.sounds.first?.cue,
+                      event.kind == .incomingData || event.kind == .dataTransfer else { return nil }
+                return event.time...(event.time + TestMissions.soundDuration(cue) + ScheduleBuilder.soundGap)
+            }
+            for range in searched {
+                for other in builder.busyRanges where other != range {
                     let overlap = min(range.upperBound, other.upperBound) - max(range.lowerBound, other.lowerBound)
-                    let isSearched = index >= ranges.count - data - transfers
-                    if isSearched {
-                        #expect(overlap <= .milliseconds(100), "seed \(seed): \(range) overlaps \(other)")
-                    }
+                    #expect(overlap <= .milliseconds(100), "seed \(seed): \(range) overlaps \(other)")
                 }
             }
         }
