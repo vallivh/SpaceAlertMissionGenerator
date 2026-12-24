@@ -184,6 +184,7 @@ Diese Punkte weichen technisch vom Original ab. Am Verhalten ändern sie nichts 
 | Ereignisse nach `end` | stehen im Zeitplan, der Timer stoppt bei „Mission beendet“. Der laufende Sound spielt weiter | stehen im Zeitplan. Ab `end` startet nichts mehr, der laufende Sound spielt zu Ende. Wichtig, weil `operation_ends` in allen Sprachen über `end` hinausreicht, um 1,1 bis 8,4 s |
 | Eingaben außerhalb der Bereiche | durch die Schieberegler ausgeschlossen | `MissionSettings` begrenzt jeden Wert auf seinen Bereich |
 | Kurze Mission, `threatLevel` über 4 | Generator schreibt 4 in die Einstellungen zurück | Generator begrenzt nur intern |
+| Kurze Mission, `threatLevel` über 4: Maximum pro Platz | berechnet das Maximum vor der Begrenzung, also 2 Punkte. Über die Oberfläche nicht erreichbar, weil sie `threatLevel` unter 9 Minuten auf 4 begrenzt | begrenzt zuerst, also höchstens 1 Punkt, wie in den Regeln |
 
 ## Testfälle: feste Werte
 
