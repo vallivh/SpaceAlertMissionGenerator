@@ -7,9 +7,6 @@ import Foundation
 
 /// A single spoken announcement or sound effect, backed by one mp3 file per voice pack.
 ///
-/// Replaces the comma-separated sound name strings of the original implementation
-/// (e.g. `"alert,time_t_plus_1,threat,zone_red"` becomes `[.alert, .turn(1), .threat, .zoneRed]`).
-///
 /// When adding a case, also add it to `allCases` below; the compiler cannot check that list.
 nonisolated enum SoundCue: Hashable, Sendable {
 
