@@ -72,7 +72,9 @@ Auch kurze Missionen berechnen `p3`. Es dient dort als Fenstergrenze für Daten,
 | Mission endet in 7 Sekunden | end − 7 | `operation_ends` | ja |
 | Mission beendet | end | nur Text | ja |
 
-**Belegte Bereiche:** Jede Ansage belegt die Zeit von ihrem Start bis zum Ende des letzten Sounds. Mehrere Sounds laufen nacheinander, jeder zählt mit `Dauer + 0,1 s`. Reine Textereignisse belegen nichts.
+**Belegte Bereiche:** Jede Ansage belegt die Zeit von ihrem Start bis zum Ende des letzten Sounds. Mehrere Sounds laufen nacheinander, jeder zählt mit `Dauer + 0,1 s`. Reine Textereignisse belegen nichts, Alarmsounds (`red_alert_1` bis `red_alert_3`) ebenfalls nicht.
+
+Beim Abspielen stoppt jeder neue Sound den gerade laufenden. Überschneiden sich zwei Sounds, wird der frühere abgeschnitten.
 
 ## Regeln: Bedrohungen verteilen
 
@@ -179,7 +181,7 @@ Diese Punkte weichen technisch vom Original ab. Am Verhalten ändern sie nichts 
 | Ereignisse | übersetzter Text und Dateinamen | `enum` für die Art, `SoundCue` für Sounds. Der Text entsteht in der Oberfläche |
 | Zufall | `arc4random` | übergebener Generator. Gleicher Seed, gleicher Zeitplan. Die Zeitpläne des Originals lassen sich nicht nachstellen |
 | Leeres oder negatives Fenster (`b − Dauer − a ≤ 0`) | `arc4random() % negativ` liefert eine unsinnige Zeit weit außerhalb der Mission, das Ereignis wird nie gespielt. Bei genau 0 liegt es am Fensteranfang | Ereignis entfällt |
-| Ereignisse nach `end` | stehen im Zeitplan, der Timer stoppt bei „Mission beendet“ | stehen im Zeitplan, die Wiedergabe stoppt bei `end` |
+| Ereignisse nach `end` | stehen im Zeitplan, der Timer stoppt bei „Mission beendet“. Der laufende Sound spielt weiter | stehen im Zeitplan. Ab `end` startet nichts mehr, der laufende Sound spielt zu Ende. Wichtig, weil `operation_ends` in allen Sprachen über `end` hinausreicht, um 1,1 bis 8,4 s |
 | Eingaben außerhalb der Bereiche | durch die Schieberegler ausgeschlossen | `MissionSettings` begrenzt jeden Wert auf seinen Bereich |
 | Kurze Mission, `threatLevel` über 4 | Generator schreibt 4 in die Einstellungen zurück | Generator begrenzt nur intern |
 
@@ -307,6 +309,16 @@ Ein einzelner Ausfall dauert 5 bis 30 Sekunden, wie auf den offiziellen Karten. 
 
 Bei 45 Sekunden ergibt das meist 3 Ausfälle von im Schnitt 16 Sekunden. Die acht vollen offiziellen Missionen haben zusammen je 45 bis 65 Sekunden, die Voreinstellung liegt also am unteren Rand.
 
+### Countdown an der Phasengrenze ausrichten
+
+`first_phase_ends` startet bei `p2 − 10`, `second_phase_ends` bei `p3 − 11`. Der Grund für die Asymmetrie steht nirgends. Vermutlich wurden beide Werte nach Gehör auf „English -- Original“ abgestimmt: Dort ist `second_phase_ends` 0,6 s länger, und beide Countdowns enden höchstens 0,3 s neben der Grenze.
+
+In den anderen Sprachen passt das nicht. Gemessen an der Dateilänge endet der Countdown je nach Stimme zwischen 3,35 s vor und 1,21 s nach der Grenze, in Phase 2 meist rund 1 s früher als in Phase 1. Stille am Dateiende ist dabei nicht abgezogen, der gesprochene Countdown endet also womöglich noch früher.
+
+Empfehlung: `first_phase_ends` bei `p2 − Dauer(first_phase_ends)` starten, `second_phase_ends` bei `p3 − Dauer(second_phase_ends)`. Der Sound zu „Phase beginnt“ folgt wie bisher. Vorher anhören, ob die Dateien Stille am Ende haben. Wenn ja, die Stille kürzen oder pro Stimme einen Ausgleich festlegen.
+
+Die Ansage „endet in 20 Sekunden“ bleibt frei: Sie dauert höchstens 4,83 s und endet damit spätestens bei `p − 18`, der längste Countdown beginnt bei `p − 11,42`.
+
 ### Ergebnis in der Nachbildung
 
 Mit allen Korrekturen, den Zeitfenstern und den längeren Funkausfällen gab es keine Überschneidungen, keine Ereignisse nach Missionsende und keine Verstöße gegen die Zeitfenster. Geprüft wurden 33.600 Missionen über alle Längen und Schwierigkeiten mit den deutschen Sounds von Claudia.
@@ -319,6 +331,7 @@ Feste Werte:
 - [ ] Zonenliste mit ernster Bedrohung auf T+1, B W I R · I W R B: ungültig, neu würfeln
 - [ ] `communicationsDown` 0 bis 4 erzeugen keinen Ausfall
 - [ ] `communicationsDown` 5 erzeugt genau einen Ausfall von 5 s, wenn Platz ist
+- [ ] Mit den Sound-Längen jeder Stimme enden `first_phase_ends` genau bei `p2` und `second_phase_ends` genau bei `p3`
 
 Eigenschaften über viele Seeds:
 
