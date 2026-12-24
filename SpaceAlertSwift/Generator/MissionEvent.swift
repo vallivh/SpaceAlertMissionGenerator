@@ -18,6 +18,7 @@ nonisolated enum MissionEventKind: Hashable, Sendable {
     case operationEndsIn20Seconds
     case operationEndsIn7Seconds
     case operationEnded
+    case threat(Threat)
 }
 
 /// A sound with its own start time. The sounds of one announcement play one after another.
