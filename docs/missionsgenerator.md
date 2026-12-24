@@ -116,7 +116,7 @@ Daten, Transfers und Funkausfälle liegen an zufälligen Stellen in einem Fenste
 
 1. `t = a + r(b − Dauer − a)` würfeln. Gesucht wird mit der reinen Sound-Länge, ohne den Zuschlag von 0,1 s.
 2. Kollision mit einem Bereich `[x, y]` besteht, wenn `t + Dauer ≥ x` und `t ≤ y`. Gleichheit zählt also als Kollision.
-3. Bei Kollision neu würfeln. Nach 22 erfolglosen Versuchen entfällt das Ereignis ersatzlos.
+3. Bei Kollision neu würfeln. Nach 22 erfolglosen Versuchen entfällt das Ereignis ersatzlos. Swift sucht hier anders, siehe „Umsetzung in Swift“.
 4. Bei Erfolg den Bereich sofort als belegt eintragen, nun mit `Dauer + 0,1 s`.
 
 Die Fenster werden nicht auf `end` begrenzt. Ereignisse können also nach dem Missionsende liegen und werden dann nie abgespielt.
@@ -184,6 +184,8 @@ Diese Punkte weichen technisch vom Original ab. Am Verhalten ändern sie nichts 
 | Ereignisse nach `end` | stehen im Zeitplan, der Timer stoppt bei „Mission beendet“. Der laufende Sound spielt weiter | stehen im Zeitplan. Ab `end` startet nichts mehr, der laufende Sound spielt zu Ende. Wichtig, weil `operation_ends` in allen Sprachen über `end` hinausreicht, um 1,1 bis 8,4 s |
 | Eingaben außerhalb der Bereiche | durch die Schieberegler ausgeschlossen | `MissionSettings` begrenzt jeden Wert auf seinen Bereich |
 | Kurze Mission, `threatLevel` über 4 | Generator schreibt 4 in die Einstellungen zurück | Generator begrenzt nur intern |
+| Platzsuche (bewusst vorgezogen) | bis zu 22 Würfe. Danach entfällt das Ereignis, auch wenn im Fenster noch Platz ist | berechnet alle freien Startzeiten im Raster von 0,01 s und wählt eine davon gleichverteilt. Das Ereignis entfällt nur, wenn wirklich kein Platz ist. Findet das Original einen Platz, ist die Verteilung dieselbe |
+| Entfallene Ereignisse (bewusst vorgezogen) | verschwinden stillschweigend | stehen in einer eigenen Liste, damit Tests und Oberfläche sie sehen |
 | Kurze Mission, `threatLevel` über 4: Maximum pro Platz | berechnet das Maximum vor der Begrenzung, also 2 Punkte. Über die Oberfläche nicht erreichbar, weil sie `threatLevel` unter 9 Minuten auf 4 begrenzt | begrenzt zuerst, also höchstens 1 Punkt, wie in den Regeln |
 
 ## Testfälle: feste Werte
@@ -231,7 +233,10 @@ Diese Tests brauchen keinen Zufall. Dafür die Zufallswerte als Parameter in kle
 **Fenster und Funkausfall:**
 
 - [ ] Fenster `[410, 420]` mit Dauer 10,65 liefert „kein Platz“ und stürzt nicht ab
-- [ ] Vollständig belegtes Fenster liefert nach 22 Versuchen „kein Platz“
+- [ ] Vollständig belegtes Fenster liefert „kein Platz“, ohne zu würfeln
+- [ ] Ein Fenster mit genau einer freien Startzeit liefert genau diese
+- [ ] Eine Lücke von 0,5 s unter 99 s Startzeiten wird immer gefunden. Das Original findet sie mit 22 Würfen nur etwa jedes zehnte Mal
+- [ ] Ein Ereignis ohne Platz steht in der Liste der entfallenen Ereignisse
 - [ ] `communicationsDown` 0 bis 2 erzeugen keinen Ausfall
 - [ ] `communicationsDown` 3 erzeugt genau einen Ausfall von 2 bis 3 s, wenn Platz ist
 
@@ -309,6 +314,12 @@ Ein einzelner Ausfall dauert 5 bis 30 Sekunden, wie auf den offiziellen Karten. 
 3. Platz suchen und eintragen wie im Original.
 
 Bei 45 Sekunden ergibt das meist 3 Ausfälle von im Schnitt 16 Sekunden. Die acht vollen offiziellen Missionen haben zusammen je 45 bis 65 Sekunden, die Voreinstellung liegt also am unteren Rand.
+
+### Mindestabstand zwischen Ansagen
+
+Die Platzsuche verbietet nur, dass sich Ansagen berühren. Zwei Ansagen dürfen also 0,01 s nacheinander folgen, und die Spieler hören zwei Meldungen ohne Pause. Optional einen Mindestabstand einführen, zum Beispiel 1 bis 2 s: Jeder belegte Bereich wird bei der Suche zusätzlich um diesen Abstand verbreitert. Der Wert ist noch offen und verändert das Spielgefühl, deshalb vorher ausprobieren.
+
+Testfall: Mit Mindestabstand `m` liegt zwischen dem Ende eines belegten Bereichs und dem Start eines gesuchten Ereignisses immer mindestens `m`.
 
 ### Countdown an der Phasengrenze ausrichten
 

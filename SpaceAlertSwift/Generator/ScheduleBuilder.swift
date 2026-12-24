@@ -14,8 +14,10 @@ nonisolated struct ScheduleBuilder {
     /// Time taken by announcements, from the start of the first sound to the end of the last
     /// sound plus `soundGap`. In the order they were added, like the original.
     private(set) var busyRanges: [ClosedRange<Duration>] = []
+    /// Events that found no room, in the order they were tried. The original drops them silently.
+    private(set) var dropped: [MissionEventKind] = []
 
-    private let soundDuration: (SoundCue) -> Duration
+    let soundDuration: (SoundCue) -> Duration
 
     init(soundDuration: @escaping (SoundCue) -> Duration) {
         self.soundDuration = soundDuration
@@ -36,5 +38,10 @@ nonisolated struct ScheduleBuilder {
         let event = MissionEvent(time: time, kind: kind, sounds: sounds)
         let index = events.firstIndex { $0.time > time } ?? events.endIndex
         events.insert(event, at: index)
+    }
+
+    /// Records an event that found no room.
+    mutating func recordDropped(_ kind: MissionEventKind) {
+        dropped.append(kind)
     }
 }
