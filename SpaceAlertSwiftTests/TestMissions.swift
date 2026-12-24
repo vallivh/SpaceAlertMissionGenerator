@@ -17,4 +17,31 @@ enum TestMissions {
 
     /// Seeds per settings in the many-seeds tests.
     static let seeds: Range<UInt64> = 0..<500
+
+    /// Fixed sound lengths as suggested in docs/missionsgenerator.md.
+    static func soundDuration(_ cue: SoundCue) -> Duration {
+        switch cue {
+        case .dataTransfer: .milliseconds(10_210)
+        case .incomingData: .milliseconds(3_810)
+        case .firstPhaseEnds, .secondPhaseEnds, .operationEnds: .seconds(9)
+        default: .seconds(2)
+        }
+    }
+
+    /// Runs every generator step built so far, in the order of the original.
+    static func schedule(_ settings: MissionSettings, seed: UInt64) -> (builder: ScheduleBuilder, phases: PhaseTimes) {
+        var generator = SeededGenerator(seed: seed)
+        let phases = PhaseTimes(missionLength: settings.missionLength, using: &generator)
+        var builder = ScheduleBuilder(soundDuration: soundDuration)
+        builder.addFixedAnnouncements(phases: phases, isShort: settings.isShort)
+
+        let points = ThreatPoints.distribute(settings: settings, using: &generator)
+        let order = ThreatZones.zoneOrder(isShort: settings.isShort, using: &generator)
+        let threats = ThreatZones.assign(points: points, order: order)
+        builder.addThreats(ThreatTimes.schedule(threats, phases: phases, isShort: settings.isShort, using: &generator))
+
+        builder.addIncomingData(count: settings.incomingData, phases: phases, using: &generator)
+        builder.addDataTransfers(count: settings.dataTransfer, phases: phases, using: &generator)
+        return (builder, phases)
+    }
 }

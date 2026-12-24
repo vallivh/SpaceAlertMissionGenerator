@@ -20,6 +20,8 @@ nonisolated enum MissionEventKind: Hashable, Sendable {
     case operationEnded
     case threat(Threat)
     case incomingData
+    case dataTransfer
+    case dataTransferComplete
 }
 
 /// A sound with its own start time. The sounds of one announcement play one after another.
