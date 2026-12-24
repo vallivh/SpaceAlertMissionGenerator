@@ -19,6 +19,17 @@ nonisolated struct Mission: Equatable, Sendable {
 
 nonisolated enum MissionGenerator {
 
+    /// Every cue whose length `generate` may ask `soundDuration` for. The looping sounds
+    /// (`whiteNoise`, `redAlert`) are scheduled but never measured, so they are not listed.
+    static let measuredCues: Set<SoundCue> = Set([
+        .beginFirstPhase, .firstPhaseEndsIn1Minute, .firstPhaseEndsIn20Seconds, .firstPhaseEnds,
+        .secondPhaseBegins, .secondPhaseEndsIn1Minute, .secondPhaseEndsIn20Seconds, .secondPhaseEnds,
+        .thirdPhaseBegins, .operationEndsIn1Minute, .operationEndsIn20Seconds, .operationEnds,
+        .alert, .threat, .seriousThreat, .internalThreat, .seriousInternalThreat,
+        .zoneWhite, .zoneRed, .zoneBlue, .repeat,
+        .incomingData, .dataTransfer, .communicationsDown, .communicationsRestored,
+    ] + (1...2 * ThreatPoints.slotsPerPhase).map { SoundCue.turn($0) })
+
     /// Generates a mission in the order of the original `setupMission`: phases, fixed
     /// announcements, threats, incoming data, data transfers, communications outages.
     ///
