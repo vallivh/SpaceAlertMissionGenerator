@@ -120,11 +120,9 @@ struct ThreatTimesTests {
         return scheduled.filter(\.isAmbush).count
     }
 
-    @Test(arguments: MissionPreset.allCases.map(\.settings) + [
-        MissionSettings(missionLength: 14, threatLevel: 16, incomingData: 0, dataTransfer: 0, communicationsDown: 0),
-    ])
+    @Test(arguments: TestMissions.manySeeds)
     func atMostOneAmbushAndNoneInShortMissions(_ settings: MissionSettings) {
-        for seed in 0..<500 as Range<UInt64> {
+        for seed in TestMissions.seeds {
             #expect(ambushCount(settings, seed: seed) <= (settings.isShort ? 0 : 1))
         }
     }

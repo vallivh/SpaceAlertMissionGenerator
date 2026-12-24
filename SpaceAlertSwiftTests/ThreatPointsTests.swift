@@ -67,16 +67,9 @@ struct ThreatPointsTests {
 
     // MARK: Properties over many seeds
 
-    private static let cases: [MissionSettings] = MissionPreset.allCases.map(\.settings) + [
-        MissionSettings(missionLength: 7, threatLevel: 16, incomingData: 5, dataTransfer: 10, communicationsDown: 100),
-        MissionSettings(missionLength: 14, threatLevel: 16, incomingData: 0, dataTransfer: 0, communicationsDown: 0),
-        MissionSettings(missionLength: 9, threatLevel: 4, incomingData: 0, dataTransfer: 0, communicationsDown: 0),
-        MissionSettings(missionLength: 9, threatLevel: 5, incomingData: 0, dataTransfer: 0, communicationsDown: 0),
-    ]
-
-    @Test(arguments: cases)
+    @Test(arguments: TestMissions.manySeeds)
     func propertiesHoldForManySeeds(_ settings: MissionSettings) {
-        for seed in 0..<500 as Range<UInt64> {
+        for seed in TestMissions.seeds {
             var generator = SeededGenerator(seed: seed)
             let points = ThreatPoints.distribute(settings: settings, using: &generator)
             let phase1 = points[0..<4].reduce(0, +)
