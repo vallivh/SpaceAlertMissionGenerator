@@ -89,7 +89,7 @@ nonisolated enum MissionType: String, CaseIterable, Sendable {
             full = MissionSettings(missionLength: 10, threatLevel: 6, incomingData: 2, dataTransfer: 4, communicationsDown: 40)
             unconfirmedPoints = 1
         case .standard:
-            full = MissionSettings(missionLength: 10, threatLevel: 8, incomingData: 2, dataTransfer: 3, communicationsDown: 45)
+            full = MissionSettings(missionLength: 10, threatLevel: 8, incomingData: 2, dataTransfer: 3, communicationsDown: 50)
             unconfirmedPoints = 1
         case .easyDoubleAction:
             full = MissionSettings(missionLength: 13, threatLevel: 10, incomingData: 2, dataTransfer: 6, communicationsDown: 65)

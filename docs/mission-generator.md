@@ -46,7 +46,7 @@ The ranges match the sliders in `SetupViewController.xib`. The sound lengths are
 | --- | --- | --- | --- | --- | --- | --- |
 | Training (2 Phases) | 7 | 3 | 2 | 2 | 0 | 0 |
 | Simulation | 10 | 6 | 2 | 4 | 40 | 1 |
-| Standard | 10 | 8 | 2 | 3 | 45 | 1 |
+| Standard | 10 | 8 | 2 | 3 | 50 | 1 |
 | Easy Double Action | 13 | 10 | 2 | 6 | 65 | 2 |
 | Standard Double Action | 14 | 12 | 2 | 6 | 70 | 2 |
 
@@ -344,7 +344,7 @@ A single outage lasts 5 to 30 seconds, as on the official cards. The original on
 2. If less than 5 s remain after subtracting `length`: `length = rest` if `rest` is at most 30 s, otherwise `length = rest − 5`. `rest` here means the value before subtracting. Then reduce `rest` by `length`.
 3. Search for a free slot and enter it as in the original.
 
-At 45 seconds this usually gives 3 outages of 16 seconds on average. The eight full official missions each have 45 to 65 seconds in total, so the preset is at the lower end. The 18 Double Action missions have 55 to 80 seconds; their presets use 65 and 70 seconds.
+At 45 seconds this usually gives 3 outages of 16 seconds on average. The eight full official missions each have 45 to 65 seconds in total, the Standard preset uses 50. The 18 Double Action missions have 55 to 80 seconds; their presets use 65 and 70 seconds.
 
 ### Double Action missions
 
