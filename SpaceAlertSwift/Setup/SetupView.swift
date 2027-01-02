@@ -15,6 +15,13 @@ struct SetupView: View {
     var body: some View {
         Form {
             Section {
+                Picker("Players", selection: $setup.playerCount) {
+                    ForEach(PlayerCount.allCases, id: \.self) { playerCount in
+                        Text(playerCount.title).tag(playerCount)
+                    }
+                }
+                .pickerStyle(.automatic)
+                
                 Picker("Mission Type", selection: $setup.missionType) {
                     Section {
                         Text("Custom").tag(MissionType?.none)
@@ -28,12 +35,6 @@ struct SetupView: View {
                 }
                 .pickerStyle(.navigationLink)
 
-                Picker("Players", selection: $setup.playerCount) {
-                    ForEach(PlayerCount.allCases, id: \.self) { playerCount in
-                        Text(playerCount.title).tag(playerCount)
-                    }
-                }
-                .pickerStyle(.segmented)
             }
 
             Section("Settings") {
