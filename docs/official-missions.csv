@@ -1,0 +1,1054 @@
+mission_id,mission,phase,time_s,time,event,t_slot,strength,location,unconfirmed,outage_s,card_time_s,card_id
+S1-1,First Test Run,1,0,0:00,start,,,,,,0,S1-1
+S1-1,First Test Run,1,15,0:15,threat,1,normal,blue,,,15,S1-1
+S1-1,First Test Run,1,60,1:00,threat,2,normal,white,,,60,S1-1
+S1-1,First Test Run,1,90,1:30,data_transfer,,,,,,90,S1-1
+S1-1,First Test Run,1,135,2:15,threat,3,normal,red,,,135,S1-1
+S1-1,First Test Run,1,185,3:05,phase_1_ends_1_minute,,,,,,190,S1-1
+S1-1,First Test Run,1,200,3:20,data_transfer,,,,,,200,S1-1
+S1-1,First Test Run,1,225,3:45,phase_1_ends_20_seconds,,,,,,230,S1-1
+S1-1,First Test Run,1,240,4:00,phase_1_ends_countdown,,,,,,245,S1-1
+S1-1,First Test Run,2,280,4:40,incoming_data,,,,,,280,S1-1
+S1-1,First Test Run,2,310,5:10,data_transfer,,,,,,310,S1-1
+S1-1,First Test Run,2,355,5:55,operation_ends_1_minute,,,,,,360,S1-1
+S1-1,First Test Run,2,395,6:35,operation_ends_20_seconds,,,,,,400,S1-1
+S1-1,First Test Run,2,410,6:50,operation_ends_countdown,,,,,,415,S1-1
+S1-2,Second Test Run,1,0,0:00,start,,,,,,0,S1-2
+S1-2,Second Test Run,1,10,0:10,threat,1,normal,white,,,10,S1-2
+S1-2,Second Test Run,1,50,0:50,incoming_data,,,,,,50,S1-2
+S1-2,Second Test Run,1,80,1:20,threat,2,normal,red,,,80,S1-2
+S1-2,Second Test Run,1,135,2:15,data_transfer,,,,,,135,S1-2
+S1-2,Second Test Run,1,155,2:35,phase_1_ends_1_minute,,,,,,160,S1-2
+S1-2,Second Test Run,1,195,3:15,phase_1_ends_20_seconds,,,,,,200,S1-2
+S1-2,Second Test Run,1,210,3:30,phase_1_ends_countdown,,,,,,215,S1-2
+S1-2,Second Test Run,2,225,3:45,threat,4,normal,blue,,,225,S1-2
+S1-2,Second Test Run,2,290,4:50,data_transfer,,,,,,290,S1-2
+S1-2,Second Test Run,2,330,5:30,incoming_data,,,,,,330,S1-2
+S1-2,Second Test Run,2,355,5:55,operation_ends_1_minute,,,,,,360,S1-2
+S1-2,Second Test Run,2,395,6:35,operation_ends_20_seconds,,,,,,400,S1-2
+S1-2,Second Test Run,2,410,6:50,operation_ends_countdown,,,,,,415,S1-2
+S1-3,Simulation 1,1,0,0:00,start,,,,,,0,S1-3
+S1-3,Simulation 1,1,10,0:10,threat,2,normal,red,,,10,S1-3
+S1-3,Simulation 1,1,70,1:10,incoming_data,,,,,,70,S1-3
+S1-3,Simulation 1,1,90,1:30,threat,3,serious,white,,,90,S1-3
+S1-3,Simulation 1,1,120,2:00,data_transfer,,,,,,120,S1-3
+S1-3,Simulation 1,1,155,2:35,phase_1_ends_1_minute,,,,,,160,S1-3
+S1-3,Simulation 1,1,170,2:50,data_transfer,,,,,,170,S1-3
+S1-3,Simulation 1,1,195,3:15,phase_1_ends_20_seconds,,,,,,200,S1-3
+S1-3,Simulation 1,1,210,3:30,phase_1_ends_countdown,,,,,,215,S1-3
+S1-3,Simulation 1,2,230,3:50,threat,5,normal,red,yes,,230,S1-3
+S1-3,Simulation 1,2,290,4:50,threat,6,serious,blue,,,290,S1-3
+S1-3,Simulation 1,2,340,5:40,data_transfer,,,,,,340,S1-3
+S1-3,Simulation 1,2,360,6:00,comms_down,,,,,15,360,S1-3
+S1-3,Simulation 1,2,375,6:15,comms_up,,,,,,375,S1-3
+S1-3,Simulation 1,2,385,6:25,phase_2_ends_1_minute,,,,,,390,S1-3
+S1-3,Simulation 1,2,405,6:45,incoming_data,,,,,,405,S1-3
+S1-3,Simulation 1,2,425,7:05,phase_2_ends_20_seconds,,,,,,430,S1-3
+S1-3,Simulation 1,2,440,7:20,phase_2_ends_countdown,,,,,,445,S1-3
+S1-3,Simulation 1,3,470,7:50,comms_down,,,,,10,470,S1-3
+S1-3,Simulation 1,3,480,8:00,comms_up,,,,,,480,S1-3
+S1-3,Simulation 1,3,505,8:25,data_transfer,,,,,,505,S1-3
+S1-3,Simulation 1,3,535,8:55,operation_ends_1_minute,,,,,,540,S1-3
+S1-3,Simulation 1,3,575,9:35,operation_ends_20_seconds,,,,,,580,S1-3
+S1-3,Simulation 1,3,590,9:50,operation_ends_countdown,,,,,,595,S1-3
+S1-4,Simulation 2,1,0,0:00,start,,,,,,0,S1-4
+S1-4,Simulation 2,1,10,0:10,incoming_data,,,,,,10,S1-4
+S1-4,Simulation 2,1,20,0:20,threat,2,serious,blue,,,20,S1-4
+S1-4,Simulation 2,1,70,1:10,data_transfer,,,,,,70,S1-4
+S1-4,Simulation 2,1,100,1:40,threat,4,normal,white,,,100,S1-4
+S1-4,Simulation 2,1,155,2:35,phase_1_ends_1_minute,,,,,,160,S1-4
+S1-4,Simulation 2,1,180,3:00,data_transfer,,,,,,180,S1-4
+S1-4,Simulation 2,1,195,3:15,phase_1_ends_20_seconds,,,,,,200,S1-4
+S1-4,Simulation 2,1,210,3:30,phase_1_ends_countdown,,,,,,215,S1-4
+S1-4,Simulation 2,2,230,3:50,comms_down,,,,,10,230,S1-4
+S1-4,Simulation 2,2,240,4:00,comms_up,,,,,,240,S1-4
+S1-4,Simulation 2,2,250,4:10,threat,6,serious,red,,,250,S1-4
+S1-4,Simulation 2,2,285,4:45,incoming_data,,,,,,285,S1-4
+S1-4,Simulation 2,2,300,5:00,comms_down,,,,,10,300,S1-4
+S1-4,Simulation 2,2,310,5:10,comms_up,,,,,,310,S1-4
+S1-4,Simulation 2,2,330,5:30,threat,7,normal,white,yes,,330,S1-4
+S1-4,Simulation 2,2,360,6:00,data_transfer,,,,,,360,S1-4
+S1-4,Simulation 2,2,385,6:25,phase_2_ends_1_minute,,,,,,390,S1-4
+S1-4,Simulation 2,2,425,7:05,phase_2_ends_20_seconds,,,,,,430,S1-4
+S1-4,Simulation 2,2,440,7:20,phase_2_ends_countdown,,,,,,445,S1-4
+S1-4,Simulation 2,3,480,8:00,data_transfer,,,,,,480,S1-4
+S1-4,Simulation 2,3,520,8:40,comms_down,,,,,10,520,S1-4
+S1-4,Simulation 2,3,530,8:50,comms_up,,,,,,530,S1-4
+S1-4,Simulation 2,3,535,8:55,operation_ends_1_minute,,,,,,540,S1-4
+S1-4,Simulation 2,3,575,9:35,operation_ends_20_seconds,,,,,,580,S1-4
+S1-4,Simulation 2,3,590,9:50,operation_ends_countdown,,,,,,595,S1-4
+S1-5,Simulation 3,1,0,0:00,start,,,,,,0,S1-5
+S1-5,Simulation 3,1,10,0:10,threat,1,normal,blue,,,10,S1-5
+S1-5,Simulation 3,1,65,1:05,threat,3,normal,red,,,65,S1-5
+S1-5,Simulation 3,1,100,1:40,incoming_data,,,,,,100,S1-5
+S1-5,Simulation 3,1,120,2:00,comms_down,,,,,10,120,S1-5
+S1-5,Simulation 3,1,130,2:10,comms_up,,,,,,130,S1-5
+S1-5,Simulation 3,1,150,2:30,data_transfer,,,,,,150,S1-5
+S1-5,Simulation 3,1,175,2:55,phase_1_ends_1_minute,,,,,,180,S1-5
+S1-5,Simulation 3,1,185,3:05,threat,4,normal,blue,yes,,185,S1-5
+S1-5,Simulation 3,1,215,3:35,phase_1_ends_20_seconds,,,,,,220,S1-5
+S1-5,Simulation 3,1,230,3:50,phase_1_ends_countdown,,,,,,235,S1-5
+S1-5,Simulation 3,2,250,4:10,threat,5,serious,white,,,250,S1-5
+S1-5,Simulation 3,2,280,4:40,data_transfer,,,,,,280,S1-5
+S1-5,Simulation 3,2,300,5:00,incoming_data,,,,,,300,S1-5
+S1-5,Simulation 3,2,320,5:20,threat,7,normal,red,,,320,S1-5
+S1-5,Simulation 3,2,355,5:55,data_transfer,,,,,,355,S1-5
+S1-5,Simulation 3,2,385,6:25,phase_2_ends_1_minute,,,,,,390,S1-5
+S1-5,Simulation 3,2,400,6:40,comms_down,,,,,10,400,S1-5
+S1-5,Simulation 3,2,410,6:50,comms_up,,,,,,410,S1-5
+S1-5,Simulation 3,2,425,7:05,phase_2_ends_20_seconds,,,,,,430,S1-5
+S1-5,Simulation 3,2,440,7:20,phase_2_ends_countdown,,,,,,445,S1-5
+S1-5,Simulation 3,3,470,7:50,comms_down,,,,,15,470,S1-5
+S1-5,Simulation 3,3,485,8:05,comms_up,,,,,,485,S1-5
+S1-5,Simulation 3,3,490,8:10,data_transfer,,,,,,490,S1-5
+S1-5,Simulation 3,3,505,8:25,comms_down,,,,,5,505,S1-5
+S1-5,Simulation 3,3,510,8:30,comms_up,,,,,,510,S1-5
+S1-5,Simulation 3,3,535,8:55,operation_ends_1_minute,,,,,,540,S1-5
+S1-5,Simulation 3,3,575,9:35,operation_ends_20_seconds,,,,,,580,S1-5
+S1-5,Simulation 3,3,590,9:50,operation_ends_countdown,,,,,,595,S1-5
+S1-6,Advanced Simulation 1,1,0,0:00,start,,,,,,0,S1-6
+S1-6,Advanced Simulation 1,1,10,0:10,threat,2,normal,internal,,,10,S1-6
+S1-6,Advanced Simulation 1,1,60,1:00,threat,3,normal,white,,,60,S1-6
+S1-6,Advanced Simulation 1,1,110,1:50,data_transfer,,,,,,110,S1-6
+S1-6,Advanced Simulation 1,1,140,2:20,threat,4,normal,red,yes,,140,S1-6
+S1-6,Advanced Simulation 1,1,175,2:55,phase_1_ends_1_minute,,,,,,180,S1-6
+S1-6,Advanced Simulation 1,1,190,3:10,incoming_data,,,,,,190,S1-6
+S1-6,Advanced Simulation 1,1,215,3:35,phase_1_ends_20_seconds,,,,,,220,S1-6
+S1-6,Advanced Simulation 1,1,230,3:50,phase_1_ends_countdown,,,,,,235,S1-6
+S1-6,Advanced Simulation 1,2,250,4:10,threat,5,normal,internal,,,250,S1-6
+S1-6,Advanced Simulation 1,2,290,4:50,incoming_data,,,,,,290,S1-6
+S1-6,Advanced Simulation 1,2,320,5:20,threat,7,serious,blue,,,320,S1-6
+S1-6,Advanced Simulation 1,2,340,5:40,data_transfer,,,,,,340,S1-6
+S1-6,Advanced Simulation 1,2,360,6:00,comms_down,,,,,10,360,S1-6
+S1-6,Advanced Simulation 1,2,370,6:10,comms_up,,,,,,370,S1-6
+S1-6,Advanced Simulation 1,2,385,6:25,phase_2_ends_1_minute,,,,,,390,S1-6
+S1-6,Advanced Simulation 1,2,400,6:40,data_transfer,,,,,,400,S1-6
+S1-6,Advanced Simulation 1,2,425,7:05,phase_2_ends_20_seconds,,,,,,430,S1-6
+S1-6,Advanced Simulation 1,2,440,7:20,phase_2_ends_countdown,,,,,,445,S1-6
+S1-6,Advanced Simulation 1,3,470,7:50,comms_down,,,,,20,470,S1-6
+S1-6,Advanced Simulation 1,3,490,8:10,comms_up,,,,,,490,S1-6
+S1-6,Advanced Simulation 1,3,500,8:20,data_transfer,,,,,,500,S1-6
+S1-6,Advanced Simulation 1,3,530,8:50,operation_ends_1_minute,,,,,,540,S1-6
+S1-6,Advanced Simulation 1,3,550,9:10,comms_down,,,,,10,550,S1-6
+S1-6,Advanced Simulation 1,3,560,9:20,comms_up,,,,,,560,S1-6
+S1-6,Advanced Simulation 1,3,570,9:30,operation_ends_20_seconds,,,,,,580,S1-6
+S1-6,Advanced Simulation 1,3,585,9:45,operation_ends_countdown,,,,,,595,S1-6
+S1-7,Advanced Simulation 2,1,0,0:00,start,,,,,,0,S1-7
+S1-7,Advanced Simulation 2,1,10,0:10,incoming_data,,,,,,10,S1-7
+S1-7,Advanced Simulation 2,1,20,0:20,threat,2,serious,white,,,20,S1-7
+S1-7,Advanced Simulation 2,1,75,1:15,threat,3,normal,blue,yes,,75,S1-7
+S1-7,Advanced Simulation 2,1,120,2:00,comms_down,,,,,15,120,S1-7
+S1-7,Advanced Simulation 2,1,135,2:15,comms_up,,,,,,135,S1-7
+S1-7,Advanced Simulation 2,1,155,2:35,threat,4,serious,internal,,,155,S1-7
+S1-7,Advanced Simulation 2,1,185,3:05,phase_1_ends_1_minute,,,,,,190,S1-7
+S1-7,Advanced Simulation 2,1,200,3:20,data_transfer,,,,,,200,S1-7
+S1-7,Advanced Simulation 2,1,225,3:45,phase_1_ends_20_seconds,,,,,,230,S1-7
+S1-7,Advanced Simulation 2,1,240,4:00,phase_1_ends_countdown,,,,,,245,S1-7
+S1-7,Advanced Simulation 2,2,260,4:20,incoming_data,,,,,,260,S1-7
+S1-7,Advanced Simulation 2,2,270,4:30,data_transfer,,,,,,270,S1-7
+S1-7,Advanced Simulation 2,2,285,4:45,threat,7,normal,red,,,285,S1-7
+S1-7,Advanced Simulation 2,2,320,5:20,comms_down,,,,,30,320,S1-7
+S1-7,Advanced Simulation 2,2,350,5:50,comms_up,,,,,,350,S1-7
+S1-7,Advanced Simulation 2,2,385,6:25,phase_2_ends_1_minute,,,,,,390,S1-7
+S1-7,Advanced Simulation 2,2,425,7:05,phase_2_ends_20_seconds,,,,,,430,S1-7
+S1-7,Advanced Simulation 2,2,440,7:20,phase_2_ends_countdown,,,,,,445,S1-7
+S1-7,Advanced Simulation 2,3,455,7:35,data_transfer,,,,,,455,S1-7
+S1-7,Advanced Simulation 2,3,480,8:00,data_transfer,,,,,,480,S1-7
+S1-7,Advanced Simulation 2,3,510,8:30,comms_down,,,,,10,510,S1-7
+S1-7,Advanced Simulation 2,3,520,8:40,comms_up,,,,,,520,S1-7
+S1-7,Advanced Simulation 2,3,530,8:50,operation_ends_1_minute,,,,,,540,S1-7
+S1-7,Advanced Simulation 2,3,570,9:30,operation_ends_20_seconds,,,,,,580,S1-7
+S1-7,Advanced Simulation 2,3,585,9:45,operation_ends_countdown,,,,,,595,S1-7
+S1-8,Advanced Simulation 3,1,0,0:00,start,,,,,,0,S1-8
+S1-8,Advanced Simulation 3,1,10,0:10,threat,1,normal,red,,,10,S1-8
+S1-8,Advanced Simulation 3,1,70,1:10,incoming_data,,,,,,70,S1-8
+S1-8,Advanced Simulation 3,1,100,1:40,threat,3,serious,internal,,,100,S1-8
+S1-8,Advanced Simulation 3,1,150,2:30,data_transfer,,,,,,150,S1-8
+S1-8,Advanced Simulation 3,1,185,3:05,phase_1_ends_1_minute,,,,,,190,S1-8
+S1-8,Advanced Simulation 3,1,200,3:20,threat,4,normal,blue,,,200,S1-8
+S1-8,Advanced Simulation 3,1,225,3:45,phase_1_ends_20_seconds,,,,,,230,S1-8
+S1-8,Advanced Simulation 3,1,240,4:00,phase_1_ends_countdown,,,,,,245,S1-8
+S1-8,Advanced Simulation 3,2,260,4:20,threat,5,normal,white,yes,,260,S1-8
+S1-8,Advanced Simulation 3,2,300,5:00,incoming_data,,,,,,300,S1-8
+S1-8,Advanced Simulation 3,2,320,5:20,threat,6,normal,internal,,,320,S1-8
+S1-8,Advanced Simulation 3,2,345,5:45,comms_down,,,,,10,345,S1-8
+S1-8,Advanced Simulation 3,2,355,5:55,comms_up,,,,,,355,S1-8
+S1-8,Advanced Simulation 3,2,365,6:05,data_transfer,,,,,,365,S1-8
+S1-8,Advanced Simulation 3,2,395,6:35,phase_2_ends_1_minute,,,,,,400,S1-8
+S1-8,Advanced Simulation 3,2,405,6:45,comms_down,,,,,15,405,S1-8
+S1-8,Advanced Simulation 3,2,420,7:00,comms_up,,,,,,420,S1-8
+S1-8,Advanced Simulation 3,2,435,7:15,phase_2_ends_20_seconds,,,,,,440,S1-8
+S1-8,Advanced Simulation 3,2,450,7:30,phase_2_ends_countdown,,,,,,455,S1-8
+S1-8,Advanced Simulation 3,3,470,7:50,comms_down,,,,,10,470,S1-8
+S1-8,Advanced Simulation 3,3,480,8:00,comms_up,,,,,,480,S1-8
+S1-8,Advanced Simulation 3,3,485,8:05,comms_down,,,,,10,485,S1-8
+S1-8,Advanced Simulation 3,3,495,8:15,comms_up,,,,,,495,S1-8
+S1-8,Advanced Simulation 3,3,530,8:50,operation_ends_1_minute,,,,,,540,S1-8
+S1-8,Advanced Simulation 3,3,545,9:05,data_transfer,,,,,,545,S1-8
+S1-8,Advanced Simulation 3,3,570,9:30,operation_ends_20_seconds,,,,,,580,S1-8
+S1-8,Advanced Simulation 3,3,585,9:45,operation_ends_countdown,,,,,,595,S1-8
+S2-1,Mission 1,1,0,0:00,start,,,,,,0,S2-1
+S2-1,Mission 1,1,10,0:10,threat,2,serious,white,,,10,S2-1
+S2-1,Mission 1,1,55,0:55,threat,3,normal,internal,yes,,55,S2-1
+S2-1,Mission 1,1,110,1:50,threat,4,normal,blue,,,110,S2-1
+S2-1,Mission 1,1,140,2:20,incoming_data,,,,,,140,S2-1
+S2-1,Mission 1,1,160,2:40,phase_1_ends_1_minute,,,,,,165,S2-1
+S2-1,Mission 1,1,170,2:50,comms_down,,,,,10,170,S2-1
+S2-1,Mission 1,1,180,3:00,comms_up,,,,,,180,S2-1
+S2-1,Mission 1,1,185,3:05,data_transfer,,,,,,185,S2-1
+S2-1,Mission 1,1,200,3:20,phase_1_ends_20_seconds,,,,,,205,S2-1
+S2-1,Mission 1,1,215,3:35,phase_1_ends_countdown,,,,,,220,S2-1
+S2-1,Mission 1,2,230,3:50,incoming_data,,,,,,230,S2-1
+S2-1,Mission 1,2,240,4:00,threat,5,normal,internal,,,240,S2-1
+S2-1,Mission 1,2,265,4:25,data_transfer,,,,,,265,S2-1
+S2-1,Mission 1,2,290,4:50,threat,6,normal,blue,,,290,S2-1
+S2-1,Mission 1,2,320,5:20,comms_down,,,,,15,320,S2-1
+S2-1,Mission 1,2,335,5:35,comms_up,,,,,,335,S2-1
+S2-1,Mission 1,2,350,5:50,threat,7,serious,red,,,350,S2-1
+S2-1,Mission 1,2,385,6:25,phase_2_ends_1_minute,,,,,,390,S2-1
+S2-1,Mission 1,2,395,6:35,data_transfer,,,,,,395,S2-1
+S2-1,Mission 1,2,425,7:05,phase_2_ends_20_seconds,,,,,,430,S2-1
+S2-1,Mission 1,2,440,7:20,phase_2_ends_countdown,,,,,,445,S2-1
+S2-1,Mission 1,3,470,7:50,comms_down,,,,,20,470,S2-1
+S2-1,Mission 1,3,490,8:10,comms_up,,,,,,490,S2-1
+S2-1,Mission 1,3,500,8:20,data_transfer,,,,,,500,S2-1
+S2-1,Mission 1,3,530,8:50,operation_ends_1_minute,,,,,,540,S2-1
+S2-1,Mission 1,3,555,9:15,comms_down,,,,,10,555,S2-1
+S2-1,Mission 1,3,565,9:25,comms_up,,,,,,565,S2-1
+S2-1,Mission 1,3,570,9:30,operation_ends_20_seconds,,,,,,580,S2-1
+S2-1,Mission 1,3,585,9:45,operation_ends_countdown,,,,,,595,S2-1
+S2-2,Mission 2,1,0,0:00,start,,,,,,0,S2-2
+S2-2,Mission 2,1,10,0:10,threat,1,normal,red,yes,,10,S2-2
+S2-2,Mission 2,1,35,0:35,threat,2,normal,internal,,,35,S2-2
+S2-2,Mission 2,1,90,1:30,threat,3,normal,white,,,90,S2-2
+S2-2,Mission 2,1,120,2:00,data_transfer,,,,,,120,S2-2
+S2-2,Mission 2,1,155,2:35,threat,4,normal,red,,,155,S2-2
+S2-2,Mission 2,1,175,2:55,phase_1_ends_1_minute,,,,,,180,S2-2
+S2-2,Mission 2,1,190,3:10,incoming_data,,,,,,190,S2-2
+S2-2,Mission 2,1,215,3:35,phase_1_ends_20_seconds,,,,,,220,S2-2
+S2-2,Mission 2,1,230,3:50,phase_1_ends_countdown,,,,,,235,S2-2
+S2-2,Mission 2,2,245,4:05,incoming_data,,,,,,245,S2-2
+S2-2,Mission 2,2,255,4:15,threat,5,normal,white,,,255,S2-2
+S2-2,Mission 2,2,290,4:50,threat,6,serious,internal,,,290,S2-2
+S2-2,Mission 2,2,320,5:20,comms_down,,,,,20,320,S2-2
+S2-2,Mission 2,2,340,5:40,comms_up,,,,,,340,S2-2
+S2-2,Mission 2,2,345,5:45,data_transfer,,,,,,345,S2-2
+S2-2,Mission 2,2,375,6:15,threat,8,normal,blue,,,375,S2-2
+S2-2,Mission 2,2,400,6:40,phase_2_ends_1_minute,,,,,,405,S2-2
+S2-2,Mission 2,2,425,7:05,incoming_data,,,,,,425,S2-2
+S2-2,Mission 2,2,440,7:20,phase_2_ends_20_seconds,,,,,,445,S2-2
+S2-2,Mission 2,2,455,7:35,phase_2_ends_countdown,,,,,,460,S2-2
+S2-2,Mission 2,3,480,8:00,data_transfer,,,,,,480,S2-2
+S2-2,Mission 2,3,500,8:20,comms_down,,,,,30,500,S2-2
+S2-2,Mission 2,3,530,8:50,comms_up,,,,,,530,S2-2
+S2-2,Mission 2,3,550,9:10,operation_ends_1_minute,,,,,,560,S2-2
+S2-2,Mission 2,3,565,9:25,data_transfer,,,,,,565,S2-2
+S2-2,Mission 2,3,590,9:50,operation_ends_20_seconds,,,,,,600,S2-2
+S2-2,Mission 2,3,605,10:05,operation_ends_countdown,,,,,,615,S2-2
+S2-3,Mission 3,1,0,0:00,start,,,,,,0,S2-3
+S2-3,Mission 3,1,10,0:10,threat,2,normal,internal,,,10,S2-3
+S2-3,Mission 3,1,50,0:50,incoming_data,,,,,,50,S2-3
+S2-3,Mission 3,1,75,1:15,threat,3,normal,blue,,,75,S2-3
+S2-3,Mission 3,1,110,1:50,comms_down,,,,,10,110,S2-3
+S2-3,Mission 3,1,120,2:00,comms_up,,,,,,120,S2-3
+S2-3,Mission 3,1,135,2:15,threat,4,normal,internal,,,135,S2-3
+S2-3,Mission 3,1,165,2:45,phase_1_ends_1_minute,,,,,,170,S2-3
+S2-3,Mission 3,1,185,3:05,data_transfer,,,,,,185,S2-3
+S2-3,Mission 3,1,205,3:25,phase_1_ends_20_seconds,,,,,,210,S2-3
+S2-3,Mission 3,1,220,3:40,phase_1_ends_countdown,,,,,,225,S2-3
+S2-3,Mission 3,2,240,4:00,threat,6,serious,white,,,240,S2-3
+S2-3,Mission 3,2,270,4:30,comms_down,,,,,20,270,S2-3
+S2-3,Mission 3,2,290,4:50,comms_up,,,,,,290,S2-3
+S2-3,Mission 3,2,295,4:55,threat,7,serious,blue,,,295,S2-3
+S2-3,Mission 3,2,320,5:20,data_transfer,,,,,,320,S2-3
+S2-3,Mission 3,2,340,5:40,incoming_data,,,,,,340,S2-3
+S2-3,Mission 3,2,355,5:55,threat,8,normal,red,yes,,355,S2-3
+S2-3,Mission 3,2,385,6:25,phase_2_ends_1_minute,,,,,,390,S2-3
+S2-3,Mission 3,2,410,6:50,data_transfer,,,,,,410,S2-3
+S2-3,Mission 3,2,425,7:05,phase_2_ends_20_seconds,,,,,,430,S2-3
+S2-3,Mission 3,2,440,7:20,phase_2_ends_countdown,,,,,,445,S2-3
+S2-3,Mission 3,3,460,7:40,comms_down,,,,,20,460,S2-3
+S2-3,Mission 3,3,480,8:00,comms_up,,,,,,480,S2-3
+S2-3,Mission 3,3,485,8:05,data_transfer,,,,,,485,S2-3
+S2-3,Mission 3,3,500,8:20,comms_down,,,,,10,495,S2-3
+S2-3,Mission 3,3,510,8:30,comms_up,,,,,,505,S2-3
+S2-3,Mission 3,3,530,8:50,operation_ends_1_minute,,,,,,540,S2-3
+S2-3,Mission 3,3,570,9:30,operation_ends_20_seconds,,,,,,580,S2-3
+S2-3,Mission 3,3,585,9:45,operation_ends_countdown,,,,,,595,S2-3
+S2-4,Mission 4,1,0,0:00,start,,,,,,0,S2-4
+S2-4,Mission 4,1,10,0:10,threat,1,normal,red,,,10,S2-4
+S2-4,Mission 4,1,60,1:00,threat,3,normal,white,yes,,60,S2-4
+S2-4,Mission 4,1,90,1:30,incoming_data,,,,,,90,S2-4
+S2-4,Mission 4,1,115,1:55,threat,4,serious,red,,,115,S2-4
+S2-4,Mission 4,1,145,2:25,data_transfer,,,,,,145,S2-4
+S2-4,Mission 4,1,160,2:40,phase_1_ends_1_minute,,,,,,165,S2-4
+S2-4,Mission 4,1,200,3:20,phase_1_ends_20_seconds,,,,,,205,S2-4
+S2-4,Mission 4,1,215,3:35,phase_1_ends_countdown,,,,,,220,S2-4
+S2-4,Mission 4,2,235,3:55,data_transfer,,,,,,235,S2-4
+S2-4,Mission 4,2,250,4:10,threat,5,serious,internal,,,250,S2-4
+S2-4,Mission 4,2,275,4:35,incoming_data,,,,,,275,S2-4
+S2-4,Mission 4,2,300,5:00,threat,6,serious,blue,,,300,S2-4
+S2-4,Mission 4,2,345,5:45,comms_down,,,,,10,345,S2-4
+S2-4,Mission 4,2,355,5:55,comms_up,,,,,,355,S2-4
+S2-4,Mission 4,2,375,6:15,phase_2_ends_1_minute,,,,,,380,S2-4
+S2-4,Mission 4,2,385,6:25,incoming_data,,,,,,385,S2-4
+S2-4,Mission 4,2,395,6:35,comms_down,,,,,10,395,S2-4
+S2-4,Mission 4,2,405,6:45,comms_up,,,,,,405,S2-4
+S2-4,Mission 4,2,415,6:55,phase_2_ends_20_seconds,,,,,,420,S2-4
+S2-4,Mission 4,2,430,7:10,phase_2_ends_countdown,,,,,,435,S2-4
+S2-4,Mission 4,3,455,7:35,data_transfer,,,,,,455,S2-4
+S2-4,Mission 4,3,480,8:00,comms_down,,,,,20,480,S2-4
+S2-4,Mission 4,3,500,8:20,comms_up,,,,,,500,S2-4
+S2-4,Mission 4,3,510,8:30,operation_ends_1_minute,,,,,,520,S2-4
+S2-4,Mission 4,3,530,8:50,comms_down,,,,,15,535,S2-4
+S2-4,Mission 4,3,545,9:05,comms_up,,,,,,550,S2-4
+S2-4,Mission 4,3,550,9:10,operation_ends_20_seconds,,,,,,560,S2-4
+S2-4,Mission 4,3,565,9:25,operation_ends_countdown,,,,,,575,S2-4
+S2-5,Mission 5,1,0,0:00,start,,,,,,0,S2-5
+S2-5,Mission 5,1,10,0:10,comms_down,,,,,5,10,S2-5
+S2-5,Mission 5,1,15,0:15,comms_up,,,,,,15,S2-5
+S2-5,Mission 5,1,20,0:20,threat,2,serious,blue,,,20,S2-5
+S2-5,Mission 5,1,65,1:05,incoming_data,,,,,,65,S2-5
+S2-5,Mission 5,1,90,1:30,threat,3,serious,internal,,,90,S2-5
+S2-5,Mission 5,1,140,2:20,data_transfer,,,,,,140,S2-5
+S2-5,Mission 5,1,165,2:45,phase_1_ends_1_minute,,,,,,170,S2-5
+S2-5,Mission 5,1,175,2:55,threat,4,normal,red,,,175,S2-5
+S2-5,Mission 5,1,205,3:25,phase_1_ends_20_seconds,,,,,,210,S2-5
+S2-5,Mission 5,1,220,3:40,phase_1_ends_countdown,,,,,,225,S2-5
+S2-5,Mission 5,2,240,4:00,comms_down,,,,,25,240,S2-5
+S2-5,Mission 5,2,265,4:25,comms_up,,,,,,265,S2-5
+S2-5,Mission 5,2,270,4:30,threat,6,normal,red,,,270,S2-5
+S2-5,Mission 5,2,305,5:05,threat,7,normal,internal,yes,,305,S2-5
+S2-5,Mission 5,2,360,6:00,threat,8,normal,white,,,360,S2-5
+S2-5,Mission 5,2,385,6:25,phase_2_ends_1_minute,,,,,,390,S2-5
+S2-5,Mission 5,2,395,6:35,data_transfer,,,,,,395,S2-5
+S2-5,Mission 5,2,410,6:50,data_transfer,,,,,,410,S2-5
+S2-5,Mission 5,2,425,7:05,phase_2_ends_20_seconds,,,,,,430,S2-5
+S2-5,Mission 5,2,440,7:20,phase_2_ends_countdown,,,,,,445,S2-5
+S2-5,Mission 5,3,465,7:45,incoming_data,,,,,,465,S2-5
+S2-5,Mission 5,3,480,8:00,data_transfer,,,,,,480,S2-5
+S2-5,Mission 5,3,500,8:20,comms_down,,,,,20,500,S2-5
+S2-5,Mission 5,3,520,8:40,comms_up,,,,,,520,S2-5
+S2-5,Mission 5,3,530,8:50,operation_ends_1_minute,,,,,,540,S2-5
+S2-5,Mission 5,3,570,9:30,operation_ends_20_seconds,,,,,,580,S2-5
+S2-5,Mission 5,3,585,9:45,operation_ends_countdown,,,,,,595,S2-5
+S2-6,Mission 6,1,0,0:00,start,,,,,,0,S2-6
+S2-6,Mission 6,1,10,0:10,incoming_data,,,,,,10,S2-6
+S2-6,Mission 6,1,20,0:20,threat,1,normal,blue,,,20,S2-6
+S2-6,Mission 6,1,45,0:45,threat,2,normal,internal,,,45,S2-6
+S2-6,Mission 6,1,70,1:10,threat,3,serious,white,,,70,S2-6
+S2-6,Mission 6,1,90,1:30,comms_down,,,,,10,90,S2-6
+S2-6,Mission 6,1,100,1:40,comms_up,,,,,,100,S2-6
+S2-6,Mission 6,1,130,2:10,incoming_data,,,,,,130,S2-6
+S2-6,Mission 6,1,165,2:45,phase_1_ends_1_minute,,,,,,170,S2-6
+S2-6,Mission 6,1,180,3:00,incoming_data,,,,,,180,S2-6
+S2-6,Mission 6,1,205,3:25,phase_1_ends_20_seconds,,,,,,210,S2-6
+S2-6,Mission 6,1,220,3:40,phase_1_ends_countdown,,,,,,225,S2-6
+S2-6,Mission 6,2,235,3:55,threat,5,normal,blue,,,235,S2-6
+S2-6,Mission 6,2,265,4:25,data_transfer,,,,,,265,S2-6
+S2-6,Mission 6,2,285,4:45,threat,6,normal,internal,,,285,S2-6
+S2-6,Mission 6,2,320,5:20,threat,7,normal,white,yes,,320,S2-6
+S2-6,Mission 6,2,365,6:05,data_transfer,,,,,,365,S2-6
+S2-6,Mission 6,2,400,6:40,phase_2_ends_1_minute,,,,,,405,S2-6
+S2-6,Mission 6,2,410,6:50,threat,8,normal,red,,,410,S2-6
+S2-6,Mission 6,2,440,7:20,phase_2_ends_20_seconds,,,,,,445,S2-6
+S2-6,Mission 6,2,455,7:35,phase_2_ends_countdown,,,,,,460,S2-6
+S2-6,Mission 6,3,480,8:00,comms_down,,,,,30,480,S2-6
+S2-6,Mission 6,3,510,8:30,comms_up,,,,,,510,S2-6
+S2-6,Mission 6,3,520,8:40,comms_down,,,,,5,520,S2-6
+S2-6,Mission 6,3,525,8:45,comms_up,,,,,,525,S2-6
+S2-6,Mission 6,3,550,9:10,operation_ends_1_minute,,,,,,560,S2-6
+S2-6,Mission 6,3,575,9:35,data_transfer,,,,,,580,S2-6
+S2-6,Mission 6,3,590,9:50,operation_ends_20_seconds,,,,,,600,S2-6
+S2-6,Mission 6,3,605,10:05,operation_ends_countdown,,,,,,615,S2-6
+S2-7,Mission 7,1,0,0:00,start,,,,,,0,S2-7
+S2-7,Mission 7,1,10,0:10,threat,1,normal,blue,yes,,10,S2-7
+S2-7,Mission 7,1,35,0:35,threat,3,serious,red,,,35,S2-7
+S2-7,Mission 7,1,70,1:10,incoming_data,,,,,,70,S2-7
+S2-7,Mission 7,1,105,1:45,threat,4,serious,internal,,,105,S2-7
+S2-7,Mission 7,1,135,2:15,data_transfer,,,,,,135,S2-7
+S2-7,Mission 7,1,155,2:35,phase_1_ends_1_minute,,,,,,160,S2-7
+S2-7,Mission 7,1,175,2:55,comms_down,,,,,10,175,S2-7
+S2-7,Mission 7,1,185,3:05,comms_up,,,,,,185,S2-7
+S2-7,Mission 7,1,195,3:15,phase_1_ends_20_seconds,,,,,,200,S2-7
+S2-7,Mission 7,1,210,3:30,phase_1_ends_countdown,,,,,,215,S2-7
+S2-7,Mission 7,2,225,3:45,threat,5,normal,white,,,225,S2-7
+S2-7,Mission 7,2,245,4:05,incoming_data,,,,,,245,S2-7
+S2-7,Mission 7,2,265,4:25,threat,7,normal,red,,,265,S2-7
+S2-7,Mission 7,2,290,4:50,data_transfer,,,,,,290,S2-7
+S2-7,Mission 7,2,320,5:20,threat,8,normal,white,,,320,S2-7
+S2-7,Mission 7,2,360,6:00,data_transfer,,,,,,360,S2-7
+S2-7,Mission 7,2,385,6:25,phase_2_ends_1_minute,,,,,,390,S2-7
+S2-7,Mission 7,2,425,7:05,phase_2_ends_20_seconds,,,,,,430,S2-7
+S2-7,Mission 7,2,440,7:20,phase_2_ends_countdown,,,,,,445,S2-7
+S2-7,Mission 7,3,455,7:35,incoming_data,,,,,,455,S2-7
+S2-7,Mission 7,3,475,7:55,comms_down,,,,,5,475,S2-7
+S2-7,Mission 7,3,480,8:00,comms_up,,,,,,480,S2-7
+S2-7,Mission 7,3,485,8:05,comms_down,,,,,10,485,S2-7
+S2-7,Mission 7,3,495,8:15,comms_up,,,,,,495,S2-7
+S2-7,Mission 7,3,500,8:20,comms_down,,,,,25,500,S2-7
+S2-7,Mission 7,3,525,8:45,comms_up,,,,,,525,S2-7
+S2-7,Mission 7,3,530,8:50,operation_ends_1_minute,,,,,,540,S2-7
+S2-7,Mission 7,3,570,9:30,operation_ends_20_seconds,,,,,,580,S2-7
+S2-7,Mission 7,3,585,9:45,operation_ends_countdown,,,,,,595,S2-7
+S2-8,Mission 8,1,0,0:00,start,,,,,,0,S2-8
+S2-8,Mission 8,1,10,0:10,threat,3,normal,internal,,,10,S2-8
+S2-8,Mission 8,1,40,0:40,comms_down,,,,,10,40,S2-8
+S2-8,Mission 8,1,50,0:50,comms_up,,,,,,50,S2-8
+S2-8,Mission 8,1,70,1:10,threat,4,serious,blue,,,70,S2-8
+S2-8,Mission 8,1,90,1:30,comms_down,,,,,15,90,S2-8
+S2-8,Mission 8,1,105,1:45,comms_up,,,,,,105,S2-8
+S2-8,Mission 8,1,140,2:20,phase_1_ends_1_minute,,,,,,145,S2-8
+S2-8,Mission 8,1,150,2:30,incoming_data,,,,,,150,S2-8
+S2-8,Mission 8,1,160,2:40,incoming_data,,,,,,160,S2-8
+S2-8,Mission 8,1,180,3:00,phase_1_ends_20_seconds,,,,,,185,S2-8
+S2-8,Mission 8,1,195,3:15,phase_1_ends_countdown,,,,,,200,S2-8
+S2-8,Mission 8,2,210,3:30,threat,5,serious,white,,,210,S2-8
+S2-8,Mission 8,2,240,4:00,comms_down,,,,,10,240,S2-8
+S2-8,Mission 8,2,250,4:10,comms_up,,,,,,250,S2-8
+S2-8,Mission 8,2,275,4:35,data_transfer,,,,,,275,S2-8
+S2-8,Mission 8,2,295,4:55,threat,7,serious,red,,,295,S2-8
+S2-8,Mission 8,2,320,5:20,data_transfer,,,,,,320,S2-8
+S2-8,Mission 8,2,370,6:10,phase_2_ends_1_minute,,,,,,375,S2-8
+S2-8,Mission 8,2,380,6:20,threat,8,normal,blue,yes,,380,S2-8
+S2-8,Mission 8,2,410,6:50,phase_2_ends_20_seconds,,,,,,415,S2-8
+S2-8,Mission 8,2,425,7:05,phase_2_ends_countdown,,,,,,430,S2-8
+S2-8,Mission 8,3,450,7:30,comms_down,,,,,10,450,S2-8
+S2-8,Mission 8,3,460,7:40,comms_up,,,,,,460,S2-8
+S2-8,Mission 8,3,490,8:10,data_transfer,,,,,,490,S2-8
+S2-8,Mission 8,3,510,8:30,operation_ends_1_minute,,,,,,520,S2-8
+S2-8,Mission 8,3,525,8:45,comms_down,,,,,20,530,S2-8
+S2-8,Mission 8,3,545,9:05,comms_up,,,,,,550,S2-8
+S2-8,Mission 8,3,550,9:10,operation_ends_20_seconds,,,,,,560,S2-8
+S2-8,Mission 8,3,565,9:25,operation_ends_countdown,,,,,,575,S2-8
+E1,Easy Double Action 1,1,0,0:00,start,,,,,,0,S3-1
+E1,Easy Double Action 1,1,10,0:10,threat,2,serious,white,,,10,S3-1
+E1,Easy Double Action 1,1,45,0:45,threat,3,normal,red,yes,,45,S3-1
+E1,Easy Double Action 1,1,90,1:30,threat,3,serious,internal,,,90,S3-1
+E1,Easy Double Action 1,1,115,1:55,data_transfer,,,,,,115,S3-1
+E1,Easy Double Action 1,1,140,2:20,incoming_data,,,,,,140,S3-1
+E1,Easy Double Action 1,1,170,2:50,comms_down,,,,,10,170,S3-1
+E1,Easy Double Action 1,1,180,3:00,comms_up,,,,,,180,S3-1
+E1,Easy Double Action 1,1,200,3:20,threat,4,normal,blue,,,200,S3-1
+E1,Easy Double Action 1,1,225,3:45,phase_1_ends_1_minute,,,,,,230,S3-1
+E1,Easy Double Action 1,1,235,3:55,incoming_data,,,,,,235,S3-1
+E1,Easy Double Action 1,1,245,4:05,data_transfer,,,,,,245,S3-1
+E1,Easy Double Action 1,1,265,4:25,phase_1_ends_20_seconds,,,,,,270,S3-1
+E1,Easy Double Action 1,1,280,4:40,phase_1_ends_countdown,,,,,,285,S3-1
+E1,Easy Double Action 1,2,320,5:20,comms_down,,,,,20,320,S3-1
+E1,Easy Double Action 1,2,340,5:40,comms_up,,,,,,340,S3-1
+E1,Easy Double Action 1,2,355,5:55,threat,6,normal,blue,,,355,S3-1
+E1,Easy Double Action 1,2,375,6:15,incoming_data,,,,,,375,S3-1
+E1,Easy Double Action 1,2,385,6:25,data_transfer,,,,,,385,S3-1
+E1,Easy Double Action 1,2,405,6:45,threat,7,normal,white,yes,,405,S3-1
+E1,Easy Double Action 1,2,435,7:15,threat,8,serious,red,,,435,S3-1
+E1,Easy Double Action 1,2,455,7:35,comms_down,,,,,15,455,S3-1
+E1,Easy Double Action 1,2,470,7:50,comms_up,,,,,,470,S3-1
+E1,Easy Double Action 1,2,475,7:55,phase_2_ends_1_minute,,,,,,480,S3-1
+E1,Easy Double Action 1,2,500,8:20,data_transfer,,,,,,500,S3-1
+E1,Easy Double Action 1,2,515,8:35,phase_2_ends_20_seconds,,,,,,520,S3-1
+E1,Easy Double Action 1,2,530,8:50,phase_2_ends_countdown,,,,,,535,S3-1
+E1,Easy Double Action 1,3,555,9:15,comms_down,,,,,20,555,S3-1
+E1,Easy Double Action 1,3,575,9:35,comms_up,,,,,,575,S3-1
+E1,Easy Double Action 1,3,590,9:50,data_transfer,,,,,,590,S3-1
+E1,Easy Double Action 1,3,630,10:30,data_transfer,,,,,,630,S3-1
+E1,Easy Double Action 1,3,685,11:25,operation_ends_1_minute,,,,,,690,S3-1
+E1,Easy Double Action 1,3,725,12:05,operation_ends_20_seconds,,,,,,730,S3-1
+E1,Easy Double Action 1,3,740,12:20,operation_ends_countdown,,,,,,745,S3-1
+E2,Easy Double Action 2,1,0,0:00,start,,,,,,0,S3-2
+E2,Easy Double Action 2,1,10,0:10,threat,1,normal,red,,,10,S3-2
+E2,Easy Double Action 2,1,60,1:00,threat,2,normal,internal,,,60,S3-2
+E2,Easy Double Action 2,1,95,1:35,incoming_data,,,,,,95,S3-2
+E2,Easy Double Action 2,1,120,2:00,data_transfer,,,,,,120,S3-2
+E2,Easy Double Action 2,1,150,2:30,threat,3,normal,white,,,150,S3-2
+E2,Easy Double Action 2,1,210,3:30,data_transfer,,,,,,210,S3-2
+E2,Easy Double Action 2,1,225,3:45,phase_1_ends_1_minute,,,,,,230,S3-2
+E2,Easy Double Action 2,1,235,3:55,threat,4,normal,red,,,235,S3-2
+E2,Easy Double Action 2,1,265,4:25,phase_1_ends_20_seconds,,,,,,270,S3-2
+E2,Easy Double Action 2,1,280,4:40,phase_1_ends_countdown,,,,,,285,S3-2
+E2,Easy Double Action 2,2,300,5:00,threat,5,normal,white,,,300,S3-2
+E2,Easy Double Action 2,2,320,5:20,comms_down,,,,,20,320,S3-2
+E2,Easy Double Action 2,2,340,5:40,comms_up,,,,,,340,S3-2
+E2,Easy Double Action 2,2,345,5:45,data_transfer,,,,,,345,S3-2
+E2,Easy Double Action 2,2,365,6:05,threat,7,serious,red,yes,,365,S3-2
+E2,Easy Double Action 2,2,400,6:40,threat,7,normal,internal,,,400,S3-2
+E2,Easy Double Action 2,2,425,7:05,incoming_data,,,,,,425,S3-2
+E2,Easy Double Action 2,2,445,7:25,threat,8,serious,blue,,,445,S3-2
+E2,Easy Double Action 2,2,475,7:55,phase_2_ends_1_minute,,,,,,480,S3-2
+E2,Easy Double Action 2,2,490,8:10,data_transfer,,,,,,490,S3-2
+E2,Easy Double Action 2,2,515,8:35,phase_2_ends_20_seconds,,,,,,520,S3-2
+E2,Easy Double Action 2,2,530,8:50,phase_2_ends_countdown,,,,,,535,S3-2
+E2,Easy Double Action 2,3,550,9:10,comms_down,,,,,10,550,S3-2
+E2,Easy Double Action 2,3,560,9:20,comms_up,,,,,,560,S3-2
+E2,Easy Double Action 2,3,595,9:55,data_transfer,,,,,,595,S3-2
+E2,Easy Double Action 2,3,635,10:35,comms_down,,,,,30,635,S3-2
+E2,Easy Double Action 2,3,665,11:05,comms_up,,,,,,665,S3-2
+E2,Easy Double Action 2,3,715,11:55,operation_ends_1_minute,,,,,,720,S3-2
+E2,Easy Double Action 2,3,730,12:10,data_transfer,,,,,,730,S3-2
+E2,Easy Double Action 2,3,755,12:35,operation_ends_20_seconds,,,,,,760,S3-2
+E2,Easy Double Action 2,3,770,12:50,operation_ends_countdown,,,,,,775,S3-2
+E3,Easy Double Action 3,1,0,0:00,start,,,,,,0,S4-1
+E3,Easy Double Action 3,1,10,0:10,threat,1,normal,blue,,,10,S4-1
+E3,Easy Double Action 3,1,45,0:45,threat,3,normal,white,,,45,S4-1
+E3,Easy Double Action 3,1,75,1:15,data_transfer,,,,,,75,S4-1
+E3,Easy Double Action 3,1,100,1:40,threat,3,serious,internal,,,100,S4-1
+E3,Easy Double Action 3,1,130,2:10,comms_down,,,,,20,130,S4-1
+E3,Easy Double Action 3,1,150,2:30,comms_up,,,,,,150,S4-1
+E3,Easy Double Action 3,1,165,2:45,data_transfer,,,,,,165,S4-1
+E3,Easy Double Action 3,1,200,3:20,threat,4,normal,blue,,,200,S4-1
+E3,Easy Double Action 3,1,215,3:35,phase_1_ends_1_minute,,,,,,220,S4-1
+E3,Easy Double Action 3,1,235,3:55,incoming_data,,,,,,235,S4-1
+E3,Easy Double Action 3,1,255,4:15,phase_1_ends_20_seconds,,,,,,260,S4-1
+E3,Easy Double Action 3,1,270,4:30,phase_1_ends_countdown,,,,,,275,S4-1
+E3,Easy Double Action 3,2,295,4:55,incoming_data,,,,,,295,S4-1
+E3,Easy Double Action 3,2,310,5:10,threat,5,serious,white,yes,,310,S4-1
+E3,Easy Double Action 3,2,335,5:35,data_transfer,,,,,,335,S4-1
+E3,Easy Double Action 3,2,360,6:00,comms_down,,,,,15,360,S4-1
+E3,Easy Double Action 3,2,375,6:15,comms_up,,,,,,375,S4-1
+E3,Easy Double Action 3,2,380,6:20,threat,6,normal,internal,,,380,S4-1
+E3,Easy Double Action 3,2,415,6:55,data_transfer,,,,,,415,S4-1
+E3,Easy Double Action 3,2,435,7:15,threat,7,serious,red,,,435,S4-1
+E3,Easy Double Action 3,2,465,7:45,phase_2_ends_1_minute,,,,,,470,S4-1
+E3,Easy Double Action 3,2,480,8:00,comms_down,,,,,15,480,S4-1
+E3,Easy Double Action 3,2,495,8:15,comms_up,,,,,,495,S4-1
+E3,Easy Double Action 3,2,505,8:25,phase_2_ends_20_seconds,,,,,,510,S4-1
+E3,Easy Double Action 3,2,520,8:40,phase_2_ends_countdown,,,,,,525,S4-1
+E3,Easy Double Action 3,3,565,9:25,comms_down,,,,,5,565,S4-1
+E3,Easy Double Action 3,3,570,9:30,comms_up,,,,,,570,S4-1
+E3,Easy Double Action 3,3,595,9:55,data_transfer,,,,,,595,S4-1
+E3,Easy Double Action 3,3,635,10:35,comms_down,,,,,15,635,S4-1
+E3,Easy Double Action 3,3,650,10:50,comms_up,,,,,,650,S4-1
+E3,Easy Double Action 3,3,685,11:25,operation_ends_1_minute,,,,,,690,S4-1
+E3,Easy Double Action 3,3,695,11:35,data_transfer,,,,,,695,S4-1
+E3,Easy Double Action 3,3,725,12:05,operation_ends_20_seconds,,,,,,730,S4-1
+E3,Easy Double Action 3,3,740,12:20,operation_ends_countdown,,,,,,745,S4-1
+E4,Easy Double Action 4,1,0,0:00,start,,,,,,0,S4-2
+E4,Easy Double Action 4,1,15,0:15,threat,1,normal,red,,,15,S4-2
+E4,Easy Double Action 4,1,50,0:50,incoming_data,,,,,,50,S4-2
+E4,Easy Double Action 4,1,70,1:10,threat,2,normal,internal,,,70,S4-2
+E4,Easy Double Action 4,1,115,1:55,threat,3,serious,blue,,,115,S4-2
+E4,Easy Double Action 4,1,140,2:20,data_transfer,,,,,,140,S4-2
+E4,Easy Double Action 4,1,180,3:00,threat,4,normal,red,yes,,180,S4-2
+E4,Easy Double Action 4,1,225,3:45,phase_1_ends_1_minute,,,,,,230,S4-2
+E4,Easy Double Action 4,1,235,3:55,data_transfer,,,,,,235,S4-2
+E4,Easy Double Action 4,1,265,4:25,phase_1_ends_20_seconds,,,,,,270,S4-2
+E4,Easy Double Action 4,1,280,4:40,phase_1_ends_countdown,,,,,,285,S4-2
+E4,Easy Double Action 4,2,310,5:10,threat,5,normal,internal,,,310,S4-2
+E4,Easy Double Action 4,2,330,5:30,incoming_data,,,,,,330,S4-2
+E4,Easy Double Action 4,2,350,5:50,comms_down,,,,,15,350,S4-2
+E4,Easy Double Action 4,2,365,6:05,comms_up,,,,,,365,S4-2
+E4,Easy Double Action 4,2,370,6:10,threat,6,serious,white,,,370,S4-2
+E4,Easy Double Action 4,2,405,6:45,data_transfer,,,,,,405,S4-2
+E4,Easy Double Action 4,2,430,7:10,threat,7,normal,red,,,430,S4-2
+E4,Easy Double Action 4,2,465,7:45,incoming_data,,,,,,465,S4-2
+E4,Easy Double Action 4,2,485,8:05,phase_2_ends_1_minute,,,,,,490,S4-2
+E4,Easy Double Action 4,2,495,8:15,threat,8,normal,blue,yes,,495,S4-2
+E4,Easy Double Action 4,2,525,8:45,phase_2_ends_20_seconds,,,,,,530,S4-2
+E4,Easy Double Action 4,2,540,9:00,phase_2_ends_countdown,,,,,,545,S4-2
+E4,Easy Double Action 4,3,565,9:25,comms_down,,,,,20,565,S4-2
+E4,Easy Double Action 4,3,585,9:45,comms_up,,,,,,585,S4-2
+E4,Easy Double Action 4,3,590,9:50,data_transfer,,,,,,590,S4-2
+E4,Easy Double Action 4,3,605,10:05,comms_down,,,,,20,605,S4-2
+E4,Easy Double Action 4,3,625,10:25,comms_up,,,,,,625,S4-2
+E4,Easy Double Action 4,3,655,10:55,data_transfer,,,,,,655,S4-2
+E4,Easy Double Action 4,3,715,11:55,operation_ends_1_minute,,,,,,720,S4-2
+E4,Easy Double Action 4,3,755,12:35,operation_ends_20_seconds,,,,,,760,S4-2
+E4,Easy Double Action 4,3,770,12:50,operation_ends_countdown,,,,,,775,S4-2
+E5,Easy Double Action 5,1,0,0:00,start,,,,,,0,S4-3
+E5,Easy Double Action 5,1,10,0:10,threat,1,normal,white,,,10,S4-3
+E5,Easy Double Action 5,1,40,0:40,threat,2,normal,red,,,40,S4-3
+E5,Easy Double Action 5,1,70,1:10,incoming_data,,,,,,70,S4-3
+E5,Easy Double Action 5,1,90,1:30,threat,2,normal,internal,yes,,90,S4-3
+E5,Easy Double Action 5,1,130,2:10,data_transfer,,,,,,130,S4-3
+E5,Easy Double Action 5,1,145,2:25,data_transfer,,,,,,145,S4-3
+E5,Easy Double Action 5,1,165,2:45,threat,3,normal,blue,,,165,S4-3
+E5,Easy Double Action 5,1,190,3:10,comms_down,,,,,15,190,S4-3
+E5,Easy Double Action 5,1,205,3:25,comms_up,,,,,,205,S4-3
+E5,Easy Double Action 5,1,235,3:55,phase_1_ends_1_minute,,,,,,240,S4-3
+E5,Easy Double Action 5,1,250,4:10,incoming_data,,,,,,250,S4-3
+E5,Easy Double Action 5,1,275,4:35,phase_1_ends_20_seconds,,,,,,280,S4-3
+E5,Easy Double Action 5,1,290,4:50,phase_1_ends_countdown,,,,,,295,S4-3
+E5,Easy Double Action 5,2,305,5:05,threat,5,normal,red,,,305,S4-3
+E5,Easy Double Action 5,2,330,5:30,data_transfer,,,,,,330,S4-3
+E5,Easy Double Action 5,2,350,5:50,threat,5,serious,internal,,,350,S4-3
+E5,Easy Double Action 5,2,400,6:40,threat,6,normal,blue,yes,,400,S4-3
+E5,Easy Double Action 5,2,430,7:10,threat,7,normal,white,,,430,S4-3
+E5,Easy Double Action 5,2,455,7:35,comms_down,,,,,15,455,S4-3
+E5,Easy Double Action 5,2,470,7:50,comms_up,,,,,,470,S4-3
+E5,Easy Double Action 5,2,485,8:05,data_transfer,,,,,,485,S4-3
+E5,Easy Double Action 5,2,505,8:25,phase_2_ends_1_minute,,,,,,510,S4-3
+E5,Easy Double Action 5,2,515,8:35,threat,8,normal,internal,,,515,S4-3
+E5,Easy Double Action 5,2,545,9:05,phase_2_ends_20_seconds,,,,,,550,S4-3
+E5,Easy Double Action 5,2,560,9:20,phase_2_ends_countdown,,,,,,565,S4-3
+E5,Easy Double Action 5,3,600,10:00,data_transfer,,,,,,600,S4-3
+E5,Easy Double Action 5,3,630,10:30,comms_down,,,,,25,630,S4-3
+E5,Easy Double Action 5,3,655,10:55,comms_up,,,,,,655,S4-3
+E5,Easy Double Action 5,3,680,11:20,data_transfer,,,,,,680,S4-3
+E5,Easy Double Action 5,3,745,12:25,operation_ends_1_minute,,,,,,750,S4-3
+E5,Easy Double Action 5,3,760,12:40,comms_down,,,,,10,760,S4-3
+E5,Easy Double Action 5,3,770,12:50,comms_up,,,,,,770,S4-3
+E5,Easy Double Action 5,3,785,13:05,operation_ends_20_seconds,,,,,,790,S4-3
+E5,Easy Double Action 5,3,800,13:20,operation_ends_countdown,,,,,,805,S4-3
+E6,Easy Double Action 6,1,0,0:00,start,,,,,,0,S4-4
+E6,Easy Double Action 6,1,15,0:15,incoming_data,,,,,,15,S4-4
+E6,Easy Double Action 6,1,25,0:25,incoming_data,,,,,,25,S4-4
+E6,Easy Double Action 6,1,40,0:40,threat,3,serious,blue,,,40,S4-4
+E6,Easy Double Action 6,1,65,1:05,threat,3,serious,internal,,,65,S4-4
+E6,Easy Double Action 6,1,85,1:25,comms_down,,,,,25,85,S4-4
+E6,Easy Double Action 6,1,110,1:50,comms_up,,,,,,110,S4-4
+E6,Easy Double Action 6,1,135,2:15,data_transfer,,,,,,135,S4-4
+E6,Easy Double Action 6,1,180,3:00,data_transfer,,,,,,180,S4-4
+E6,Easy Double Action 6,1,225,3:45,phase_1_ends_1_minute,,,,,,230,S4-4
+E6,Easy Double Action 6,1,245,4:05,threat,4,normal,red,,,245,S4-4
+E6,Easy Double Action 6,1,265,4:25,phase_1_ends_20_seconds,,,,,,270,S4-4
+E6,Easy Double Action 6,1,280,4:40,phase_1_ends_countdown,,,,,,285,S4-4
+E6,Easy Double Action 6,2,295,4:55,comms_down,,,,,15,295,S4-4
+E6,Easy Double Action 6,2,310,5:10,comms_up,,,,,,310,S4-4
+E6,Easy Double Action 6,2,320,5:20,threat,6,normal,white,,,320,S4-4
+E6,Easy Double Action 6,2,345,5:45,incoming_data,,,,,,345,S4-4
+E6,Easy Double Action 6,2,360,6:00,data_transfer,,,,,,360,S4-4
+E6,Easy Double Action 6,2,380,6:20,threat,7,normal,internal,,,380,S4-4
+E6,Easy Double Action 6,2,415,6:55,threat,7,serious,white,yes,,415,S4-4
+E6,Easy Double Action 6,2,455,7:35,threat,8,normal,red,,,455,S4-4
+E6,Easy Double Action 6,2,485,8:05,phase_2_ends_1_minute,,,,,,490,S4-4
+E6,Easy Double Action 6,2,495,8:15,data_transfer,,,,,,495,S4-4
+E6,Easy Double Action 6,2,510,8:30,comms_down,,,,,10,510,S4-4
+E6,Easy Double Action 6,2,520,8:40,comms_up,,,,,,520,S4-4
+E6,Easy Double Action 6,2,525,8:45,phase_2_ends_20_seconds,,,,,,530,S4-4
+E6,Easy Double Action 6,2,540,9:00,phase_2_ends_countdown,,,,,,545,S4-4
+E6,Easy Double Action 6,3,595,9:55,data_transfer,,,,,,595,S4-4
+E6,Easy Double Action 6,3,625,10:25,comms_down,,,,,10,625,S4-4
+E6,Easy Double Action 6,3,635,10:35,comms_up,,,,,,635,S4-4
+E6,Easy Double Action 6,3,640,10:40,comms_down,,,,,10,640,S4-4
+E6,Easy Double Action 6,3,650,10:50,comms_up,,,,,,650,S4-4
+E6,Easy Double Action 6,3,655,10:55,comms_down,,,,,10,655,S4-4
+E6,Easy Double Action 6,3,665,11:05,comms_up,,,,,,665,S4-4
+E6,Easy Double Action 6,3,715,11:55,operation_ends_1_minute,,,,,,720,S4-4
+E6,Easy Double Action 6,3,725,12:05,data_transfer,,,,,,725,S4-4
+E6,Easy Double Action 6,3,755,12:35,operation_ends_20_seconds,,,,,,760,S4-4
+E6,Easy Double Action 6,3,770,12:50,operation_ends_countdown,,,,,,775,S4-4
+D1,Standard Double Action 1,1,0,0:00,start,,,,,,0,S3-3
+D1,Standard Double Action 1,1,15,0:15,threat,2,serious,white,,,15,S3-3
+D1,Standard Double Action 1,1,60,1:00,threat,2,normal,internal,,,60,S3-3
+D1,Standard Double Action 1,1,90,1:30,incoming_data,,,,,,90,S3-3
+D1,Standard Double Action 1,1,115,1:55,threat,3,normal,blue,,,115,S3-3
+D1,Standard Double Action 1,1,150,2:30,comms_down,,,,,10,150,S3-3
+D1,Standard Double Action 1,1,160,2:40,comms_up,,,,,,160,S3-3
+D1,Standard Double Action 1,1,185,3:05,threat,4,normal,internal,,,185,S3-3
+D1,Standard Double Action 1,1,225,3:45,phase_1_ends_1_minute,,,,,,230,S3-3
+D1,Standard Double Action 1,1,240,4:00,data_transfer,,,,,,240,S3-3
+D1,Standard Double Action 1,1,265,4:25,phase_1_ends_20_seconds,,,,,,270,S3-3
+D1,Standard Double Action 1,1,280,4:40,phase_1_ends_countdown,,,,,,285,S3-3
+D1,Standard Double Action 1,2,300,5:00,threat,5,normal,red,,,300,S3-3
+D1,Standard Double Action 1,2,320,5:20,threat,6,serious,white,yes,,320,S3-3
+D1,Standard Double Action 1,2,360,6:00,comms_down,,,,,20,360,S3-3
+D1,Standard Double Action 1,2,380,6:20,comms_up,,,,,,380,S3-3
+D1,Standard Double Action 1,2,390,6:30,threat,7,serious,blue,,,390,S3-3
+D1,Standard Double Action 1,2,415,6:55,data_transfer,,,,,,415,S3-3
+D1,Standard Double Action 1,2,435,7:15,incoming_data,,,,,,435,S3-3
+D1,Standard Double Action 1,2,450,7:30,threat,8,serious,red,,,450,S3-3
+D1,Standard Double Action 1,2,475,7:55,phase_2_ends_1_minute,,,,,,480,S3-3
+D1,Standard Double Action 1,2,490,8:10,data_transfer,,,,,,490,S3-3
+D1,Standard Double Action 1,2,515,8:35,phase_2_ends_20_seconds,,,,,,520,S3-3
+D1,Standard Double Action 1,2,530,8:50,phase_2_ends_countdown,,,,,,535,S3-3
+D1,Standard Double Action 1,3,555,9:15,comms_down,,,,,20,555,S3-3
+D1,Standard Double Action 1,3,575,9:35,comms_up,,,,,,575,S3-3
+D1,Standard Double Action 1,3,600,10:00,data_transfer,,,,,,600,S3-3
+D1,Standard Double Action 1,3,660,11:00,comms_down,,,,,10,660,S3-3
+D1,Standard Double Action 1,3,670,11:10,comms_up,,,,,,670,S3-3
+D1,Standard Double Action 1,3,745,12:25,operation_ends_1_minute,,,,,,750,S3-3
+D1,Standard Double Action 1,3,785,13:05,operation_ends_20_seconds,,,,,,790,S3-3
+D1,Standard Double Action 1,3,800,13:20,operation_ends_countdown,,,,,,805,S3-3
+D2,Standard Double Action 2,1,0,0:00,start,,,,,,0,S3-4
+D2,Standard Double Action 2,1,15,0:15,threat,1,normal,red,,,15,S3-4
+D2,Standard Double Action 2,1,40,0:40,incoming_data,,,,,,40,S3-4
+D2,Standard Double Action 2,1,65,1:05,threat,2,serious,blue,,,65,S3-4
+D2,Standard Double Action 2,1,120,2:00,threat,3,normal,white,yes,,120,S3-4
+D2,Standard Double Action 2,1,155,2:35,data_transfer,,,,,,155,S3-4
+D2,Standard Double Action 2,1,180,3:00,comms_down,,,,,10,180,S3-4
+D2,Standard Double Action 2,1,190,3:10,comms_up,,,,,,190,S3-4
+D2,Standard Double Action 2,1,205,3:25,data_transfer,,,,,,205,S3-4
+D2,Standard Double Action 2,1,225,3:45,phase_1_ends_1_minute,,,,,,230,S3-4
+D2,Standard Double Action 2,1,235,3:55,threat,4,serious,internal,,,235,S3-4
+D2,Standard Double Action 2,1,265,4:25,phase_1_ends_20_seconds,,,,,,270,S3-4
+D2,Standard Double Action 2,1,280,4:40,phase_1_ends_countdown,,,,,,285,S3-4
+D2,Standard Double Action 2,2,305,5:05,threat,5,normal,blue,,,305,S3-4
+D2,Standard Double Action 2,2,330,5:30,data_transfer,,,,,,330,S3-4
+D2,Standard Double Action 2,2,345,5:45,threat,6,serious,red,,,345,S3-4
+D2,Standard Double Action 2,2,370,6:10,incoming_data,,,,,,370,S3-4
+D2,Standard Double Action 2,2,385,6:25,comms_down,,,,,15,385,S3-4
+D2,Standard Double Action 2,2,400,6:40,comms_up,,,,,,400,S3-4
+D2,Standard Double Action 2,2,410,6:50,threat,7,normal,internal,,,410,S3-4
+D2,Standard Double Action 2,2,440,7:20,threat,7,normal,white,,,440,S3-4
+D2,Standard Double Action 2,2,465,7:45,data_transfer,,,,,,465,S3-4
+D2,Standard Double Action 2,2,485,8:05,threat,8,normal,blue,yes,,485,S3-4
+D2,Standard Double Action 2,2,515,8:35,phase_2_ends_1_minute,,,,,,520,S3-4
+D2,Standard Double Action 2,2,535,8:55,comms_down,,,,,15,535,S3-4
+D2,Standard Double Action 2,2,550,9:10,comms_up,,,,,,550,S3-4
+D2,Standard Double Action 2,2,555,9:15,phase_2_ends_20_seconds,,,,,,560,S3-4
+D2,Standard Double Action 2,2,570,9:30,phase_2_ends_countdown,,,,,,575,S3-4
+D2,Standard Double Action 2,3,605,10:05,comms_down,,,,,30,605,S3-4
+D2,Standard Double Action 2,3,635,10:35,comms_up,,,,,,635,S3-4
+D2,Standard Double Action 2,3,650,10:50,data_transfer,,,,,,650,S3-4
+D2,Standard Double Action 2,3,745,12:25,operation_ends_1_minute,,,,,,750,S3-4
+D2,Standard Double Action 2,3,755,12:35,data_transfer,,,,,,755,S3-4
+D2,Standard Double Action 2,3,785,13:05,operation_ends_20_seconds,,,,,,790,S3-4
+D2,Standard Double Action 2,3,800,13:20,operation_ends_countdown,,,,,,805,S3-4
+D3,Standard Double Action 3,1,0,0:00,start,,,,,,0,S3-5
+D3,Standard Double Action 3,1,15,0:15,threat,2,normal,internal,,,15,S3-5
+D3,Standard Double Action 3,1,40,0:40,threat,2,serious,red,,,40,S3-5
+D3,Standard Double Action 3,1,65,1:05,incoming_data,,,,,,65,S3-5
+D3,Standard Double Action 3,1,90,1:30,comms_down,,,,,20,90,S3-5
+D3,Standard Double Action 3,1,110,1:50,comms_up,,,,,,110,S3-5
+D3,Standard Double Action 3,1,135,2:15,data_transfer,,,,,,135,S3-5
+D3,Standard Double Action 3,1,155,2:35,threat,3,serious,white,,,155,S3-5
+D3,Standard Double Action 3,1,205,3:25,data_transfer,,,,,,205,S3-5
+D3,Standard Double Action 3,1,230,3:50,phase_1_ends_1_minute,,,,,,235,S3-5
+D3,Standard Double Action 3,1,240,4:00,threat,4,normal,red,,,240,S3-5
+D3,Standard Double Action 3,1,270,4:30,phase_1_ends_20_seconds,,,,,,275,S3-5
+D3,Standard Double Action 3,1,285,4:45,phase_1_ends_countdown,,,,,,290,S3-5
+D3,Standard Double Action 3,2,305,5:05,threat,5,serious,internal,yes,,305,S3-5
+D3,Standard Double Action 3,2,335,5:35,incoming_data,,,,,,335,S3-5
+D3,Standard Double Action 3,2,360,6:00,threat,6,serious,blue,,,360,S3-5
+D3,Standard Double Action 3,2,395,6:35,data_transfer,,,,,,395,S3-5
+D3,Standard Double Action 3,2,410,6:50,data_transfer,,,,,,410,S3-5
+D3,Standard Double Action 3,2,430,7:10,comms_down,,,,,10,430,S3-5
+D3,Standard Double Action 3,2,440,7:20,comms_up,,,,,,440,S3-5
+D3,Standard Double Action 3,2,450,7:30,threat,7,normal,internal,,,450,S3-5
+D3,Standard Double Action 3,2,495,8:15,phase_2_ends_1_minute,,,,,,500,S3-5
+D3,Standard Double Action 3,2,505,8:25,threat,8,normal,white,,,505,S3-5
+D3,Standard Double Action 3,2,535,8:55,phase_2_ends_20_seconds,,,,,,540,S3-5
+D3,Standard Double Action 3,2,550,9:10,phase_2_ends_countdown,,,,,,555,S3-5
+D3,Standard Double Action 3,3,570,9:30,data_transfer,,,,,,570,S3-5
+D3,Standard Double Action 3,3,630,10:30,comms_down,,,,,25,630,S3-5
+D3,Standard Double Action 3,3,655,10:55,comms_up,,,,,,655,S3-5
+D3,Standard Double Action 3,3,660,11:00,data_transfer,,,,,,660,S3-5
+D3,Standard Double Action 3,3,715,11:55,operation_ends_1_minute,,,,,,720,S3-5
+D3,Standard Double Action 3,3,725,12:05,comms_down,,,,,15,725,S3-5
+D3,Standard Double Action 3,3,740,12:20,comms_up,,,,,,740,S3-5
+D3,Standard Double Action 3,3,755,12:35,operation_ends_20_seconds,,,,,,760,S3-5
+D3,Standard Double Action 3,3,770,12:50,operation_ends_countdown,,,,,,775,S3-5
+D4,Standard Double Action 4,1,0,0:00,start,,,,,,0,S3-6
+D4,Standard Double Action 4,1,10,0:10,threat,1,normal,red,yes,,10,S3-6
+D4,Standard Double Action 4,1,40,0:40,threat,2,normal,internal,,,40,S3-6
+D4,Standard Double Action 4,1,90,1:30,threat,3,serious,white,,,90,S3-6
+D4,Standard Double Action 4,1,115,1:55,incoming_data,,,,,,115,S3-6
+D4,Standard Double Action 4,1,130,2:10,incoming_data,,,,,,130,S3-6
+D4,Standard Double Action 4,1,150,2:30,threat,4,normal,blue,,,150,S3-6
+D4,Standard Double Action 4,1,180,3:00,data_transfer,,,,,,180,S3-6
+D4,Standard Double Action 4,1,205,3:25,threat,4,normal,internal,,,205,S3-6
+D4,Standard Double Action 4,1,225,3:45,comms_down,,,,,5,225,S3-6
+D4,Standard Double Action 4,1,230,3:50,comms_up,,,,,,230,S3-6
+D4,Standard Double Action 4,1,245,4:05,phase_1_ends_1_minute,,,,,,250,S3-6
+D4,Standard Double Action 4,1,260,4:20,data_transfer,,,,,,260,S3-6
+D4,Standard Double Action 4,1,285,4:45,phase_1_ends_20_seconds,,,,,,290,S3-6
+D4,Standard Double Action 4,1,300,5:00,phase_1_ends_countdown,,,,,,305,S3-6
+D4,Standard Double Action 4,2,325,5:25,threat,5,normal,red,,,325,S3-6
+D4,Standard Double Action 4,2,350,5:50,threat,6,serious,white,,,350,S3-6
+D4,Standard Double Action 4,2,380,6:20,data_transfer,,,,,,380,S3-6
+D4,Standard Double Action 4,2,410,6:50,threat,7,normal,blue,,,410,S3-6
+D4,Standard Double Action 4,2,430,7:10,threat,7,normal,internal,yes,,430,S3-6
+D4,Standard Double Action 4,2,465,7:45,comms_down,,,,,15,465,S3-6
+D4,Standard Double Action 4,2,480,8:00,comms_up,,,,,,480,S3-6
+D4,Standard Double Action 4,2,495,8:15,threat,8,normal,red,,,495,S3-6
+D4,Standard Double Action 4,2,520,8:40,data_transfer,,,,,,520,S3-6
+D4,Standard Double Action 4,2,535,8:55,phase_2_ends_1_minute,,,,,,540,S3-6
+D4,Standard Double Action 4,2,545,9:05,comms_down,,,,,10,545,S3-6
+D4,Standard Double Action 4,2,555,9:15,comms_up,,,,,,555,S3-6
+D4,Standard Double Action 4,2,575,9:35,phase_2_ends_20_seconds,,,,,,580,S3-6
+D4,Standard Double Action 4,2,590,9:50,phase_2_ends_countdown,,,,,,595,S3-6
+D4,Standard Double Action 4,3,610,10:10,comms_down,,,,,10,610,S3-6
+D4,Standard Double Action 4,3,620,10:20,comms_up,,,,,,620,S3-6
+D4,Standard Double Action 4,3,630,10:30,comms_down,,,,,10,630,S3-6
+D4,Standard Double Action 4,3,640,10:40,comms_up,,,,,,640,S3-6
+D4,Standard Double Action 4,3,650,10:50,comms_down,,,,,20,650,S3-6
+D4,Standard Double Action 4,3,670,11:10,comms_up,,,,,,670,S3-6
+D4,Standard Double Action 4,3,700,11:40,data_transfer,,,,,,700,S3-6
+D4,Standard Double Action 4,3,740,12:20,data_transfer,,,,,,740,S3-6
+D4,Standard Double Action 4,3,775,12:55,operation_ends_1_minute,,,,,,780,S3-6
+D4,Standard Double Action 4,3,815,13:35,operation_ends_20_seconds,,,,,,820,S3-6
+D4,Standard Double Action 4,3,830,13:50,operation_ends_countdown,,,,,,835,S3-6
+D5,Standard Double Action 5,1,0,0:00,start,,,,,,0,S4-5
+D5,Standard Double Action 5,1,10,0:10,threat,1,normal,blue,,,10,S4-5
+D5,Standard Double Action 5,1,45,0:45,comms_down,,,,,15,45,S4-5
+D5,Standard Double Action 5,1,60,1:00,comms_up,,,,,,60,S4-5
+D5,Standard Double Action 5,1,75,1:15,threat,2,serious,white,,,75,S4-5
+D5,Standard Double Action 5,1,110,1:50,data_transfer,,,,,,110,S4-5
+D5,Standard Double Action 5,1,135,2:15,incoming_data,,,,,,135,S4-5
+D5,Standard Double Action 5,1,155,2:35,threat,4,serious,internal,,,155,S4-5
+D5,Standard Double Action 5,1,200,3:20,data_transfer,,,,,,200,S4-5
+D5,Standard Double Action 5,1,225,3:45,phase_1_ends_1_minute,,,,,,230,S4-5
+D5,Standard Double Action 5,1,245,4:05,threat,4,normal,blue,,,245,S4-5
+D5,Standard Double Action 5,1,265,4:25,phase_1_ends_20_seconds,,,,,,270,S4-5
+D5,Standard Double Action 5,1,280,4:40,phase_1_ends_countdown,,,,,,285,S4-5
+D5,Standard Double Action 5,2,300,5:00,incoming_data,,,,,,300,S4-5
+D5,Standard Double Action 5,2,310,5:10,threat,5,serious,red,,,310,S4-5
+D5,Standard Double Action 5,2,345,5:45,data_transfer,,,,,,345,S4-5
+D5,Standard Double Action 5,2,370,6:10,threat,6,normal,white,,,370,S4-5
+D5,Standard Double Action 5,2,395,6:35,comms_down,,,,,15,395,S4-5
+D5,Standard Double Action 5,2,410,6:50,comms_up,,,,,,410,S4-5
+D5,Standard Double Action 5,2,425,7:05,threat,7,serious,internal,yes,,425,S4-5
+D5,Standard Double Action 5,2,455,7:35,data_transfer,,,,,,455,S4-5
+D5,Standard Double Action 5,2,485,8:05,phase_2_ends_1_minute,,,,,,490,S4-5
+D5,Standard Double Action 5,2,495,8:15,threat,8,normal,red,,,495,S4-5
+D5,Standard Double Action 5,2,525,8:45,phase_2_ends_20_seconds,,,,,,530,S4-5
+D5,Standard Double Action 5,2,540,9:00,phase_2_ends_countdown,,,,,,545,S4-5
+D5,Standard Double Action 5,3,565,9:25,comms_down,,,,,15,565,S4-5
+D5,Standard Double Action 5,3,580,9:40,comms_up,,,,,,580,S4-5
+D5,Standard Double Action 5,3,600,10:00,data_transfer,,,,,,600,S4-5
+D5,Standard Double Action 5,3,675,11:15,comms_down,,,,,15,675,S4-5
+D5,Standard Double Action 5,3,690,11:30,comms_up,,,,,,690,S4-5
+D5,Standard Double Action 5,3,715,11:55,operation_ends_1_minute,,,,,,720,S4-5
+D5,Standard Double Action 5,3,740,12:20,data_transfer,,,,,,740,S4-5
+D5,Standard Double Action 5,3,755,12:35,operation_ends_20_seconds,,,,,,760,S4-5
+D5,Standard Double Action 5,3,770,12:50,operation_ends_countdown,,,,,,775,S4-5
+D6,Standard Double Action 6,1,0,0:00,start,,,,,,0,S4-6
+D6,Standard Double Action 6,1,10,0:10,threat,1,normal,blue,yes,,10,S4-6
+D6,Standard Double Action 6,1,40,0:40,threat,2,normal,red,,,40,S4-6
+D6,Standard Double Action 6,1,75,1:15,comms_down,,,,,15,75,S4-6
+D6,Standard Double Action 6,1,90,1:30,comms_up,,,,,,90,S4-6
+D6,Standard Double Action 6,1,100,1:40,incoming_data,,,,,,100,S4-6
+D6,Standard Double Action 6,1,120,2:00,data_transfer,,,,,,120,S4-6
+D6,Standard Double Action 6,1,145,2:25,threat,3,serious,internal,,,145,S4-6
+D6,Standard Double Action 6,1,170,2:50,threat,3,normal,blue,,,170,S4-6
+D6,Standard Double Action 6,1,215,3:35,data_transfer,,,,,,215,S4-6
+D6,Standard Double Action 6,1,235,3:55,phase_1_ends_1_minute,,,,,,240,S4-6
+D6,Standard Double Action 6,1,245,4:05,threat,4,serious,red,,,245,S4-6
+D6,Standard Double Action 6,1,275,4:35,phase_1_ends_20_seconds,,,,,,280,S4-6
+D6,Standard Double Action 6,1,290,4:50,phase_1_ends_countdown,,,,,,295,S4-6
+D6,Standard Double Action 6,2,310,5:10,comms_down,,,,,10,310,S4-6
+D6,Standard Double Action 6,2,320,5:20,comms_up,,,,,,320,S4-6
+D6,Standard Double Action 6,2,325,5:25,threat,5,normal,white,yes,,325,S4-6
+D6,Standard Double Action 6,2,385,6:25,threat,6,normal,internal,,,385,S4-6
+D6,Standard Double Action 6,2,415,6:55,incoming_data,,,,,,415,S4-6
+D6,Standard Double Action 6,2,425,7:05,data_transfer,,,,,,425,S4-6
+D6,Standard Double Action 6,2,440,7:20,threat,6,serious,white,,,440,S4-6
+D6,Standard Double Action 6,2,480,8:00,threat,7,normal,red,,,480,S4-6
+D6,Standard Double Action 6,2,505,8:25,phase_2_ends_1_minute,,,,,,510,S4-6
+D6,Standard Double Action 6,2,520,8:40,incoming_data,,,,,,520,S4-6
+D6,Standard Double Action 6,2,545,9:05,phase_2_ends_20_seconds,,,,,,550,S4-6
+D6,Standard Double Action 6,2,560,9:20,phase_2_ends_countdown,,,,,,565,S4-6
+D6,Standard Double Action 6,3,580,9:40,data_transfer,,,,,,580,S4-6
+D6,Standard Double Action 6,3,600,10:00,comms_down,,,,,30,600,S4-6
+D6,Standard Double Action 6,3,630,10:30,comms_up,,,,,,630,S4-6
+D6,Standard Double Action 6,3,635,10:35,comms_down,,,,,15,635,S4-6
+D6,Standard Double Action 6,3,650,10:50,comms_up,,,,,,650,S4-6
+D6,Standard Double Action 6,3,715,11:55,data_transfer,,,,,,715,S4-6
+D6,Standard Double Action 6,3,745,12:25,operation_ends_1_minute,,,,,,750,S4-6
+D6,Standard Double Action 6,3,785,13:05,operation_ends_20_seconds,,,,,,790,S4-6
+D6,Standard Double Action 6,3,800,13:20,operation_ends_countdown,,,,,,805,S4-6
+D7,Standard Double Action 7,1,0,0:00,start,,,,,,0,S4-7
+D7,Standard Double Action 7,1,10,0:10,threat,1,normal,red,,,10,S4-7
+D7,Standard Double Action 7,1,40,0:40,comms_down,,,,,10,40,S4-7
+D7,Standard Double Action 7,1,50,0:50,comms_up,,,,,,50,S4-7
+D7,Standard Double Action 7,1,70,1:10,threat,2,normal,internal,yes,,70,S4-7
+D7,Standard Double Action 7,1,115,1:55,threat,2,normal,white,,,115,S4-7
+D7,Standard Double Action 7,1,145,2:25,incoming_data,,,,,,145,S4-7
+D7,Standard Double Action 7,1,160,2:40,data_transfer,,,,,,160,S4-7
+D7,Standard Double Action 7,1,180,3:00,incoming_data,,,,,,180,S4-7
+D7,Standard Double Action 7,1,210,3:30,threat,3,serious,blue,,,210,S4-7
+D7,Standard Double Action 7,1,245,4:05,phase_1_ends_1_minute,,,,,,250,S4-7
+D7,Standard Double Action 7,1,260,4:20,threat,4,normal,white,,,260,S4-7
+D7,Standard Double Action 7,1,285,4:45,phase_1_ends_20_seconds,,,,,,290,S4-7
+D7,Standard Double Action 7,1,300,5:00,phase_1_ends_countdown,,,,,,305,S4-7
+D7,Standard Double Action 7,2,315,5:15,data_transfer,,,,,,315,S4-7
+D7,Standard Double Action 7,2,330,5:30,threat,5,serious,internal,,,330,S4-7
+D7,Standard Double Action 7,2,360,6:00,data_transfer,,,,,,360,S4-7
+D7,Standard Double Action 7,2,385,6:25,threat,6,normal,red,yes,,385,S4-7
+D7,Standard Double Action 7,2,410,6:50,comms_down,,,,,10,410,S4-7
+D7,Standard Double Action 7,2,420,7:00,comms_up,,,,,,420,S4-7
+D7,Standard Double Action 7,2,425,7:05,comms_down,,,,,15,425,S4-7
+D7,Standard Double Action 7,2,440,7:20,comms_up,,,,,,440,S4-7
+D7,Standard Double Action 7,2,450,7:30,threat,7,normal,white,,,450,S4-7
+D7,Standard Double Action 7,2,480,8:00,threat,8,normal,internal,,,480,S4-7
+D7,Standard Double Action 7,2,510,8:30,data_transfer,,,,,,510,S4-7
+D7,Standard Double Action 7,2,525,8:45,phase_2_ends_1_minute,,,,,,530,S4-7
+D7,Standard Double Action 7,2,535,8:55,threat,8,normal,blue,,,535,S4-7
+D7,Standard Double Action 7,2,565,9:25,phase_2_ends_20_seconds,,,,,,570,S4-7
+D7,Standard Double Action 7,2,580,9:40,phase_2_ends_countdown,,,,,,585,S4-7
+D7,Standard Double Action 7,3,605,10:05,data_transfer,,,,,,605,S4-7
+D7,Standard Double Action 7,3,660,11:00,comms_down,,,,,10,660,S4-7
+D7,Standard Double Action 7,3,670,11:10,comms_up,,,,,,670,S4-7
+D7,Standard Double Action 7,3,675,11:15,comms_down,,,,,15,675,S4-7
+D7,Standard Double Action 7,3,690,11:30,comms_up,,,,,,690,S4-7
+D7,Standard Double Action 7,3,695,11:35,comms_down,,,,,20,695,S4-7
+D7,Standard Double Action 7,3,715,11:55,comms_up,,,,,,715,S4-7
+D7,Standard Double Action 7,3,775,12:55,operation_ends_1_minute,,,,,,780,S4-7
+D7,Standard Double Action 7,3,795,13:15,data_transfer,,,,,,795,S4-7
+D7,Standard Double Action 7,3,815,13:35,operation_ends_20_seconds,,,,,,820,S4-7
+D7,Standard Double Action 7,3,830,13:50,operation_ends_countdown,,,,,,835,S4-7
+D8,Standard Double Action 8,1,0,0:00,start,,,,,,0,S4-8
+D8,Standard Double Action 8,1,10,0:10,threat,2,normal,internal,,,10,S4-8
+D8,Standard Double Action 8,1,35,0:35,threat,2,normal,blue,,,35,S4-8
+D8,Standard Double Action 8,1,60,1:00,comms_down,,,,,20,60,S4-8
+D8,Standard Double Action 8,1,80,1:20,comms_up,,,,,,80,S4-8
+D8,Standard Double Action 8,1,95,1:35,incoming_data,,,,,,95,S4-8
+D8,Standard Double Action 8,1,105,1:45,data_transfer,,,,,,105,S4-8
+D8,Standard Double Action 8,1,140,2:20,threat,3,normal,white,,,140,S4-8
+D8,Standard Double Action 8,1,170,2:50,incoming_data,,,,,,170,S4-8
+D8,Standard Double Action 8,1,180,3:00,data_transfer,,,,,,180,S4-8
+D8,Standard Double Action 8,1,200,3:20,threat,4,serious,red,,,200,S4-8
+D8,Standard Double Action 8,1,235,3:55,phase_1_ends_1_minute,,,,,,240,S4-8
+D8,Standard Double Action 8,1,250,4:10,threat,4,normal,internal,,,250,S4-8
+D8,Standard Double Action 8,1,275,4:35,phase_1_ends_20_seconds,,,,,,280,S4-8
+D8,Standard Double Action 8,1,290,4:50,phase_1_ends_countdown,,,,,,295,S4-8
+D8,Standard Double Action 8,2,315,5:15,threat,5,normal,blue,,,315,S4-8
+D8,Standard Double Action 8,2,350,5:50,incoming_data,,,,,,350,S4-8
+D8,Standard Double Action 8,2,375,6:15,threat,6,serious,white,yes,,375,S4-8
+D8,Standard Double Action 8,2,410,6:50,data_transfer,,,,,,410,S4-8
+D8,Standard Double Action 8,2,445,7:25,threat,7,normal,internal,,,445,S4-8
+D8,Standard Double Action 8,2,485,8:05,threat,8,serious,blue,,,485,S4-8
+D8,Standard Double Action 8,2,505,8:25,phase_2_ends_1_minute,,,,,,510,S4-8
+D8,Standard Double Action 8,2,515,8:35,data_transfer,,,,,,515,S4-8
+D8,Standard Double Action 8,2,545,9:05,phase_2_ends_20_seconds,,,,,,550,S4-8
+D8,Standard Double Action 8,2,560,9:20,phase_2_ends_countdown,,,,,,565,S4-8
+D8,Standard Double Action 8,3,605,10:05,comms_down,,,,,5,605,S4-8
+D8,Standard Double Action 8,3,610,10:10,comms_up,,,,,,610,S4-8
+D8,Standard Double Action 8,3,620,10:20,comms_down,,,,,30,620,S4-8
+D8,Standard Double Action 8,3,650,10:50,comms_up,,,,,,650,S4-8
+D8,Standard Double Action 8,3,665,11:05,data_transfer,,,,,,665,S4-8
+D8,Standard Double Action 8,3,745,12:25,operation_ends_1_minute,,,,,,750,S4-8
+D8,Standard Double Action 8,3,760,12:40,comms_down,,,,,20,760,S4-8
+D8,Standard Double Action 8,3,780,13:00,comms_up,,,,,,780,S4-8
+D8,Standard Double Action 8,3,785,13:05,operation_ends_20_seconds,,,,,,790,S4-8
+D8,Standard Double Action 8,3,800,13:20,operation_ends_countdown,,,,,,805,S4-8
+D9,Standard Double Action 9,1,0,0:00,start,,,,,,0,S4-9
+D9,Standard Double Action 9,1,10,0:10,comms_down,,,,,10,10,S4-9
+D9,Standard Double Action 9,1,20,0:20,comms_up,,,,,,20,S4-9
+D9,Standard Double Action 9,1,25,0:25,threat,1,normal,white,,,25,S4-9
+D9,Standard Double Action 9,1,50,0:50,incoming_data,,,,,,50,S4-9
+D9,Standard Double Action 9,1,65,1:05,threat,2,serious,red,,,65,S4-9
+D9,Standard Double Action 9,1,90,1:30,data_transfer,,,,,,90,S4-9
+D9,Standard Double Action 9,1,115,1:55,threat,2,normal,internal,,,115,S4-9
+D9,Standard Double Action 9,1,155,2:35,data_transfer,,,,,,155,S4-9
+D9,Standard Double Action 9,1,200,3:20,threat,3,serious,blue,yes,,200,S4-9
+D9,Standard Double Action 9,1,225,3:45,phase_1_ends_1_minute,,,,,,230,S4-9
+D9,Standard Double Action 9,1,245,4:05,data_transfer,,,,,,245,S4-9
+D9,Standard Double Action 9,1,265,4:25,phase_1_ends_20_seconds,,,,,,270,S4-9
+D9,Standard Double Action 9,1,280,4:40,phase_1_ends_countdown,,,,,,285,S4-9
+D9,Standard Double Action 9,2,295,4:55,comms_down,,,,,20,295,S4-9
+D9,Standard Double Action 9,2,315,5:15,comms_up,,,,,,315,S4-9
+D9,Standard Double Action 9,2,320,5:20,threat,5,normal,internal,,,320,S4-9
+D9,Standard Double Action 9,2,340,5:40,incoming_data,,,,,,340,S4-9
+D9,Standard Double Action 9,2,355,5:55,threat,6,serious,red,,,355,S4-9
+D9,Standard Double Action 9,2,385,6:25,data_transfer,,,,,,385,S4-9
+D9,Standard Double Action 9,2,410,6:50,threat,7,normal,white,,,410,S4-9
+D9,Standard Double Action 9,2,465,7:45,threat,8,serious,blue,,,465,S4-9
+D9,Standard Double Action 9,2,485,8:05,phase_2_ends_1_minute,,,,,,490,S4-9
+D9,Standard Double Action 9,2,500,8:20,incoming_data,,,,,,500,S4-9
+D9,Standard Double Action 9,2,525,8:45,phase_2_ends_20_seconds,,,,,,530,S4-9
+D9,Standard Double Action 9,2,540,9:00,phase_2_ends_countdown,,,,,,545,S4-9
+D9,Standard Double Action 9,3,575,9:35,data_transfer,,,,,,575,S4-9
+D9,Standard Double Action 9,3,590,9:50,data_transfer,,,,,,590,S4-9
+D9,Standard Double Action 9,3,615,10:15,comms_down,,,,,10,615,S4-9
+D9,Standard Double Action 9,3,625,10:25,comms_up,,,,,,625,S4-9
+D9,Standard Double Action 9,3,635,10:35,comms_down,,,,,30,635,S4-9
+D9,Standard Double Action 9,3,665,11:05,comms_up,,,,,,665,S4-9
+D9,Standard Double Action 9,3,715,11:55,operation_ends_1_minute,,,,,,720,S4-9
+D9,Standard Double Action 9,3,755,12:35,operation_ends_20_seconds,,,,,,760,S4-9
+D9,Standard Double Action 9,3,770,12:50,operation_ends_countdown,,,,,,775,S4-9
+D10,Standard Double Action 10,1,0,0:00,start,,,,,,0,S4-10
+D10,Standard Double Action 10,1,10,0:10,data_transfer,,,,,,10,S4-10
+D10,Standard Double Action 10,1,25,0:25,threat,2,normal,red,,,25,S4-10
+D10,Standard Double Action 10,1,50,0:50,comms_down,,,,,15,50,S4-10
+D10,Standard Double Action 10,1,65,1:05,comms_up,,,,,,65,S4-10
+D10,Standard Double Action 10,1,75,1:15,threat,3,serious,internal,,,75,S4-10
+D10,Standard Double Action 10,1,115,1:55,data_transfer,,,,,,115,S4-10
+D10,Standard Double Action 10,1,155,2:35,threat,3,normal,white,,,155,S4-10
+D10,Standard Double Action 10,1,180,3:00,data_transfer,,,,,,180,S4-10
+D10,Standard Double Action 10,1,205,3:25,threat,4,normal,blue,,,205,S4-10
+D10,Standard Double Action 10,1,235,3:55,phase_1_ends_1_minute,,,,,,240,S4-10
+D10,Standard Double Action 10,1,245,4:05,comms_down,,,,,20,245,S4-10
+D10,Standard Double Action 10,1,265,4:25,comms_up,,,,,,265,S4-10
+D10,Standard Double Action 10,1,275,4:35,phase_1_ends_20_seconds,,,,,,280,S4-10
+D10,Standard Double Action 10,1,290,4:50,phase_1_ends_countdown,,,,,,295,S4-10
+D10,Standard Double Action 10,2,305,5:05,threat,5,serious,white,,,305,S4-10
+D10,Standard Double Action 10,2,335,5:35,threat,6,serious,red,yes,,335,S4-10
+D10,Standard Double Action 10,2,375,6:15,threat,7,normal,blue,,,375,S4-10
+D10,Standard Double Action 10,2,400,6:40,data_transfer,,,,,,400,S4-10
+D10,Standard Double Action 10,2,420,7:00,comms_down,,,,,25,420,S4-10
+D10,Standard Double Action 10,2,445,7:25,comms_up,,,,,,445,S4-10
+D10,Standard Double Action 10,2,455,7:35,data_transfer,,,,,,455,S4-10
+D10,Standard Double Action 10,2,480,8:00,threat,8,normal,internal,,,480,S4-10
+D10,Standard Double Action 10,2,505,8:25,phase_2_ends_1_minute,,,,,,510,S4-10
+D10,Standard Double Action 10,2,520,8:40,threat,8,normal,white,,,520,S4-10
+D10,Standard Double Action 10,2,545,9:05,phase_2_ends_20_seconds,,,,,,550,S4-10
+D10,Standard Double Action 10,2,560,9:20,phase_2_ends_countdown,,,,,,565,S4-10
+D10,Standard Double Action 10,3,580,9:40,incoming_data,,,,,,580,S4-10
+D10,Standard Double Action 10,3,630,10:30,data_transfer,,,,,,630,S4-10
+D10,Standard Double Action 10,3,665,11:05,comms_down,,,,,10,665,S4-10
+D10,Standard Double Action 10,3,675,11:15,comms_up,,,,,,675,S4-10
+D10,Standard Double Action 10,3,745,12:25,operation_ends_1_minute,,,,,,750,S4-10
+D10,Standard Double Action 10,3,760,12:40,data_transfer,,,,,,760,S4-10
+D10,Standard Double Action 10,3,785,13:05,operation_ends_20_seconds,,,,,,790,S4-10
+D10,Standard Double Action 10,3,800,13:20,operation_ends_countdown,,,,,,805,S4-10
+D11,Standard Double Action 11,1,0,0:00,start,,,,,,0,S4-11
+D11,Standard Double Action 11,1,10,0:10,incoming_data,,,,,,10,S4-11
+D11,Standard Double Action 11,1,20,0:20,threat,1,normal,white,,,20,S4-11
+D11,Standard Double Action 11,1,65,1:05,threat,2,normal,blue,yes,,65,S4-11
+D11,Standard Double Action 11,1,130,2:10,threat,3,normal,internal,,,130,S4-11
+D11,Standard Double Action 11,1,150,2:30,data_transfer,,,,,,150,S4-11
+D11,Standard Double Action 11,1,170,2:50,threat,3,serious,white,,,170,S4-11
+D11,Standard Double Action 11,1,190,3:10,data_transfer,,,,,,190,S4-11
+D11,Standard Double Action 11,1,230,3:50,comms_down,,,,,10,230,S4-11
+D11,Standard Double Action 11,1,240,4:00,comms_up,,,,,,240,S4-11
+D11,Standard Double Action 11,1,245,4:05,phase_1_ends_1_minute,,,,,,250,S4-11
+D11,Standard Double Action 11,1,265,4:25,threat,4,normal,red,,,265,S4-11
+D11,Standard Double Action 11,1,285,4:45,phase_1_ends_20_seconds,,,,,,290,S4-11
+D11,Standard Double Action 11,1,300,5:00,phase_1_ends_countdown,,,,,,305,S4-11
+D11,Standard Double Action 11,2,320,5:20,threat,5,serious,blue,,,320,S4-11
+D11,Standard Double Action 11,2,365,6:05,threat,6,normal,white,yes,,365,S4-11
+D11,Standard Double Action 11,2,400,6:40,data_transfer,,,,,,400,S4-11
+D11,Standard Double Action 11,2,415,6:55,incoming_data,,,,,,415,S4-11
+D11,Standard Double Action 11,2,440,7:20,threat,7,normal,internal,,,440,S4-11
+D11,Standard Double Action 11,2,465,7:45,threat,7,normal,red,,,465,S4-11
+D11,Standard Double Action 11,2,495,8:15,comms_down,,,,,15,495,S4-11
+D11,Standard Double Action 11,2,510,8:30,comms_up,,,,,,510,S4-11
+D11,Standard Double Action 11,2,525,8:45,phase_2_ends_1_minute,,,,,,530,S4-11
+D11,Standard Double Action 11,2,535,8:55,threat,8,normal,white,,,535,S4-11
+D11,Standard Double Action 11,2,555,9:15,incoming_data,,,,,,555,S4-11
+D11,Standard Double Action 11,2,565,9:25,phase_2_ends_20_seconds,,,,,,570,S4-11
+D11,Standard Double Action 11,2,580,9:40,phase_2_ends_countdown,,,,,,585,S4-11
+D11,Standard Double Action 11,3,650,10:50,data_transfer,,,,,,650,S4-11
+D11,Standard Double Action 11,3,740,12:20,comms_down,,,,,30,740,S4-11
+D11,Standard Double Action 11,3,770,12:50,comms_up,,,,,,770,S4-11
+D11,Standard Double Action 11,3,775,12:55,operation_ends_1_minute,,,,,,780,S4-11
+D11,Standard Double Action 11,3,785,13:05,comms_down,,,,,10,785,S4-11
+D11,Standard Double Action 11,3,795,13:15,comms_up,,,,,,795,S4-11
+D11,Standard Double Action 11,3,800,13:20,data_transfer,,,,,,800,S4-11
+D11,Standard Double Action 11,3,815,13:35,operation_ends_20_seconds,,,,,,820,S4-11
+D11,Standard Double Action 11,3,830,13:50,operation_ends_countdown,,,,,,835,S4-11
+D12,Standard Double Action 12,1,0,0:00,start,,,,,,0,S4-12
+D12,Standard Double Action 12,1,10,0:10,threat,2,normal,white,,,10,S4-12
+D12,Standard Double Action 12,1,40,0:40,threat,2,normal,internal,yes,,40,S4-12
+D12,Standard Double Action 12,1,100,1:40,threat,3,normal,blue,,,100,S4-12
+D12,Standard Double Action 12,1,130,2:10,incoming_data,,,,,,130,S4-12
+D12,Standard Double Action 12,1,140,2:20,incoming_data,,,,,,140,S4-12
+D12,Standard Double Action 12,1,150,2:30,comms_down,,,,,20,150,S4-12
+D12,Standard Double Action 12,1,170,2:50,comms_up,,,,,,170,S4-12
+D12,Standard Double Action 12,1,195,3:15,data_transfer,,,,,,195,S4-12
+D12,Standard Double Action 12,1,215,3:35,threat,4,serious,internal,,,215,S4-12
+D12,Standard Double Action 12,1,235,3:55,phase_1_ends_1_minute,,,,,,240,S4-12
+D12,Standard Double Action 12,1,275,4:35,phase_1_ends_20_seconds,,,,,,280,S4-12
+D12,Standard Double Action 12,1,290,4:50,phase_1_ends_countdown,,,,,,295,S4-12
+D12,Standard Double Action 12,2,305,5:05,data_transfer,,,,,,305,S4-12
+D12,Standard Double Action 12,2,320,5:20,threat,5,normal,red,,,320,S4-12
+D12,Standard Double Action 12,2,350,5:50,threat,6,serious,white,,,350,S4-12
+D12,Standard Double Action 12,2,375,6:15,incoming_data,,,,,,375,S4-12
+D12,Standard Double Action 12,2,385,6:25,comms_down,,,,,30,385,S4-12
+D12,Standard Double Action 12,2,415,6:55,comms_up,,,,,,415,S4-12
+D12,Standard Double Action 12,2,430,7:10,threat,7,normal,red,yes,,430,S4-12
+D12,Standard Double Action 12,2,460,7:40,threat,7,serious,internal,,,460,S4-12
+D12,Standard Double Action 12,2,485,8:05,data_transfer,,,,,,485,S4-12
+D12,Standard Double Action 12,2,505,8:25,phase_2_ends_1_minute,,,,,,510,S4-12
+D12,Standard Double Action 12,2,525,8:45,threat,8,normal,blue,,,525,S4-12
+D12,Standard Double Action 12,2,545,9:05,phase_2_ends_20_seconds,,,,,,550,S4-12
+D12,Standard Double Action 12,2,560,9:20,phase_2_ends_countdown,,,,,,565,S4-12
+D12,Standard Double Action 12,3,580,9:40,data_transfer,,,,,,580,S4-12
+D12,Standard Double Action 12,3,650,10:50,data_transfer,,,,,,650,S4-12
+D12,Standard Double Action 12,3,680,11:20,comms_down,,,,,20,680,S4-12
+D12,Standard Double Action 12,3,700,11:40,comms_up,,,,,,700,S4-12
+D12,Standard Double Action 12,3,725,12:05,data_transfer,,,,,,725,S4-12
+D12,Standard Double Action 12,3,745,12:25,operation_ends_1_minute,,,,,,750,S4-12
+D12,Standard Double Action 12,3,785,13:05,operation_ends_20_seconds,,,,,,790,S4-12
+D12,Standard Double Action 12,3,800,13:20,operation_ends_countdown,,,,,,805,S4-12

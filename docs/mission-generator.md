@@ -1,6 +1,6 @@
 # Mission generator: specification and test cases
 
-As of: 27.12.2026
+As of: 02.01.2027
 
 The generator turns five settings and the sound lengths into a finished schedule. It needs neither UIKit nor AVFoundation and can therefore be fully tested. It is based on `setupMission` in `RunningViewController.m` from the repo [SpaceAlert](https://github.com/jacob-davenport/SpaceAlert).
 
@@ -50,6 +50,8 @@ The ranges match the sliders in `SetupViewController.xib`. The sound lengths are
 | Advanced, 4 players | 14 | 10 | 2 | 6 | 50 |
 | Advanced, 5 players | 14 | 12 | 2 | 6 | 50 |
 | Lone Wolf | 10 | 7 | 0 | 0 | 0 |
+
+The threat values of "Standard" and "Advanced" are the official ones: the New Frontier rulebook gives full missions a threat count of 7 (8 with five players) and full Double Action missions 10 (12 with five players). "Advanced" therefore matches the Double Action missions, which are designed for the action cards from that expansion. See [The New Frontier](new-frontier.md).
 
 ## Rules: phases and fixed announcements
 
@@ -306,7 +308,7 @@ If the player pauses after `end`, for example because the mission screen disappe
 
 ### Window per threat type
 
-Long missions should keep these limits:
+Missions of about 10 minutes should keep these limits. Double Action missions need wider ones, see below.
 
 | Threat | Allowed slots |
 | --- | --- |
@@ -319,12 +321,14 @@ If a threat breaks its window, roll points and zones again completely, at most 1
 
 Related to this:
 
-- T+1 and T+8 never get more than 1 point in long missions. `threatLevel` then only goes up to 14.
+- With these limits, T+1 and T+8 never get more than 1 point. `threatLevel` then only goes up to 14.
 - The exception "serious threat on T+1 in zone white" is dropped.
 
 The rerolls change the distribution. Determine the expected share of ambushes again afterwards. An earlier figure of 28 % probably came from such a version, but this is not confirmed.
 
 The limits are not in the rulebook. But they fit all 14 official missions from simulation 1 on, checked against the scenario cards S1-3 to S2-8.
+
+They are too narrow for the 18 official Double Action missions as a group (12:30 to 14:00, cards S3-1 to S4-12). There, serious external and normal internal threats go up to T+8, and serious internal ones up to T+7. Only the lower limits are the same. With the wider limits, T+8 can hold a serious threat. Where to switch between the two sets is open, because there are no official missions between 10:15 and 12:30. Details in [Official missions](official-missions.md).
 
 ### Longer communications outages
 
@@ -336,7 +340,16 @@ A single outage lasts 5 to 30 seconds, as on the official cards. The original on
 2. If less than 5 s remain after subtracting `length`: `length = rest` if `rest` is at most 30 s, otherwise `length = rest − 5`. `rest` here means the value before subtracting. Then reduce `rest` by `length`.
 3. Search for a free slot and enter it as in the original.
 
-At 45 seconds this usually gives 3 outages of 16 seconds on average. The eight full official missions each have 45 to 65 seconds in total, so the preset is at the lower end.
+At 45 seconds this usually gives 3 outages of 16 seconds on average. The eight full official missions each have 45 to 65 seconds in total, so the preset is at the lower end. The 18 Double Action missions have 55 to 80 seconds, so "Advanced" with 50 seconds is below all of them.
+
+### Double Action missions
+
+The official missions for The New Frontier differ from the 10-minute missions in more than length. To generate missions like them, these points would be needed in addition to the wider windows and longer outages above:
+
+- **Two threats with the same T number:** at most one external and one internal threat per T number, because the expansion has one set of number tokens for each. 17 of the 18 official missions use this. The basic set has only one set of tokens, so this is for Double Action missions only. It needs the data model change in [Comparison of the mission logic](android-comparison.md).
+- **Longer phase 2:** officially 250 to 290 s. The rules above keep it at 180 to 226 s at every length.
+
+Background: [The New Frontier](new-frontier.md) for the rules, [Official missions](official-missions.md) for the measured values.
 
 ### Minimum gap between announcements
 
@@ -386,7 +399,7 @@ Properties over many seeds:
 
 - [ ] Busy ranges never overlap
 - [ ] No event lies after `end`
-- [ ] In long missions, each threat keeps its window
+- [ ] In long missions, each threat keeps the window for its mission type
 - [ ] In long missions, the same zone never comes twice in a row, in short ones only with the optional fix
 - [ ] Training missions contain exactly 2 transfers
 - [ ] Each outage lasts 5 to 30 s
@@ -399,4 +412,10 @@ Official scenario cards S1-3 to S2-8. Take the data for this from the cards, not
 - [ ] Missions 1 to 8 have 2 or 3 "Incoming data" and 3 or 4 transfers
 - [ ] The communications outages of missions 1 to 8 last, in seconds, in total: 55, 50, 60, 55, 50, 45, 50, 65
 
-Do not send these missions through the free-slot search. In mission 3, a communications outage begins 10 seconds after a transfer whose announcement lasts over 13 seconds, depending on the language.
+Official scenario cards S3-1 to S4-12, Double Action missions:
+
+- [ ] The check with the wider windows accepts all 18 missions
+- [ ] The 6 easier missions have 10 points each, the 12 standard ones 12, 2 points of them unconfirmed
+- [ ] No T number has more than one external and one internal threat
+
+Do not send these missions through the free-slot search. On the card of mission 3, a communications outage begins 10 seconds after a transfer whose announcement lasts over 13 seconds, depending on the language. On the official recording, the outage starts 5 seconds later than on the card. All such differences are listed in [Official missions](official-missions.md).

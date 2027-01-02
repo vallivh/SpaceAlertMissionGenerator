@@ -1,6 +1,6 @@
 # Comparison of the mission logic: iOS and Android
 
-As of: 24.12.2026
+As of: 02.01.2027
 
 The iOS generator remains the better base for the Swift version. It always hits the chosen difficulty exactly and gets by without repeated failed attempts. Three ideas from the Android app are worth taking: windows per threat type, a real clock and stored fixed missions.
 
@@ -119,7 +119,7 @@ The windows of the Android app match the official missions exactly. All 16 cards
 | Normal, internal | T+2 to T+7 | T+2 to T+7 | T+1 to T+8 |
 | Serious, internal | T+3 to T+6 | T+3 to T+6 | T+2 to T+8 |
 
-The rulebook names no such limits. In the Android app's double action missions they don't strictly apply.
+The rulebook names no such limits, and neither does the one for The New Frontier. The official Double Action missions go beyond them: serious external and normal internal threats up to T+8, serious internal ones up to T+7. See [Official missions](official-missions.md).
 
 In five missions, other events differ from the card:
 
@@ -157,7 +157,7 @@ All four are done in the Swift version.
 **Prepare the data model now, the feature later:**
 
 - **Fixed missions.** The generator and fixed missions return the same type `Mission`. Playback doesn't know the difference. Fixed missions skip the slot check, and their times come from the scenario cards, not from the Android app.
-- **Double threats.** A slot holds a list of threats instead of exactly one.
+- **Double threats.** A slot holds a list of threats instead of exactly one. By the rules of [The New Frontier](new-frontier.md), that is at most one external and one internal threat, and only in Double Action missions.
 - **Unconfirmed reports.** A field `isConfirmed` on the threat is enough. The point deduction for 4 players is already in the iOS presets, with 7 instead of 8 points.
 
 Not done yet: `Threat` holds exactly one threat per slot and has no `isConfirmed`.
