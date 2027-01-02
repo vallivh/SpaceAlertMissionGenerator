@@ -40,18 +40,22 @@ The ranges match the sliders in `SetupViewController.xib`. The sound lengths are
 - dropped events, see "Swift implementation"
 - busy ranges, only for tests and debugging. The player does not need them.
 
-**Presets** from the setup screen, handy as test inputs:
+**Presets** from the setup screen, handy as test inputs. The user picks a mission type and a player count. The values with 5 players:
 
-| Mission | Length | Threat | Data | Transfers | Communications outage |
-| --- | --- | --- | --- | --- | --- |
-| Training | 7 | 3 | 2 | 2 | 0 |
-| Standard, 4 players | 10 | 7 | 2 | 3 | 45 |
-| Standard, 5 players | 10 | 8 | 2 | 3 | 45 |
-| Advanced, 4 players | 14 | 10 | 2 | 6 | 50 |
-| Advanced, 5 players | 14 | 12 | 2 | 6 | 50 |
-| Lone Wolf | 10 | 7 | 0 | 0 | 0 |
+| Mission type | Length | Threat | Data | Transfers | Communications outage | Unconfirmed points |
+| --- | --- | --- | --- | --- | --- | --- |
+| Training (2 Phases) | 7 | 3 | 2 | 2 | 0 | 0 |
+| Simulation | 10 | 6 | 2 | 4 | 40 | 1 |
+| Standard | 10 | 8 | 2 | 3 | 45 | 1 |
+| Easy Double Action | 13 | 10 | 2 | 6 | 65 | 2 |
+| Standard Double Action | 14 | 12 | 2 | 6 | 70 | 2 |
 
-The threat values of "Standard" and "Advanced" are the official ones: the New Frontier rulebook gives full missions a threat count of 7 (8 with five players) and full Double Action missions 10 (12 with five players). "Advanced" therefore matches the Double Action missions, which are designed for the action cards from that expansion. See [The New Frontier](new-frontier.md).
+- **2–4 players:** the threat level drops by the unconfirmed points, because unconfirmed reports are ignored with fewer than 5 players.
+- **1 player:** as 2–4 players, plus data, transfers and communications outage are 0. Solo players ignore these announcements (basic rulebook, "Solo Space Alert"). The setup screen hides the three settings and also sends 0 for "Custom".
+
+The values follow the official missions in [Official missions](official-missions.md) and the threat counts in [The New Frontier](new-frontier.md). Double Action missions need the expansion. The generator still puts at most one threat on each T number, so it cannot build their shared slots yet.
+
+The original app had "Standard" and "Advanced" for 4 and 5 players, "Lone Wolf" and "Training". "Standard" and "Training" are unchanged, "Lone Wolf" is Standard with 1 player. "Advanced" (14 / 10 or 12 / 2 / 6 / 50) is dropped. Its threat values are those the New Frontier rulebook gives full Double Action missions, 10 (12 with five players), so it was a Double Action mission without the name. Those are designed for the action cards from that expansion.
 
 ## Rules: phases and fixed announcements
 
@@ -277,7 +281,7 @@ In addition, for the communications outages, checked before the free-slot search
 
 ## Test case: distribution
 
-With "Standard, 4 players", about 20.6 % of missions contain an ambush. This came from a simulation of the original's distribution, zones and ambush with 200,000 missions. A test with 5,000 fixed seeds and a tolerance of 18 to 23 % detects a wrong probability without failing by chance.
+With "Standard, 2–4 players", about 20.6 % of missions contain an ambush. This came from a simulation of the original's distribution, zones and ambush with 200,000 missions. A test with 5,000 fixed seeds and a tolerance of 18 to 23 % detects a wrong probability without failing by chance.
 
 Better not store concrete schedules per seed as expected results. Even a different order of the rolls changes them, although all rules are correct.
 
@@ -340,7 +344,7 @@ A single outage lasts 5 to 30 seconds, as on the official cards. The original on
 2. If less than 5 s remain after subtracting `length`: `length = rest` if `rest` is at most 30 s, otherwise `length = rest − 5`. `rest` here means the value before subtracting. Then reduce `rest` by `length`.
 3. Search for a free slot and enter it as in the original.
 
-At 45 seconds this usually gives 3 outages of 16 seconds on average. The eight full official missions each have 45 to 65 seconds in total, so the preset is at the lower end. The 18 Double Action missions have 55 to 80 seconds, so "Advanced" with 50 seconds is below all of them.
+At 45 seconds this usually gives 3 outages of 16 seconds on average. The eight full official missions each have 45 to 65 seconds in total, so the preset is at the lower end. The 18 Double Action missions have 55 to 80 seconds; their presets use 65 and 70 seconds.
 
 ### Double Action missions
 

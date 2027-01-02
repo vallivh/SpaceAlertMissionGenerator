@@ -28,7 +28,7 @@ struct SoundDurationsTests {
     @Test(arguments: VoicePack.allCases)
     func generatesMissionWithRealLengths(_ voice: VoicePack) async throws {
         let durations = try await SoundDurations.load(voice: voice)
-        let settings = MissionPreset.advanced5Players.settings
+        let settings = MissionType.standardDoubleAction.settings(for: .five)
         var generator = SeededGenerator(seed: 1)
         let mission = MissionGenerator.generate(settings: settings, soundDuration: durations.duration(of:),
                                                 using: &generator)

@@ -17,8 +17,8 @@ State of the migration and open steps. Finished steps stay listed as an overview
 
 Taken over as in the original:
 
-- A mission type sets all five values, "Custom Mission" changes nothing.
-- Every change to a single value switches to "Custom Mission", even if the values then match a mission type.
+- A mission type sets all five values, "Custom" changes nothing.
+- Every change to a single value switches to "Custom", even if the values then match a mission type.
 - In short missions (up to 8 minutes), the threat level is at most 4. If the mission is shortened, it drops to 4 and doesn't go back up when the mission is lengthened.
 - Default on first launch: Standard Mission, 5 Players, voice English – Simone.
 
@@ -27,7 +27,12 @@ Intentionally different from the original:
 - No difficulty bonus. The original only displays it, it has no effect on the mission.
 - Settings, mission type and voice are saved and restored on the next launch. The original resets them on every launch.
 - Native controls: steppers for length, threat level, data and transfers, a slider for the communications outage. The possible values are the same as in the original.
-- Mission type and voice are picked in a separate list. "Custom Mission" stands on its own at the top there, in the original between "Lone Wolf" and "Training Mission".
+- Mission type and voice are picked in a separate list. "Custom" stands on its own at the top there, in the original between "Lone Wolf" and "Training Mission".
+- Mission type and player count are picked separately. The mission types are grouped into the base game (Training (2 Phases), Simulation, Standard) and Double Action from The New Frontier (Easy Double Action, Standard Double Action). The player count is 5, 2–4 or 1. Values in the [specification](mission-generator.md) under "Presets".
+- Changing the player count applies the preset again. With "Custom" it changes no value, and a single change keeps the player count.
+- With 1 player, incoming data, data transfer and communications outage are hidden and left out of the mission. The stored values stay for when the player count changes again.
+- The original's "Advanced" is gone, "Lone Wolf" is now Standard with 1 player. Selections saved by version 2.0 are migrated: Standard and Training keep their type, "Lone Wolf" becomes Standard with 1 player, "Advanced" becomes "Custom" with its old values, so nobody is moved to a Double Action mission without the expansion.
+- With a mission type selected, the values always come from the current preset table, not from storage. Changed preset values therefore reach everyone who has that type selected.
 - The threat level also shows the current maximum, e.g. "8/16" or in short missions "3/4".
 - No tab for the mission. Setup is the only screen, About opens as a sheet, the mission full screen.
 - New voice "Swedish – Simon". Its recordings were already in the repo, but the original doesn't offer it. All mission announcements are recorded; only the walkthrough recordings are not mapped yet.
@@ -78,7 +83,8 @@ Intentionally different from the original:
 ## Open
 
 1. **Spanish – Daniel**: the recordings are needed from the owner of the original app. Then add them as `Resources/Voices/Spanish -- Daniel` and enable the case in `VoicePack.swift`.
-2. **Swedish voice**: map the numbered recordings `01.mp3` to `32.mp3` to the cues (TODO in `VoicePack.swift`). Only the post-mission walkthrough needs them.
+2. **Shared T numbers for Double Action**: official Double Action missions put an internal and an external threat on the same T number. The generator allows one threat per T number, so its Double Action missions have fewer but more serious threats. A logic change of its own, see [Official missions](official-missions.md).
+3. **Swedish voice**: map the numbered recordings `01.mp3` to `32.mp3` to the cues (TODO in `VoicePack.swift`). Only the post-mission walkthrough needs them.
 
 ## Left out of version 2.0: post-mission walkthrough
 

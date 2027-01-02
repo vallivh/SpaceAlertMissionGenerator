@@ -20,7 +20,7 @@ struct MissionGeneratorTests {
     }
 
     @Test func differentSeedsGiveDifferentMissions() {
-        let settings = MissionPreset.standard4Players.settings
+        let settings = MissionType.standard.settings(for: .twoToFour)
         #expect(TestMissions.mission(settings, seed: 1) != TestMissions.mission(settings, seed: 2))
     }
 

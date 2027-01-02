@@ -52,7 +52,7 @@ struct RootView: View {
         isPreparing = true
         defer { isPreparing = false }
         do {
-            session = try await MissionSession.prepare(settings: setup.settings, voice: setup.voice)
+            session = try await MissionSession.prepare(settings: setup.missionSettings, voice: setup.voice)
         } catch {
             Self.logger.error("Cannot prepare the mission: \(String(describing: error), privacy: .public)")
             isShowingLoadError = true

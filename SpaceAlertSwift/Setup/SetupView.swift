@@ -15,17 +15,25 @@ struct SetupView: View {
     var body: some View {
         Form {
             Section {
-                Picker("Mission Type", selection: $setup.preset) {
+                Picker("Mission Type", selection: $setup.missionType) {
                     Section {
-                        Text("Custom Mission").tag(MissionPreset?.none)
+                        Text("Custom").tag(MissionType?.none)
                     }
-                    Section {
-                        ForEach(MissionPreset.allCases, id: \.self) { preset in
-                            Text(preset.title).tag(Optional(preset))
-                        }
+                    Section("Base Game") {
+                        missionTypeRows(MissionType.allCases.filter { !$0.isDoubleAction })
+                    }
+                    Section("Double Action – The New Frontier") {
+                        missionTypeRows(MissionType.allCases.filter(\.isDoubleAction))
                     }
                 }
                 .pickerStyle(.navigationLink)
+
+                Picker("Players", selection: $setup.playerCount) {
+                    ForEach(PlayerCount.allCases, id: \.self) { playerCount in
+                        Text(playerCount.title).tag(playerCount)
+                    }
+                }
+                .pickerStyle(.segmented)
             }
 
             Section("Settings") {
@@ -36,20 +44,23 @@ struct SetupView: View {
                     // The maximum changes with the mission length (4 in short missions).
                     LabeledContent("Threat Level", value: "\(setup.threatLevel)/\(setup.threatLevelRange.upperBound)")
                 }
-                Stepper(value: $setup.incomingData, in: MissionSettings.incomingDataRange) {
-                    LabeledContent("Incoming Data", value: setup.incomingData, format: .number)
-                }
-                Stepper(value: $setup.dataTransfer, in: MissionSettings.dataTransferRange) {
-                    LabeledContent("Data Transfer", value: setup.dataTransfer, format: .number)
-                }
-                VStack {
-                    LabeledContent("Communications Down", value: "\(setup.communicationsDown) s")
-                    Slider(value: communicationsDown, in: sliderRange(MissionSettings.communicationsDownRange)) {
-                        Text("Communications Down")
-                    } minimumValueLabel: {
-                        Text(verbatim: "\(MissionSettings.communicationsDownRange.lowerBound)")
-                    } maximumValueLabel: {
-                        Text(verbatim: "\(MissionSettings.communicationsDownRange.upperBound)")
+                // Solo players ignore these announcements, so they are hidden and left out.
+                if setup.playerCount.hasCrewAnnouncements {
+                    Stepper(value: $setup.incomingData, in: MissionSettings.incomingDataRange) {
+                        LabeledContent("Incoming Data", value: setup.incomingData, format: .number)
+                    }
+                    Stepper(value: $setup.dataTransfer, in: MissionSettings.dataTransferRange) {
+                        LabeledContent("Data Transfer", value: setup.dataTransfer, format: .number)
+                    }
+                    VStack {
+                        LabeledContent("Communications Down", value: "\(setup.communicationsDown) s")
+                        Slider(value: communicationsDown, in: sliderRange(MissionSettings.communicationsDownRange)) {
+                            Text("Communications Down")
+                        } minimumValueLabel: {
+                            Text(verbatim: "\(MissionSettings.communicationsDownRange.lowerBound)")
+                        } maximumValueLabel: {
+                            Text(verbatim: "\(MissionSettings.communicationsDownRange.upperBound)")
+                        }
                     }
                 }
             }
@@ -81,6 +92,12 @@ struct SetupView: View {
         }
     }
 
+    private func missionTypeRows(_ missionTypes: [MissionType]) -> some View {
+        ForEach(missionTypes, id: \.self) { missionType in
+            Text(missionType.title).tag(Optional(missionType))
+        }
+    }
+
     /// The slider works with `Double`; the setting is a whole number of seconds.
     /// Rounding here instead of `step: 1` avoids 101 tick marks under the slider.
     private var communicationsDown: Binding<Double> {
@@ -95,16 +112,25 @@ struct SetupView: View {
     }
 }
 
-extension MissionPreset {
-    /// Display name, as in the original app.
+extension MissionType {
+    /// Display name. "Easy" and "Standard" are the levels of the Double Action recordings.
     var title: LocalizedStringResource {
         switch self {
-        case .standard4Players: "Standard Mission, 4 Players"
-        case .standard5Players: "Standard Mission, 5 Players"
-        case .advanced4Players: "Advanced Mission, 4 Players"
-        case .advanced5Players: "Advanced Mission, 5 Players"
-        case .loneWolf: "Lone Wolf, 1 Player"
-        case .training: "Training Mission"
+        case .training: "Training (2 Phases)"
+        case .simulation: "Simulation"
+        case .standard: "Standard"
+        case .easyDoubleAction: "Easy Double Action"
+        case .standardDoubleAction: "Standard Double Action"
+        }
+    }
+}
+
+extension PlayerCount {
+    var title: LocalizedStringResource {
+        switch self {
+        case .five: "5 Players"
+        case .twoToFour: "2–4 Players"
+        case .one: "1 Player"
         }
     }
 }

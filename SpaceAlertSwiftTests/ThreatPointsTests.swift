@@ -96,7 +96,7 @@ struct ThreatPointsTests {
     @Test func sameSeedGivesSamePoints() {
         var first = SeededGenerator(seed: 3)
         var second = SeededGenerator(seed: 3)
-        let settings = MissionPreset.advanced5Players.settings
+        let settings = MissionType.standardDoubleAction.settings(for: .five)
         #expect(ThreatPoints.distribute(settings: settings, using: &first)
                 == ThreatPoints.distribute(settings: settings, using: &second))
     }

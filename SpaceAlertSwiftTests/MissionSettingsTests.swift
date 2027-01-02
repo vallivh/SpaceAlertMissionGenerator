@@ -9,22 +9,44 @@ import Testing
 struct MissionSettingsTests {
 
     /// Preset table from docs/mission-generator.md: length, threat, data, transfers, comms down.
-    @Test(arguments: [
-        (MissionPreset.training, [7, 3, 2, 2, 0]),
-        (.standard4Players, [10, 7, 2, 3, 45]),
-        (.standard5Players, [10, 8, 2, 3, 45]),
-        (.advanced4Players, [14, 10, 2, 6, 50]),
-        (.advanced5Players, [14, 12, 2, 6, 50]),
-        (.loneWolf, [10, 7, 0, 0, 0]),
-    ])
-    func presetMatchesSpec(_ preset: MissionPreset, _ expected: [Int]) {
-        let settings = preset.settings
+    static let presetTable: [(MissionType, PlayerCount, [Int])] = [
+        (.training, .five, [7, 3, 2, 2, 0]),
+        (.training, .twoToFour, [7, 3, 2, 2, 0]),
+        (.training, .one, [7, 3, 0, 0, 0]),
+        (.simulation, .five, [10, 6, 2, 4, 40]),
+        (.simulation, .twoToFour, [10, 5, 2, 4, 40]),
+        (.simulation, .one, [10, 5, 0, 0, 0]),
+        (.standard, .five, [10, 8, 2, 3, 45]),
+        (.standard, .twoToFour, [10, 7, 2, 3, 45]),
+        (.standard, .one, [10, 7, 0, 0, 0]),
+        (.easyDoubleAction, .five, [13, 10, 2, 6, 65]),
+        (.easyDoubleAction, .twoToFour, [13, 8, 2, 6, 65]),
+        (.easyDoubleAction, .one, [13, 8, 0, 0, 0]),
+        (.standardDoubleAction, .five, [14, 12, 2, 6, 70]),
+        (.standardDoubleAction, .twoToFour, [14, 10, 2, 6, 70]),
+        (.standardDoubleAction, .one, [14, 10, 0, 0, 0]),
+    ]
+
+    @Test(arguments: presetTable)
+    func presetMatchesSpec(_ missionType: MissionType, _ players: PlayerCount, _ expected: [Int]) {
+        let settings = missionType.settings(for: players)
         #expect([settings.missionLength, settings.threatLevel, settings.incomingData,
                  settings.dataTransfer, settings.communicationsDown] == expected)
     }
 
-    @Test func everyPresetIsInTheTable() {
-        #expect(MissionPreset.allCases.count == 6)
+    @Test func everyCombinationIsInTheTable() {
+        #expect(Self.presetTable.count == MissionType.allCases.count * PlayerCount.allCases.count)
+    }
+
+    @Test func onlyTheNewFrontierMissionsAreDoubleAction() {
+        #expect(MissionType.allCases.filter(\.isDoubleAction) == [.easyDoubleAction, .standardDoubleAction])
+    }
+
+    @Test func withoutCrewAnnouncementsKeepsLengthAndThreatLevel() {
+        let settings = MissionSettings(missionLength: 12, threatLevel: 9, incomingData: 3,
+                                       dataTransfer: 5, communicationsDown: 60)
+        #expect(settings.withoutCrewAnnouncements == MissionSettings(
+            missionLength: 12, threatLevel: 9, incomingData: 0, dataTransfer: 0, communicationsDown: 0))
     }
 
     @Test(arguments: [(7, true), (8, true), (9, false), (14, false)])
@@ -42,7 +64,7 @@ struct MissionSettingsTests {
     }
 
     @Test func shortMissionKeepsLowThreatLevel() {
-        #expect(MissionPreset.training.settings.effectiveThreatLevel == 3)
+        #expect(MissionType.training.settings(for: .five).effectiveThreatLevel == 3)
     }
 
     @Test func longMissionKeepsThreatLevel() {

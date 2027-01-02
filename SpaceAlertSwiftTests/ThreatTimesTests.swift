@@ -121,9 +121,9 @@ struct ThreatTimesTests {
         }
     }
 
-    /// The spec expects about 20.6 % for "Standard, 4 Spieler".
+    /// The spec expects about 20.6 % for "Standard, 2–4 players".
     @Test func ambushShareMatchesSpec() {
-        let settings = MissionPreset.standard4Players.settings
+        let settings = MissionType.standard.settings(for: .twoToFour)
         let missions = 5_000
         let withAmbush = (0..<UInt64(missions)).filter { ambushCount(settings, seed: $0) > 0 }.count
         let share = Double(withAmbush) / Double(missions)
